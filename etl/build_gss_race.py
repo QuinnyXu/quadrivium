@@ -57,7 +57,7 @@ def build_year(con, path, xcols):
           {year} AS year, '{era}' AS era,
           x.enrollment_status, x.degree_level, x.gender, x.race,
           CAST(ROUND(CAST(l.value AS DOUBLE)) AS BIGINT) AS value,
-          'headcount' AS unit, 'count' AS value_type, 
+          'headcount' AS unit, 'count' AS value_type,
           CASE WHEN l."Institution_Name" IN {ESTIMATE_NAMES} THEN 'estimated'
                ELSE 'reported' END AS quality_flag,
           'Race' AS source_sheet, '{os.path.basename(path)}' AS source_file,

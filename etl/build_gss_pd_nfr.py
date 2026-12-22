@@ -62,7 +62,7 @@ def build_year(con, path, xcols):
           fc.fb AS field_broad, fc.nb AS field_name_basis,
           {year} AS year, '{era}' AS era, {canon_sel},
           CAST(ROUND(CAST(l.value AS DOUBLE)) AS BIGINT) AS value,
-          'headcount' AS unit, 'count' AS value_type, 
+          'headcount' AS unit, 'count' AS value_type,
           CASE WHEN l."Institution_Name" IN {ESTIMATE_NAMES} THEN 'estimated'
                ELSE 'reported' END AS quality_flag,
           'PD_NFR' AS source_sheet, '{os.path.basename(path)}' AS source_file,

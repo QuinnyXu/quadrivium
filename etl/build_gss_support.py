@@ -81,7 +81,7 @@ def build_year(con, path: str, xcols: set[str]) -> int:
           'full_time' AS enrollment_status,
           x.degree_level, x.gender, x.support_mechanism, x.source_class, x.funding_agency,
           CAST(ROUND(CAST(l.value AS DOUBLE)) AS BIGINT) AS value,
-          'headcount' AS unit, 'count' AS value_type, 
+          'headcount' AS unit, 'count' AS value_type,
           CASE WHEN l."Institution_Name" IN {ESTIMATE_NAMES} THEN 'estimated'
                ELSE 'reported' END AS quality_flag,
           'Support' AS source_sheet,
