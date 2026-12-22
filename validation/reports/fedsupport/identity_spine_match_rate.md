@@ -14,20 +14,48 @@ Spine: `crosswalks/_shared/institution_identity.csv` (UNITID-keyed). Backfill of
 
 The join target is HERD era-B's **1,083** non-null UNITIDs. The dollar rate is the share of FY2023 higher-ed obligations whose native FedSupport UNITID is present in the HERD era-B panel.
 
-## 1. Why the residual is HERD-side — and why most of it is NOT a clean backfill
+### With the 8 reviewed resolutions
 
-On the FedSupport side identity is now authoritative (native UNITID, ~90.2% of FY2023 higher-ed dollars carry one; the rest are the NCSES `No match` sentinel). The join residual is therefore HERD-side, and it splits into two structural classes — and the **dollar-dominant** one is NOT trivially backfillable:
+On 2026-12-22 the Maintainer accepted UNITIDs for 8 HERD institutions that carry none. They are matched on HERD `institution_id` and recorded in `crosswalks/_shared/herd_unitid_resolutions.csv` and the spine's `resolved_*` / `resolution_*` columns. HERD's own `ipeds_unitid` is unchanged.
 
-- **System-vs-campus grain (Seam B) — the big-dollar class.** The HERD-NULL institutions that carry the most money — **Johns Hopkins, Ohio State, Texas A&M (College Station), University of Cincinnati, University of Connecticut** — are exactly the ones FedSupport lists under **multiple campus UNITIDs** (`Johns Hopkins U.` resolves to two native UNITIDs, not one). So the native column does **not** hand us a single UNITID for them; picking the campus is the Seam-B / IPEDS #4 system→campus judgment, deliberately NOT made here.
-- **Clean single-UNITID NULLs — the small-dollar class.** The HERD-NULL names that DO map to exactly one FedSupport native UNITID are smaller institutions (Art Center, Bard, Embry-Riddle, Oregon State, Scripps, …); these are the offerable backfills below, and they are worth only **+1.0%** of the anchor.
+| Measure | Native | With resolutions |
+|---|---:|---:|
+| Institutions | 38.6% | 38.9% |
+| **Dollars, FY2023** | 78.5% | **84.0%** |
+| Dollars, FY2010 | 80.2% | 88.9% |
+| **GSS graduate headcount, 2024** | 91.8% | **97.0%** |
 
-**Correction vs the Phase-2 scope memo:** the memo implied the native UNITID could backfill the HERD-NULL giants (e.g. Johns Hopkins → 162928). The build shows otherwise — those giants are multi-campus on the FedSupport side, so they need the IPEDS #4 system→campus hierarchy, not a one-line UNITID copy. This **reinforces** IPEDS #4's rationale rather than weakening it (logged: `seeds/overrides.md`, v3.0 build calibration).
+The GSS base is full-time plus part-time graduate students (818,078). First-year full-time students are already in the full-time count and are not added again.
+
+These rates count a UNITID as matched if HERD carries the institution in any era-B year. Requiring the same year gives 76.4% → 81.9% for FY2023 dollars and 89.5% → 94.8% for 2024 GSS headcount.
+
+A match identifies the institution. It does not mean equal scope: do not compute obligation-to-spending ratios for `herd_broader` rows without adjustment.
+
+| HERD ID | Institution | UNITID | Scope |
+|---|---|---:|---|
+| 003210 | Oregon State University | 209542 | `comparable` |
+| 003632 | Texas A&M University, College Station and Health Science Center | 228723 | `herd_broader` |
+| 008718 | University of Connecticut | 129020 | `herd_broader` |
+| 008802 | Ohio State University, The | 204796 | `comparable` |
+| 008805 | University of Cincinnati | 201885 | `herd_broader` |
+| 022635 | Scripps Research Institute, The | 435338 | `comparable` |
+| 029977 | Johns Hopkins University | 162928 | `herd_broader` |
+| 353086 | Vanderbilt University and Vanderbilt University Medical Center | 221999 | `herd_broader` |
+
+## 1. Where the unmatched dollars are
+
+With the resolutions, 16.0% of FY2023 higher-ed dollars are still unmatched, on two sides:
+
+- **Federal side, 9.8%:** rows NCSES marks `No match`, with no UNITID to join on. The HERD resolutions cannot recover these.
+- **HERD side, 6.2%:** rows whose UNITID no HERD era-B institution carries. Before the resolutions this was 11.8%.
+
+**Correction (2026-12-22).** Earlier versions of this receipt said Johns Hopkins, Ohio State, Texas A&M, Cincinnati and Connecticut could not be resolved because FedSupport lists each under multiple campus UNITIDs. The rows support that only for Texas A&M and Connecticut. For Johns Hopkins, Ohio State and Cincinnati the second UNITID has 4, 17 and 1 rows in the FY1971-2023 file, none in FY2023. All five are now resolved to the main campus, with scope differences stated in the rationale. Which campuses belong to which HERD record remains an IPEDS #4 question (Seam B).
 
 ## 2. HERD-backfill OFFER — offer-only, Seam-B-gated, gated to IPEDS #4
 
-Of the **60** HERD era-B names that carry NULL `ipeds_unitid` on every row: **14** match exactly one FedSupport native UNITID (offered), **11** match multiple campus UNITIDs (system-vs-campus grain, **Seam B** — UNOFFERED, no forced pick; this is where the dollar-dominant giants land), **35** have no FedSupport higher-ed match. **Per the ratified disposition these offers are NOT written into the HERD panel** — they record what the join would reach once the IPEDS #4 cycle resolves HERD's UNITIDs.
+Leaving out the resolved institutions, **49** HERD era-B names carry NULL `ipeds_unitid` on every row: **12** match exactly one FedSupport native UNITID (offered), **5** match multiple campus UNITIDs (Seam B — UNOFFERED, no forced pick), **32** have no FedSupport higher-ed match. **These offers are NOT written into the HERD panel** — they record what the join would reach once the IPEDS #4 cycle resolves HERD's UNITIDs. Resolved institutions stay in the offer file, one row per HERD name, with the status `resolved`.
 
-If the single-candidate offers were backfilled into HERD, the FY2023 dollar-match would rise from **78.5%** to only **79.4%** (+1.0%, $475,533K) — the clean backfill is small; the large recovery is gated behind the Seam-B campus resolution (IPEDS #4), not this offer.
+Accepting the remaining single-candidate offers too would raise the FY2023 dollar-match from **84.0%** to **84.1%** ($42,483K).
 
 Top single-candidate backfill offers (HERD-NULL → FedSupport native UNITID):
 
@@ -42,9 +70,9 @@ Top single-candidate backfill offers (HERD-NULL → FedSupport native UNITID):
 | Linfield College | 209065 | Linfield C. |
 | Midwestern University, Downers Grove | 143853 | Midwestern U., Downers Grove |
 | Olivet University | 171599 | U. Olivet |
-| Oregon State University | 209542 | Oregon State U. |
 | Polytechnic University of Puerto Rico | 243577 | Polytechnic U. Puerto Rico |
-| Scripps Research Institute, The | 435338 | Scripps Research Institute, The |
+| University of Akron | 200800 | U. Akron, The, Akron |
+| University of Akron, The | 200800 | U. Akron, The, Akron |
 
 ## 3. Scope guardrail (§4)
 

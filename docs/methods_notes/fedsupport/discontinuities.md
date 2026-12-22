@@ -33,12 +33,14 @@ name-reconstruction is retired. On the join universe (academic institutions +
 academic consortia), **UNITID covers ~92–97% of dollars every year, 1971–2023**
 — flat, no early-era collapse. The join residual is **HERD-side**, not
 FedSupport-side: institutions whose HERD era-B row carries a NULL `ipeds_unitid`
-(scoping §6.3), and — for the dollar-dominant ones (Johns Hopkins, Ohio State,
-Texas A&M, Cincinnati, Connecticut) — a **system-vs-campus grain** ambiguity
-(those institutions appear under multiple campus UNITIDs on the FedSupport side
-too). FedSupport→HERD joins on the native UNITID at **78.4% of FY2023 dollars**
-(up from the MVP's 73.1% name-reconstruction); the rest is the HERD-side gap,
-gated to the IPEDS cycle (dataset #4). Receipt:
+(scoping §6.3). FedSupport→HERD joins on the native UNITID at **78.5% of FY2023
+dollars** (up from the MVP's 73.1% name-reconstruction). With the 8 UNITIDs
+reviewed and accepted on 2026-12-22 (Johns Hopkins, Ohio State, Texas A&M,
+Vanderbilt, Cincinnati, Connecticut, Scripps, Oregon State) it reaches **84.0%**.
+A match identifies the institution, not equal scope: five of the 8 are marked
+`herd_broader`, and Texas A&M and Connecticut appear under several campus UNITIDs
+on the FedSupport side. The rest of the HERD-side gap is gated to the IPEDS cycle
+(dataset #4). Decisions: `crosswalks/_shared/herd_unitid_resolutions.csv`. Receipt:
 `identity_spine_match_rate.md`.
 
 > **A correction worth stating plainly.** An earlier scope pass reported

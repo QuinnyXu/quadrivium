@@ -21,8 +21,17 @@ IPEDS UnitID**, so name-reconstruction is RETIRED for FedSupport↔IPEDS
      FLAGGED and NOT offered. **Per the ratified offer-only disposition, these
      are NOT written into the HERD panel — the actual backfill is an IPEDS #4
      deliverable; this file only surfaces what the join would reach.**
+  4. REVIEWED RESOLUTIONS (2026-12-22, docs/resolved_unitids_scope.md) —
+     crosswalks/_shared/herd_unitid_resolutions.csv lists 8 HERD institutions
+     whose UNITID the Maintainer accepted ahead of IPEDS #4. They are matched on
+     HERD institution_id, never on name (names change between years), and land
+     in the resolved_* / resolution_* spine columns. HERD's own ipeds_unitid
+     and every parquet stay unchanged; native and resolved rates are both
+     published.
 
 Reads:
+  crosswalks/_shared/herd_unitid_resolutions.csv        (reviewed, hand-maintained)
+  data/harmonized/gss_race.parquet                      (graduate headcount match)
   data/harmonized/fedsupport_institution_year.parquet  (higher-ed, matched UNITID)
   data/harmonized/fedsupport_obligations.parquet        (for FY2023 higher-ed $)
   data/harmonized/herd_panel.parquet                    (era-B UNITID join target)
@@ -54,10 +63,14 @@ FS_LONG = ROOT / "data" / "harmonized" / "fedsupport_obligations.parquet"
 HERD_PARQUET = ROOT / "data" / "harmonized" / "herd_panel.parquet"
 SPINE_OUT = ROOT / "crosswalks" / "_shared" / "institution_identity.csv"
 BACKFILL_OUT = ROOT / "crosswalks" / "_shared" / "herd_unitid_backfill_offer.csv"
+RESOLUTIONS = ROOT / "crosswalks" / "_shared" / "herd_unitid_resolutions.csv"
+GSS_PARQUET = ROOT / "data" / "harmonized" / "gss_race.parquet"
 RECEIPT = (ROOT / "validation" / "reports" / "fedsupport"
            / "identity_spine_match_rate.md")
 
 FY2023_ANCHOR_KUSD = 48_961_658
+GSS_YEAR = 2024
+RESOLUTION_SCOPES = {"comparable", "herd_broader"}
 
 # --------------------------------------------------------------------------
 # Name normalizer — retained ONLY for the HERD-backfill OFFER (HERD-NULL rows
@@ -94,6 +107,91 @@ def flat_key(name: str) -> frozenset:
     return frozenset(t for t in s.split() if t not in _STOP and t not in _LOCATOR)
 
 
+def read_resolutions() -> list[dict]:
+    with RESOLUTIONS.open("r", encoding="utf-8", newline="") as fh:
+        return list(_csv.DictReader(fh))
+
+
+RESOLUTION_COLUMNS = ["resolved_herd_institution_id", "resolved_herd_name",
+                      "resolution_method", "resolution_scope",
+                      "resolution_rationale"]
+
+
+def resolution_columns(res: dict | None, latest_name: dict[str, str]) -> dict:
+    """The five spine columns; blank unless this UNITID was resolved."""
+    if res is None:
+        return dict.fromkeys(RESOLUTION_COLUMNS, "")
+    hid = res["herd_institution_id"]
+    return dict(zip(RESOLUTION_COLUMNS, (
+        hid, latest_name[hid], res["resolution_method"],
+        res["resolution_scope"], res["decision_rationale"])))
+
+
+def check_resolutions(rows: list[dict], herd_ids: dict[str, dict],
+                      herd_uids: set[str], fs_uids: set[str]) -> None:
+    """Stop the build if a reviewed resolution is unsafe to apply.
+
+    `herd_ids` maps each era-B HERD institution_id to its name variants and
+    the native UNITIDs it carries."""
+    seen_ids: set[str] = set()
+    seen_uids: set[str] = set()
+    for r in rows:
+        hid, uid = r["herd_institution_id"], r["resolved_unitid"]
+        if hid not in herd_ids:
+            raise ValueError(f"resolution {hid}: not a HERD era-B institution_id")
+        if r["herd_inst_name_long"] not in herd_ids[hid]["names"]:
+            raise ValueError(f"resolution {hid}: name is not one HERD uses for this ID")
+        if herd_ids[hid]["uids"]:
+            raise ValueError(f"resolution {hid}: HERD already carries a native UNITID")
+        if uid in herd_uids:
+            raise ValueError(f"resolution {hid}: UNITID {uid} belongs to another HERD institution")
+        if uid not in fs_uids:
+            raise ValueError(f"resolution {hid}: UNITID {uid} is not in the spine")
+        if hid in seen_ids or uid in seen_uids:
+            raise ValueError(f"resolution {hid}: duplicate HERD ID or UNITID")
+        if r["resolution_scope"] not in RESOLUTION_SCOPES:
+            raise ValueError(f"resolution {hid}: unknown scope {r['resolution_scope']!r}")
+        if not r["resolution_method"].strip() or not r["decision_rationale"].strip():
+            raise ValueError(f"resolution {hid}: empty method or rationale")
+        seen_ids.add(hid)
+        seen_uids.add(uid)
+
+
+def check_offer_file(offer_rows: list[dict], resolutions: list[dict],
+                     herd_ids: dict[str, dict]) -> None:
+    """Every HERD name variant of a resolved institution must be marked."""
+    status = {(o["herd_institution_id"], o["herd_inst_name_long"]): o["offer_status"]
+              for o in offer_rows}
+    for r in resolutions:
+        hid = r["herd_institution_id"]
+        for nm in herd_ids[hid]["names"]:
+            if status.get((hid, nm)) != "resolved":
+                raise ValueError(f"offer file: {hid} {nm!r} is not marked resolved")
+
+
+def match_rates(con, uids: set[str]) -> dict:
+    """FedSupport dollar and GSS graduate-headcount match for a UNITID set."""
+    con.execute("CREATE OR REPLACE TEMP TABLE _uids (u VARCHAR)")
+    con.executemany("INSERT INTO _uids VALUES (?)", [[u] for u in sorted(uids)])
+    fed = dict(con.execute(
+        f"""SELECT fiscal_year, SUM(total_se_kusd)
+            FROM read_parquet('{FS_INSTYEAR.as_posix()}')
+            WHERE fiscal_year IN (2010, 2023)
+              AND CAST(ipeds_unitid AS VARCHAR) IN (SELECT u FROM _uids)
+            GROUP BY 1""").fetchall())
+    # full_time + part_time only: full_time_first_year is already inside
+    # full_time, so adding it would count those students twice.
+    gss_total, gss_hit = con.execute(
+        f"""SELECT SUM(value),
+                   SUM(value) FILTER (WHERE unitid IN (SELECT u FROM _uids))
+            FROM read_parquet('{GSS_PARQUET.as_posix()}')
+            WHERE year = {GSS_YEAR} AND degree_level = 'all_grad'
+              AND gender = 'total' AND race = 'all_races'
+              AND enrollment_status IN ('full_time', 'part_time')""").fetchone()
+    return {"fed2010": fed[2010], "fed2023": fed[2023],
+            "gss_total": gss_total, "gss_hit": gss_hit}
+
+
 def main() -> int:
     con = duckdb.connect()
     print("=" * 72)
@@ -125,6 +223,19 @@ def main() -> int:
               AND NOT EXISTS (SELECT 1 FROM read_parquet('{herd}') b
                  WHERE b.era='B' AND b.inst_name_long=a.inst_name_long
                    AND b.ipeds_unitid IS NOT NULL)""").fetchall()]
+    herd_ids: dict[str, dict] = {}
+    for hid, nm, uid, last in con.execute(
+        f"""SELECT institution_id, inst_name_long, ipeds_unitid, MAX(year)
+            FROM read_parquet('{herd}') WHERE era='B' AND inst_name_long IS NOT NULL
+            GROUP BY 1, 2, 3""").fetchall():
+        e = herd_ids.setdefault(hid, {"names": {}, "uids": set()})
+        e["names"][nm] = max(last, e["names"].get(nm, 0))
+        if uid is not None:
+            e["uids"].add(uid)
+    ids_by_name = defaultdict(set)
+    for hid, e in herd_ids.items():
+        for nm in e["names"]:
+            ids_by_name[nm].add(hid)
     print(f"  HERD era-B non-null UNITIDs: {len(herd_uids):,}")
     print(f"  HERD era-B NULL-on-every-row names (§6.3 gap): {len(herd_null_names)}")
 
@@ -149,6 +260,15 @@ def main() -> int:
         fs_alias[str(uid)] = nm
         fs_state[str(uid)] = st
     print(f"  FedSupport higher-ed distinct native UNITIDs: {len(fs_uids):,}")
+
+    # --- (4) REVIEWED RESOLUTIONS: matched on HERD institution_id, never on name ---
+    resolutions = read_resolutions()
+    check_resolutions(resolutions, herd_ids, herd_uids, fs_uids)
+    res_by_uid = {r["resolved_unitid"]: r for r in resolutions}
+    res_hids = {r["herd_institution_id"] for r in resolutions}
+    latest_name = {h: sorted(herd_ids[h]["names"].items(), key=lambda x: (-x[1], x[0]))[0][0]
+                   for h in res_hids}
+    print(f"  reviewed resolutions: {len(resolutions)}")
 
     # --- (1) JOIN RECEIPT: native-UNITID FedSupport↔HERD ---
     matched_uids = fs_uids & herd_uids
@@ -181,7 +301,23 @@ def main() -> int:
     # measure on the FedSupport side — FY2023 dollars on the offered UNITIDs
     # that are NOT currently in HERD (so the join would gain them).
     offered_uids = set()
-    for nm in sorted(herd_null_names):
+    for hid in sorted(res_hids):
+        res = next(r for r in resolutions if r["herd_institution_id"] == hid)
+        for nm in sorted(herd_ids[hid]["names"]):
+            backfill_rows.append({
+                "herd_inst_name_long": nm,
+                "offered_ipeds_unitid": res["resolved_unitid"],
+                "fedsupport_name": fs_alias[res["resolved_unitid"]],
+                "state": fs_state.get(res["resolved_unitid"], ""),
+                "offer_status": "resolved",
+                "decision_rationale": (
+                    "Reviewed and accepted 2026-12-22, matched on HERD "
+                    "institution_id. Rationale in herd_unitid_resolutions.csv. "
+                    "NOT written into the HERD panel."),
+                "herd_institution_id": hid,
+            })
+    open_names = [nm for nm in sorted(herd_null_names) if not ids_by_name[nm] & res_hids]
+    for nm in open_names:
         fk = flat_key(nm)
         cands = fs_flat.get(fk, set())
         if len(cands) == 1:
@@ -199,6 +335,7 @@ def main() -> int:
                     "complete, scoping §6.3); name flat-key matches exactly ONE "
                     "FedSupport native UNITID. OFFER-ONLY — gated to IPEDS #4, "
                     "NOT written into the HERD panel (re-base decision (c))."),
+                "herd_institution_id": "; ".join(sorted(ids_by_name[nm])),
             })
         elif len(cands) > 1:
             offer_seamb += 1
@@ -212,6 +349,7 @@ def main() -> int:
                     "name flat-key matches >1 FedSupport native UNITID "
                     "(system-vs-campus grain, Seam B); NO campus pick made — "
                     "UNOFFERED, deferred to HD 3.6 / IPEDS #4."),
+                "herd_institution_id": "; ".join(sorted(ids_by_name[nm])),
             })
         else:
             offer_none += 1
@@ -223,7 +361,27 @@ def main() -> int:
             uplift = con.execute(
                 f"""SELECT SUM(total_se_kusd) FROM read_parquet('{fsiy}')
                     WHERE fiscal_year=2023 AND ipeds_unitid IN ({ol})""").fetchone()[0] or 0.0
-    ceiling = dollar_rate + uplift / FY2023_ANCHOR_KUSD
+    all_uids = herd_uids | set(res_by_uid)
+    native, resolved = match_rates(con, herd_uids), match_rates(con, all_uids)
+    same_year = {}
+    for lab, yr in (("fed", 2023), ("gss", GSS_YEAR)):
+        yu = set(r[0] for r in con.execute(
+            f"SELECT DISTINCT ipeds_unitid FROM read_parquet('{herd}') "
+            f"WHERE year={yr} AND ipeds_unitid IS NOT NULL").fetchall())
+        ru = {r["resolved_unitid"] for r in resolutions
+              if con.execute(f"SELECT COUNT(*) FROM read_parquet('{herd}') "
+                             "WHERE institution_id=? AND year=?",
+                             [r["herd_institution_id"], yr]).fetchone()[0]}
+        same_year[lab] = (match_rates(con, yu), match_rates(con, yu | ru))
+    fed2010_total = con.execute(
+        f"""SELECT SUM(obligations_kusd) FROM read_parquet('{fslong}')
+            WHERE fiscal_year=2010 AND institution_type IN
+              ('Academic institution', 'Academic consortium')""").fetchone()[0]
+    resolved_rate = resolved["fed2023"] / FY2023_ANCHOR_KUSD
+    ceiling = resolved_rate + uplift / FY2023_ANCHOR_KUSD
+    print(f"  resolved: FY2023 dollars {dollar_rate:.1%} -> {resolved_rate:.1%}; "
+          f"GSS {GSS_YEAR} {native['gss_hit']/native['gss_total']:.1%} -> "
+          f"{resolved['gss_hit']/resolved['gss_total']:.1%}")
     print(f"\n--- (3) HERD-BACKFILL OFFER (offer-only, gated to IPEDS #4) ---")
     print(f"  single-candidate offers: {offer_single}   Seam-B unoffered: {offer_seamb}"
           f"   no FedSupport match: {offer_none}")
@@ -249,10 +407,11 @@ def main() -> int:
                    else "no HERD era-B row carries this UNITID "
                         "(NSF-funded institution outside the HERD UNITID set "
                         "or HERD-side NULL — see backfill offer)")),
+            **resolution_columns(res_by_uid.get(uid), latest_name),
         })
     fields = ["ipeds_unitid", "fedsupport_name", "state", "fedsupport_years",
               "joins_herd_erab", "herd_inst_name_long", "match_basis",
-              "decision_rationale"]
+              "decision_rationale", *RESOLUTION_COLUMNS]
     _sio = io.StringIO()
     w = _csv.DictWriter(_sio, fieldnames=fields, lineterminator="\n")
     w.writeheader()
@@ -262,7 +421,9 @@ def main() -> int:
 
     # backfill offer CSV (sorted: single-candidate first by name, then seam-b)
     bfields = ["herd_inst_name_long", "offered_ipeds_unitid", "fedsupport_name",
-               "state", "offer_status", "decision_rationale"]
+               "state", "offer_status", "decision_rationale",
+               "herd_institution_id"]
+    check_offer_file(backfill_rows, resolutions, herd_ids)
     backfill_rows.sort(key=lambda r: (r["offer_status"], r["herd_inst_name_long"]))
     _sio2 = io.StringIO()
     w = _csv.DictWriter(_sio2, fieldnames=bfields, lineterminator="\n")
@@ -278,7 +439,10 @@ def main() -> int:
         "dollar_rate": dollar_rate, "anchor": FY2023_ANCHOR_KUSD,
         "offer_single": offer_single, "offer_seamb": offer_seamb,
         "offer_none": offer_none, "uplift": uplift, "ceiling": ceiling,
-        "n_herd_null": len(herd_null_names),
+        "n_open": len(open_names), "resolutions": resolutions,
+        "latest_name": latest_name, "native": native, "resolved": resolved,
+        "same_year": same_year, "fed2010_total": fed2010_total,
+        "resolved_inst": len(fs_uids & all_uids), "resolved_rate": resolved_rate,
     }
     _write_receipt(receipt, backfill_rows)
     return 0
@@ -317,53 +481,82 @@ def _write_receipt(r, backfill_rows) -> None:
       "UNITIDs. The dollar rate is the share of FY2023 higher-ed obligations "
       "whose native FedSupport UNITID is present in the HERD era-B panel.")
     a("")
-    a("## 1. Why the residual is HERD-side — and why most of it is NOT a clean backfill")
+    pct = lambda x, y: f"{x / y:.1%}"  # noqa: E731
+    n, z, sy = r["native"], r["resolved"], r["same_year"]
+    k = len(r["resolutions"])
+    a(f"### With the {k} reviewed resolutions")
     a("")
-    a("On the FedSupport side identity is now authoritative (native UNITID, "
-      "~90.2% of FY2023 higher-ed dollars carry one; the rest are the NCSES "
-      "`No match` sentinel). The join residual is therefore HERD-side, and it "
-      "splits into two structural classes — and the **dollar-dominant** one is "
-      "NOT trivially backfillable:")
+    a(f"On 2026-12-22 the Maintainer accepted UNITIDs for {k} HERD institutions "
+      "that carry none. They are matched on HERD `institution_id` and recorded in "
+      "`crosswalks/_shared/herd_unitid_resolutions.csv` and the spine's "
+      "`resolved_*` / `resolution_*` columns. HERD's own `ipeds_unitid` is unchanged.")
     a("")
-    a("- **System-vs-campus grain (Seam B) — the big-dollar class.** The "
-      "HERD-NULL institutions that carry the most money — **Johns Hopkins, Ohio "
-      "State, Texas A&M (College Station), University of Cincinnati, University "
-      "of Connecticut** — are exactly the ones FedSupport lists under "
-      "**multiple campus UNITIDs** (`Johns Hopkins U.` resolves to two native "
-      "UNITIDs, not one). So the native column does **not** hand us a single "
-      "UNITID for them; picking the campus is the Seam-B / IPEDS #4 "
-      "system→campus judgment, deliberately NOT made here.")
-    a("- **Clean single-UNITID NULLs — the small-dollar class.** The HERD-NULL "
-      "names that DO map to exactly one FedSupport native UNITID are smaller "
-      "institutions (Art Center, Bard, Embry-Riddle, Oregon State, Scripps, …); "
-      "these are the offerable backfills below, and they are worth only "
-      f"**+{r['uplift']/r['anchor']:.1%}** of the anchor.")
+    a("| Measure | Native | With resolutions |")
+    a("|---|---:|---:|")
+    a(f"| Institutions | {r['inst_rate']:.1%} | {pct(r['resolved_inst'], r['n_fs_uids'])} |")
+    a(f"| **Dollars, FY2023** | {r['dollar_rate']:.1%} | **{r['resolved_rate']:.1%}** |")
+    a(f"| Dollars, FY2010 | {pct(n['fed2010'], r['fed2010_total'])} | "
+      f"{pct(z['fed2010'], r['fed2010_total'])} |")
+    a(f"| **GSS graduate headcount, {GSS_YEAR}** | {pct(n['gss_hit'], n['gss_total'])} | "
+      f"**{pct(z['gss_hit'], z['gss_total'])}** |")
     a("")
-    a("**Correction vs the Phase-2 scope memo:** the memo implied the native "
-      "UNITID could backfill the HERD-NULL giants (e.g. Johns Hopkins → "
-      "162928). The build shows otherwise — those giants are multi-campus on "
-      "the FedSupport side, so they need the IPEDS #4 system→campus hierarchy, "
-      "not a one-line UNITID copy. This **reinforces** IPEDS #4's rationale "
-      "rather than weakening it (logged: `seeds/overrides.md`, v3.0 build "
-      "calibration).")
+    a(f"The GSS base is full-time plus part-time graduate students "
+      f"({n['gss_total']:,.0f}). First-year full-time students are already in the "
+      "full-time count and are not added again.")
+    a("")
+    fa, fb = sy["fed"]
+    ga, gb = sy["gss"]
+    a("These rates count a UNITID as matched if HERD carries the institution in any "
+      "era-B year. Requiring the same year gives "
+      f"{pct(fa['fed2023'], r['anchor'])} → {pct(fb['fed2023'], r['anchor'])} for "
+      f"FY2023 dollars and {pct(ga['gss_hit'], ga['gss_total'])} → "
+      f"{pct(gb['gss_hit'], gb['gss_total'])} for {GSS_YEAR} GSS headcount.")
+    a("")
+    a("A match identifies the institution. It does not mean equal scope: do not "
+      "compute obligation-to-spending ratios for `herd_broader` rows without "
+      "adjustment.")
+    a("")
+    a("| HERD ID | Institution | UNITID | Scope |")
+    a("|---|---|---:|---|")
+    for q in sorted(r["resolutions"], key=lambda q: q["herd_institution_id"]):
+        a(f"| {q['herd_institution_id']} | {r['latest_name'][q['herd_institution_id']]} | "
+          f"{q['resolved_unitid']} | `{q['resolution_scope']}` |")
+    a("")
+    a("## 1. Where the unmatched dollars are")
+    a("")
+    no_uid = 1 - r["fy23_total"] / r["anchor"]
+    a(f"With the resolutions, {1 - r['resolved_rate']:.1%} of FY2023 higher-ed "
+      "dollars are still unmatched, on two sides:")
+    a("")
+    a(f"- **Federal side, {no_uid:.1%}:** rows NCSES marks `No match`, with no "
+      "UNITID to join on. The HERD resolutions cannot recover these.")
+    a(f"- **HERD side, {1 - r['resolved_rate'] - no_uid:.1%}:** rows whose UNITID "
+      "no HERD era-B institution carries. Before the resolutions this was "
+      f"{1 - r['dollar_rate'] - no_uid:.1%}.")
+    a("")
+    a("**Correction (2026-12-22).** Earlier versions of this receipt said Johns "
+      "Hopkins, Ohio State, Texas A&M, Cincinnati and Connecticut could not be "
+      "resolved because FedSupport lists each under multiple campus UNITIDs. The "
+      "rows support that only for Texas A&M and Connecticut. For Johns Hopkins, "
+      "Ohio State and Cincinnati the second UNITID has 4, 17 and 1 rows in "
+      "the FY1971-2023 file, none in FY2023. All five are now resolved to the main campus, with "
+      "scope differences stated in the rationale. Which campuses belong to which "
+      "HERD record remains an IPEDS #4 question (Seam B).")
     a("")
     a("## 2. HERD-backfill OFFER — offer-only, Seam-B-gated, gated to IPEDS #4")
     a("")
-    a(f"Of the **{r['n_herd_null']}** HERD era-B names that carry NULL "
-      f"`ipeds_unitid` on every row: **{r['offer_single']}** match exactly one "
-      f"FedSupport native UNITID (offered), **{r['offer_seamb']}** match "
-      "multiple campus UNITIDs (system-vs-campus grain, **Seam B** — UNOFFERED, "
-      "no forced pick; this is where the dollar-dominant giants land), "
-      f"**{r['offer_none']}** have no FedSupport higher-ed match. **Per the "
-      "ratified disposition these offers are NOT written into the HERD panel** "
-      "— they record what the join would reach once the IPEDS #4 cycle "
-      "resolves HERD's UNITIDs.")
+    a(f"Leaving out the resolved institutions, **{r['n_open']}** HERD era-B names "
+      f"carry NULL `ipeds_unitid` on every row: **{r['offer_single']}** match exactly "
+      f"one FedSupport native UNITID (offered), **{r['offer_seamb']}** match multiple "
+      "campus UNITIDs (Seam B — UNOFFERED, no forced pick), "
+      f"**{r['offer_none']}** have no FedSupport higher-ed match. **These offers are "
+      "NOT written into the HERD panel** — they record what the join would reach "
+      "once the IPEDS #4 cycle resolves HERD's UNITIDs. Resolved institutions stay "
+      "in the offer file, one row per HERD name, with the status `resolved`.")
     a("")
-    a(f"If the single-candidate offers were backfilled into HERD, the FY2023 "
-      f"dollar-match would rise from **{r['dollar_rate']:.1%}** to only "
-      f"**{r['ceiling']:.1%}** (+{r['uplift']/r['anchor']:.1%}, "
-      f"${r['uplift']:,.0f}K) — the clean backfill is small; the large recovery "
-      "is gated behind the Seam-B campus resolution (IPEDS #4), not this offer.")
+    a(f"Accepting the remaining single-candidate offers too would raise the FY2023 "
+      f"dollar-match from **{r['resolved_rate']:.1%}** to **{r['ceiling']:.1%}** "
+      f"(${r['uplift']:,.0f}K).")
     a("")
     a("Top single-candidate backfill offers (HERD-NULL → FedSupport native UNITID):")
     a("")

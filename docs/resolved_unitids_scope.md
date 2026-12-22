@@ -142,13 +142,13 @@ README, `.zenodo.json` and `CITATION.cff` change once for v4.2.0, not in this pa
 
 ## 6. Checks before it is done
 
-- [ ] All 8 rows carry a verdict and a rationale.
-- [ ] Existing spine columns are identical for all 2,679 rows.
-- [ ] All 8 parquet hashes match `data/harmonized/MANIFEST.md`.
-- [ ] Native rates are unchanged at 38.6% and 78.5%. Resolved rates are 38.9% and 84.0%.
-- [ ] GSS 2024 is 91.8% → 97.0% on a total of 818,078.
-- [ ] Each build check fails when given a deliberately bad row.
-- [ ] Two builds are byte-identical, and the text files pass the runbook's validity gate.
+- [x] All 8 rows carry a verdict and a rationale.
+- [x] Existing spine columns are identical for all 2,679 rows.
+- [x] All 8 parquet hashes match `data/harmonized/MANIFEST.md`.
+- [x] Native rates are unchanged at 38.6% and 78.5%. Resolved rates are 38.9% and 84.0%.
+- [x] GSS 2024 is 91.8% → 97.0% on a total of 818,078.
+- [x] Each build check fails when given a deliberately bad row.
+- [x] Two builds are byte-identical, and the text files pass the runbook's validity gate.
 - [ ] The receipt is rerun after package B, because the federal file will change.
 
 ## 7. Decisions for the Maintainer
