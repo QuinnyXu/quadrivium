@@ -1,7 +1,7 @@
 # HERD Personnel Sibling — Deposit README
 
 **Artifact:** `data/harmonized/herd_personnel.parquet`
-**Pairing:** `data/harmonized/herd_panel.parquet` (financial sibling, 1973–2024)
+**Pairing:** `data/harmonized/herd_panel.parquet` (financial sibling, 1975–2025)
 **Source survey:** NSF Higher Education Research and Development (HERD), Q15
 (Headcount of research personnel) and Q16 (Full-time equivalents of research
 personnel).
@@ -17,8 +17,8 @@ total: researchers, technicians, support staff, and total. One row per
 (institution, year, measure_type, personnel_function), long format.
 
 This is the personnel half of a paired Zenodo deposit. The financial half
-(`herd_panel.parquet`) covers expenditure data 1973–2024; the personnel
-half covers research-personnel counts 2020–2024. Same provenance, same
+(`herd_panel.parquet`) covers expenditure data 1975–2025; the personnel
+half covers research-personnel counts 2022–2025. Same provenance, same
 harmonization decisions, separate artifacts because the question types
 don't share a value axis (dollars vs. people). The combined methods note
 (`docs/methods_notes/reconstructive_harmonization.md`) carries the
@@ -31,7 +31,7 @@ institution_id              VARCHAR  (era-B inst_id; FICE-style)
 ncses_inst_id               VARCHAR  (era-B identifier)
 ipeds_unitid                VARCHAR  (era-B identifier)
 inst_name_long              VARCHAR  (cold-reader convenience)
-year                        INTEGER  (2022–2024 microdata coverage)
+year                        INTEGER  (2022–2025 microdata coverage)
 era                         VARCHAR  (constant 'B'; parallel with financial)
 measure_type                VARCHAR  ('headcount' or 'fte')
 personnel_function          VARCHAR  ('researchers','technicians',
@@ -59,8 +59,8 @@ function only.
   aggregate-only form for FYs 2020–2021; no per-institution rows are
   available in the public-use microdata. These years are accessible via
   Table 26 directly and are out of scope for this parquet.
-- **2022–2024:** full microdata coverage (~14,859 rows total across the
-  three years).
+- **2022–2025:** full microdata coverage (20,043 rows total across the
+  four years).
 
 The published-vs-microdata split is the single largest scope boundary on
 this artifact. A consumer who wants 2020–2021 personnel totals at the
@@ -68,6 +68,16 @@ national level reads Table 26 (5-year longitudinal, FYs 2020–24); a
 consumer who wants institution-level personnel detail starts at FY 2022.
 
 ## Verification verdict
+
+**Current (FY 2025 update, 2026-12-22).** All 32 cells match NCSES Data Table 26
+in NSF 27-308 (FTE after rounding to whole numbers): 4 years (2022–2025) × 2 measures × 4 functions, with no
+population filter. See `validation/reports/herd_fy2025_update.md`.
+
+**Previous vintage (retained for the record).** The FY 2022/2023 divergence
+described below does not appear when current microdata is compared with the
+current Table 26, so the filter explanation given for it should be treated as
+superseded; comparing files and tables of different vintages is the likelier
+cause.
 
 Reconciled against NCSES Data Table 26 (NSF 26-304). 6-cell scope: 3 years
 (2022, 2023, 2024) × 2 measures (Headcount, FTE).
@@ -105,11 +115,11 @@ smaller scope.
 uv run python etl/build_herd_personnel.py
 
 # Regenerate the Table 26 verification grid:
-uv run python etl/spikes/personnel_table26_verify.py
+uv run python etl/spikes/herd_fy2025_anchor_verify.py
 ```
 
 Inputs:
-- `data/raw/herd/higher_education_r_and_d_{2022,2023,2024}.zip`
+- `data/raw/herd/higher_education_r_and_d_{2022,2023,2024,2025}.zip`
   (SHA-256s in `data/raw/MANIFEST.md`).
 - Anchors: `data/reference/nsf26304-tab026.pdf` (Table 26),
   `data/reference/nsf26304-taba-003.pdf` (Table A-3),

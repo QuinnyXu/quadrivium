@@ -8,14 +8,14 @@ of research personnel) microdata.
 
 Scope (this build, draft schema)
 --------------------------------
-- **Years covered:** 2022, 2023, 2024 (microdata-only this build).
+- **Years covered:** 2022, 2023, 2024, 2025 (microdata-only this build).
   2020 and 2021 are aggregate-only in the public-use file (no Q15/Q16
   rows in the per-year CSVs); their published aggregates land at Phase 2
   reconciliation against NCSES Data Table 26 (NSF 26-304), if at all.
 - **Era:** B-only. Q15/Q16 are era-B questions; no era-A counterpart
   exists. The era flag column is constant 'B' but retained for parallel
   reading with the financial panel.
-- **Microdata structure (verified empirically across all three years):**
+- **Microdata structure (verified empirically across all four years):**
   ``questionnaire_no in ('15', '16')`` rows carry ``row='Total'`` and
   ``column in {'Researchers', 'Technicians', 'Support Staff', 'Total'}``.
   No discipline axis, no source-of-funds axis, no
@@ -41,7 +41,7 @@ Schema (draft — locked at Phase 2 panel touch)
     ncses_inst_id               VARCHAR  (era-B identifier)
     ipeds_unitid                VARCHAR  (era-B identifier)
     inst_name_long              VARCHAR  (cold-reader convenience)
-    year                        INTEGER  (2022-2024)
+    year                        INTEGER  (2022-2025)
     era                         VARCHAR  ('B' constant; parallel with financial)
     measure_type                VARCHAR  ('headcount' or 'fte')
     personnel_function          VARCHAR  ('researchers','technicians',
@@ -109,13 +109,13 @@ from etl._load import read_herd_csv, csv_member_for, zip_path_for  # noqa: E402
 
 # Microdata year coverage. 2020/2021 are aggregate-only in the public-use file
 # (verified empirically by `etl/spikes/probe_q15_q16_structure.py`).
-PERSONNEL_MICRODATA_YEARS = (2022, 2023, 2024)
+PERSONNEL_MICRODATA_YEARS = (2022, 2023, 2024, 2025)
 
 # FY24 Guide canonical question labels (page 6 Q15/Q16 bullets).
 Q15_CANONICAL = "Headcount of research personnel"
 Q16_CANONICAL = "Full-time equivalents of research personnel"
 
-# Raw HERD CSV question labels observed in 2022/2023/2024 microdata.
+# Raw HERD CSV question labels observed in 2022/2023/2024/2025 microdata.
 # Drift pattern matches Q5 ('Clinical trials' vs canonical 'Clinical trial
 # R&D expenditures') — surfaced at HD 2.1.b Diagnostic 2 and recorded in
 # crosswalks/question_map.csv.raw_question_label for build-code joins.

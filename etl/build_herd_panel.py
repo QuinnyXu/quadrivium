@@ -5,7 +5,7 @@ Skeleton + Stages 1-3 for HD 2.4.a (round 1 of HD 2.4 implementation).
 Stages 4-10 carry signatures only; bodies land in HD 2.4.b through .i per
 the §10 timeline in `docs/methods_notes/herd_panel_etl_scoping.md`.
 
-Reads `data/raw/herd/higher_education_r_and_d_{1973..2024}.zip` via
+Reads `data/raw/herd/higher_education_r_and_d_{1973..2025}.zip` via
 `etl._load.read_herd_csv`, joins discipline crosswalks, and (in HD 2.4.b
 onward) writes the era-A direct + era-B reconstructed panel to
 `data/harmonized/herd_panel.parquet` with the 20-column schema locked at
@@ -46,7 +46,11 @@ import duckdb
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from etl._load import read_herd_csv, read_herd_short_form_csv  # noqa: E402
+from etl._load import (  # noqa: E402
+    read_herd_csv,
+    read_herd_short_form_csv,
+    source_file_name,
+)
 
 # --------------------------------------------------------------------------- #
 # Module constants (scoping doc §6.1)
@@ -55,7 +59,7 @@ from etl._load import read_herd_csv, read_herd_short_form_csv  # noqa: E402
 # Era boundary year (CLAUDE.md §6 era handling). Mirror of `etl._load.ERA_A_LAST`.
 ERA_A_LAST_YEAR = 2009
 
-# Field-level panel coverage: 1975-2024 inclusive (50 years).
+# Field-level panel coverage: 1975-2025 inclusive (51 years).
 #
 # Three-exclusion audit trail:
 #
@@ -80,7 +84,7 @@ ERA_A_LAST_YEAR = 2009
 # level (`if year < PANEL_FIRST_YEAR: continue`) parallel to its existing
 # `if year > ERA_A_LAST_YEAR: continue` ceiling.
 PANEL_FIRST_YEAR = 1975
-PANEL_YEARS = range(PANEL_FIRST_YEAR, 2025)
+PANEL_YEARS = range(PANEL_FIRST_YEAR, 2026)
 
 # FY24 Guide canonical question names (scoping doc §6.1).
 ERA_A_FIELD_QUESTION = "Expenditures by S&E field"
@@ -127,7 +131,7 @@ SHORT_FORM_Q2_RAW = "Expenditures by major field and source"
 
 # Short-form year coverage; mirrors `etl._load.SHORT_FORM_YEAR_MIN/MAX`.
 SHORT_FORM_FIRST_YEAR = 2012
-SHORT_FORM_LAST_YEAR = 2024
+SHORT_FORM_LAST_YEAR = 2025
 
 # In-scope era-B canonical question labels (scoping doc §6.2 Stage 2,
 # HD 2.4.a Track 2 Option 2 lock 2026-05-09). Stage 2 expands these
@@ -544,7 +548,7 @@ def filter_in_scope_questions(
     field-level question or the era-A equipment question (Items 2 and
     3 in FY24 Guide terminology). Era-A has no Q4/Q5 carve-outs.
 
-    Era B (2010-2024) — keep rows where ``question`` matches a canonical
+    Era B (2010-2025) — keep rows where ``question`` matches a canonical
     or raw label of any in-scope question (Q4, Q5, Q9, Q11, Q14) per
     `_xwalk_question_map_in_scope`, the canonical-or-raw label set
     expanded by `_load_question_map_crosswalk()`. Filter primitive is a
@@ -899,7 +903,7 @@ def build_era_b_components(
 
     Three sub-paths assembled into one UNION ALL relation:
 
-    1. **Standard-form Q9/Q11/Q14 path** (years 2010-2024). For each
+    1. **Standard-form Q9/Q11/Q14 path** (years 2010-2025). For each
        year:
          - Load via `read_herd_csv(year, con)` (Stage 1).
          - Filter to era-B in-scope questions via the
@@ -921,7 +925,7 @@ def build_era_b_components(
            `expenditure_type` keyed off question (Q9/Q11 -> 'r&d',
            Q14 -> 'r&d_equipment').
 
-    2. **Short-form Q2 path** (years 2012-2024 per
+    2. **Short-form Q2 path** (years 2012-2025 per
        `SHORT_FORM_FIRST_YEAR`/`SHORT_FORM_LAST_YEAR`). For each year:
          - Load via `read_herd_short_form_csv(year, con)`.
          - Filter to Short Form Q2 raw or canonical label.
@@ -933,7 +937,7 @@ def build_era_b_components(
            ='Total'), `expenditure_type='r&d'`. Per scoping doc §9.1
            (revised at HD 2.4.b round 1 per Vision Option (b)).
 
-    3. **Q4/Q5 carve-out rows** (years 2010-2024). Stage 5 does NOT
+    3. **Q4/Q5 carve-out rows** (years 2010-2025). Stage 5 does NOT
        emit these as panel rows — they are institution-year attributes
        per scoping doc §1(c) / Stage 8. The Stage 2 filter admits them
        so a single per-year scan feeds both Stage 5 and the eventual
@@ -953,18 +957,13 @@ def build_era_b_components(
 
     # --- Path 1: standard-form Q9/Q11/Q14 ---------------------------- #
     for year in years:
-        if year < 2010 or year > 2024:
+        if year < 2010 or year > 2025:
             continue
         rel1 = load_year(year, con)
         rel2 = filter_in_scope_questions(rel1, "B", con)
         rel3 = normalize_discipline(rel2, con)
         sub_sql = rel3.sql_query()
-        # Era-B file naming: 'herd_YYYY.csv' (2010-2015), 'herdYYYY.csv'
-        # (2016-2024). Per etl/_load.py:csv_member_for.
-        if year <= 2015:
-            source_file_literal = f"herd_{year}.csv"
-        else:
-            source_file_literal = f"herd{year}.csv"
+        source_file_literal = source_file_name(year)
         projected_sql = f"""
             SELECT
                 CAST(inst_id AS VARCHAR)            AS institution_id,
@@ -1339,7 +1338,7 @@ def build_attribute_table(
         clinical_trials_value, source_file, notes``
 
     One row per distinct (institution_id, year) pair in the assembled
-    panel. For era-B years (2010-2024): Q4 ('Medical school
+    panel. For era-B years (2010-2025): Q4 ('Medical school
     R&D expenditures' canonical / 'Medical school expenditures' raw)
     and Q5 ('Clinical trial R&D expenditures' canonical / 'Clinical
     trials' raw) are pivoted onto the (inst, year) row.
@@ -1362,7 +1361,7 @@ def build_attribute_table(
     are computed as `value / institution_year_total_rd` where the
     denominator is the institution-year R&D total at
     `discipline_fine='All'` from the assembled panel:
-      - Era-B 2010-2024: source_class='all_source',
+      - Era-B 2010-2025: source_class='all_source',
         expenditure_type='r&d', form_type='standard',
         source_questionnaire_no='9+11' (the reconstructed Q9+Q11
         institution-year-total row at the 'All' discipline grain).
@@ -1390,15 +1389,10 @@ def build_attribute_table(
 
     # --- Build Q4/Q5 raw extracts per era-B year --------------------- #
     q4_q5_year_parts: list[str] = []
-    for year in range(2010, 2025):
+    for year in range(2010, 2026):
         rel = load_year(year, con)
         sub_sql = rel.sql_query()
-        # Era-B file naming: 'herd_YYYY.csv' (2010-2015), 'herdYYYY.csv'
-        # (2016-2024). Per etl/_load.py:csv_member_for.
-        if year <= 2015:
-            source_file_literal = f"herd_{year}.csv"
-        else:
-            source_file_literal = f"herd{year}.csv"
+        source_file_literal = source_file_name(year)
         # Q4: project to (inst_id, year, med_school_value, source_file).
         # Q5: project to (inst_id, year, clinical_trials_value, source_file)
         #     using ONLY row='Total' per §1(c) schema (the Federal/
@@ -1476,8 +1470,11 @@ def build_attribute_table(
     # Era-B rows: pivoted Q4/Q5 values + computed shares.
     attribute_sql = """
         WITH distinct_inst_year AS (
-            SELECT DISTINCT institution_id, year, era
+            -- MIN picks the standard-form file ('herd...') over the
+            -- short-form file ('short...') if both ever occur.
+            SELECT institution_id, year, era, MIN(source_file) AS source_file
             FROM _stage8_panel
+            GROUP BY institution_id, year, era
         )
         SELECT
             d.institution_id                              AS institution_id,
@@ -1501,11 +1498,9 @@ def build_attribute_table(
             END                                            AS clinical_trials_share,
             q.med_school_value                             AS med_school_value,
             q.clinical_trials_value                        AS clinical_trials_value,
-            -- source_file: era-B uses the year-specific HERD CSV;
-            -- era-A uses the era-A naming pattern (herd_YYYY.csv).
-            COALESCE(q.source_file,
-                     'herd_' || CAST(d.year AS VARCHAR) || '.csv')
-                                                           AS source_file,
+            -- source_file: the Q4/Q5 file where present, otherwise the
+            -- file the institution-year's panel rows came from.
+            COALESCE(q.source_file, d.source_file)         AS source_file,
             CAST(NULL AS VARCHAR)                          AS notes
         FROM distinct_inst_year d
         LEFT JOIN _stage8_q4_q5 q
@@ -2131,14 +2126,14 @@ def smoke_test_stage_4(
     (PANEL_FIRST_YEAR=1975 through ERA_A_LAST_YEAR=2009; FY 1972 / 1973
     / 1974 are carved out per scoping doc §3(a) and HD 2.4.b round 1
     Vision verdict 2026-05-10 Category II option (a)). For era-B years
-    (2010-2024), the smoke test runs Stages 1-3 to surface a *raw
+    (2010-2025), the smoke test runs Stages 1-3 to surface a *raw
     in-scope row count* preview alongside era-A panel rows, so the
     maintainer can see the full panel + era-B-preview shape in one
     report. Era-B preview is intentionally Stages-1-3-only because
     Stage 5 has not yet shipped at HD 2.4.b round 1 run time.
 
     What it checks:
-      - Per-year row count distribution 1975-2024 (era-A panel rows
+      - Per-year row count distribution 1975-2025 (era-A panel rows
         post-Stage-4; era-B Stage-2 in-scope row counts as preview).
       - Pre-1981 fingerprint: rows for 1975-1980 are expected to come
         from `Expenditures by S&E field` only (no Item 3 equipment
@@ -2184,7 +2179,7 @@ def smoke_test_stage_4(
     print(f"\nStage 4 panel rows (era-A, {PANEL_FIRST_YEAR}-{ERA_A_LAST_YEAR}): "
           f"{n_total:,}")
     print(f"Stage 4 build wall time: {build_elapsed:.2f}s")
-    print(f"Year scope: PANEL_YEARS=range({PANEL_FIRST_YEAR}, 2025); "
+    print(f"Year scope: PANEL_YEARS=range({PANEL_FIRST_YEAR}, 2026); "
           f"era-A subset = [{PANEL_FIRST_YEAR}, {ERA_A_LAST_YEAR}].")
     print("Carve-out: 1972 (no field-level question) and 1973-1974 "
           "(Guide-undocumented status='c'; HD 2.4.b round 1 Vision verdict "
@@ -2362,11 +2357,11 @@ def smoke_test_stage_4(
                   f"qf={qf!r:<12s} sq={sq_short!r}")
 
     # --- Era-B preview: Stage 1+2 row counts (no panel projection yet) --- #
-    print("\n--- Era-B preview: Stages 1-2 in-scope row counts (2010-2024) ---")
+    print("\n--- Era-B preview: Stages 1-2 in-scope row counts (2010-2025) ---")
     print("  (Stage 5 has not shipped yet; this is the raw in-scope")
     print("   row stream Stage 5 will project at HD 2.4.b round 2.)")
     print("  year   in_scope_rows   Q4     Q5     Q9     Q11    Q14")
-    for year in range(2010, 2025):
+    for year in range(2010, 2026):
         rel1 = load_year(year, con)
         rel2 = filter_in_scope_questions(rel1, "B", con)
         n_in_scope = rel2.aggregate("COUNT(*) AS n").fetchone()[0]
@@ -2406,7 +2401,7 @@ def smoke_test_stage_4(
 def smoke_test_stage_5(
     con: Optional[duckdb.DuckDBPyConnection] = None,
 ) -> None:
-    """Run Stage 5 end-to-end across 2010-2024; print sanity (HD 2.4.b).
+    """Run Stage 5 end-to-end across 2010-2025; print sanity (HD 2.4.b).
 
     Stage 5 emits era-B per-component rows: Q9 (federal), Q11
     (nonfederal), Q14 (all_source equipment) from standard-form, plus
@@ -2415,9 +2410,9 @@ def smoke_test_stage_5(
     emit them as panel rows.
 
     What it checks:
-      - Per-year row count distribution 2010-2024 by question (Q9, Q11,
+      - Per-year row count distribution 2010-2025 by question (Q9, Q11,
         Q14, Short Form Q2).
-      - form_type distribution per year: FY 2012-2024 should show both
+      - form_type distribution per year: FY 2012-2025 should show both
         'standard' and 'short' rows; FY 2010-2011 should be 100%
         'standard'.
       - source_class distribution (federal / nonfederal / all_source).
@@ -2444,14 +2439,14 @@ def smoke_test_stage_5(
 
     # --- Stage 5 build ---------------------------------------------------- #
     t_build = time.perf_counter()
-    era_b_years = range(2010, 2025)
+    era_b_years = range(2010, 2026)
     stage5_rel = build_era_b_components(era_b_years, con)
     con.execute("DROP TABLE IF EXISTS _stage5_panel")
     con.execute(f"CREATE TEMP TABLE _stage5_panel AS {stage5_rel.sql_query()}")
     build_elapsed = time.perf_counter() - t_build
 
     n_total = con.execute("SELECT COUNT(*) FROM _stage5_panel").fetchone()[0]
-    print(f"\nStage 5 panel rows (era-B, 2010-2024): {n_total:,}")
+    print(f"\nStage 5 panel rows (era-B, 2010-2025): {n_total:,}")
     print(f"Stage 5 build wall time: {build_elapsed:.2f}s")
 
     # --- Schema check ----------------------------------------------------- #
@@ -2621,14 +2616,14 @@ def smoke_test_stage_5(
 def smoke_test_stage_6(
     con: Optional[duckdb.DuckDBPyConnection] = None,
 ) -> None:
-    """Run Stage 6 end-to-end across 2010-2024; print sanity (HD 2.4.c).
+    """Run Stage 6 end-to-end across 2010-2025; print sanity (HD 2.4.c).
 
     Stage 6 reconstructs era-B `source_class='all_source'` rows from
     Q9 (federal) + Q11 (nonfederal) Stage 5 fragments per the W4-locked
     rule in `crosswalks/era_b_reconstruction_rule.yaml`.
 
     What it checks:
-      - Per-year all_source row count distribution 2010-2024.
+      - Per-year all_source row count distribution 2010-2025.
       - Total reconstructed row count + share-by-overlap-case (both
         present, Q9-absent, Q11-absent).
       - `quality_flag` distribution on reconstructed rows.
@@ -2661,7 +2656,7 @@ def smoke_test_stage_6(
 
     # --- Build Stage 5 (input to Stage 6) -------------------------------- #
     t_s5 = time.perf_counter()
-    era_b_years = range(2010, 2025)
+    era_b_years = range(2010, 2026)
     stage5_rel = build_era_b_components(era_b_years, con)
     con.execute("DROP TABLE IF EXISTS _stage5_panel")
     con.execute(f"CREATE TEMP TABLE _stage5_panel AS {stage5_rel.sql_query()}")
@@ -2717,7 +2712,7 @@ def smoke_test_stage_6(
             print(f"    [{i:2d}] {mark:5s}  expected={e}  actual={a}")
 
     # --- Per-year row count distribution ------------------------------- #
-    print("\n--- Per-year era-B reconstructed all_source row counts (2010-2024) ---")
+    print("\n--- Per-year era-B reconstructed all_source row counts (2010-2025) ---")
     rows = con.execute(
         """
         SELECT year, COUNT(*) AS n
@@ -3188,8 +3183,8 @@ def build_panel(
       Stage 1-3 — Raw ingestion + question filtering + discipline
                   normalization (called inline by Stages 4 and 5).
       Stage 4 — Era-A direct rows (1975-2009 per FY 1975 floor).
-      Stage 5 — Era-B per-component rows (2010-2024 standard-form
-                Q9/Q11/Q14 + 2012-2024 short-form Q2).
+      Stage 5 — Era-B per-component rows (2010-2025 standard-form
+                Q9/Q11/Q14 + 2012-2025 short-form Q2).
       Stage 6 — Era-B all_source reconstruction (Q9+Q11 FULL OUTER
                 JOIN with COALESCE-to-zero + least-good-flag-wins
                 propagation).
@@ -3223,9 +3218,9 @@ def build_panel(
     n4 = con.execute("SELECT COUNT(*) FROM _panel_stage_4").fetchone()[0]
     print(f"  Stage 4 rows: {n4:,}  ({time.perf_counter() - t0:.2f}s)")
 
-    print("Stage 5 — era-B per-component rows (2010-2024)...")
+    print("Stage 5 — era-B per-component rows (2010-2025)...")
     t0 = time.perf_counter()
-    era_b_components_rel = build_era_b_components(range(2010, 2025), con)
+    era_b_components_rel = build_era_b_components(range(2010, 2026), con)
     con.execute("DROP TABLE IF EXISTS _panel_stage_5")
     con.execute(
         f"CREATE TEMP TABLE _panel_stage_5 AS "

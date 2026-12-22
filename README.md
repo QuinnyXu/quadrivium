@@ -2,7 +2,7 @@
 
 Open-source harmonization of U.S. higher-education survey data into reproducible analytical panels.
 
-The current scope is three integrated datasets: **NSF HERD** (Higher Education Research and Development survey, FY 1972–2024) — the R&D expenditure-OUT face; **Federal S&E Support** (NSF Survey of Federal Science and Engineering Support to Universities, Colleges, and Nonprofit Institutions, FY 1971–2023) — the federal funding-IN face; and **NSF GSS** (Survey of Graduate Students and Postdoctorates in Science and Engineering, FY 1972–2024) — the human-capital face (the federally-supported graduate students and postdocs research funding trains) — joined on the institution-year via a cross-survey identity spine and GSS's native IPEDS UnitID, completing the funding → people → productivity picture. The roadmap continues with the IPEDS IC snapshot (dataset #4), then other NCSES surveys.
+The current scope is three integrated datasets: **NSF HERD** (Higher Education Research and Development survey, FY 1972–2025) — the R&D expenditure-OUT face; **Federal S&E Support** (NSF Survey of Federal Science and Engineering Support to Universities, Colleges, and Nonprofit Institutions, FY 1971–2023) — the federal funding-IN face; and **NSF GSS** (Survey of Graduate Students and Postdoctorates in Science and Engineering, FY 1972–2024) — the human-capital face (the federally-supported graduate students and postdocs research funding trains) — joined on the institution-year via a cross-survey identity spine and GSS's native IPEDS UnitID, completing the funding → people → productivity picture. The roadmap continues with the IPEDS IC snapshot (dataset #4), then other NCSES surveys.
 
 ## What makes this different
 
@@ -20,9 +20,9 @@ This is not a bridge across discontinuities. It is the discipline of making oper
 
 ## Canonical artifacts
 
-- **`data/harmonized/herd_panel.parquet`** — 50-year field-level R&D expenditure panel (FY 1975–2024), two parallel reconstructed series across the 2010 era boundary.
+- **`data/harmonized/herd_panel.parquet`** — 51-year field-level R&D expenditure panel (FY 1975–2025), two parallel reconstructed series across the 2010 era boundary.
 - **`data/harmonized/herd_panel_attributes.parquet`** — institution-year Q4/Q5 attribute sibling: medical-school and clinical-trials share and value columns.
-- **`data/harmonized/herd_personnel.parquet`** — Q15 headcount + Q16 FTE personnel panel for FY 2022–2024 (the microdata-bearing years; NCSES Data Table 26 publishes institution totals for FY 2020–2024, but FY 2020–2021 are aggregate-only, with no per-institution microdata). Carries no `quality_flag` column — a documented imputation-provenance asymmetry with the financial panel (see [`docs/methods_notes/herd_panel_etl_scoping.md`](docs/methods_notes/herd_panel_etl_scoping.md) §12).
+- **`data/harmonized/herd_personnel.parquet`** — Q15 headcount + Q16 FTE personnel panel for FY 2022–2025 (the microdata-bearing years; NCSES Data Table 26 publishes totals for FY 2020–2025, but FY 2020–2021 are aggregate-only, with no per-institution microdata). Carries no `quality_flag` column — a documented imputation-provenance asymmetry with the financial panel (see [`docs/methods_notes/herd_panel_etl_scoping.md`](docs/methods_notes/herd_panel_etl_scoping.md) §12).
 - **`data/harmonized/fedsupport_obligations.parquet`** — Federal S&E Support full-series long panel (FY 1971–2023): federal S&E obligations by department × agency × broad/detailed activity × institution × type × state, with a native IPEDS UnitID and a `na_*`/`no_match`/`matched` status column. All universes (higher-ed / nonprofit / FFRDC) are carried; filter via `institution_type`.
 - **`data/harmonized/fedsupport_institution_year.parquet`** — HERD-join-ready aggregate: higher-ed (academic + consortium), matched-UNITID, aggregated to `(fiscal_year, ipeds_unitid)` with R&D / S&E-support / total obligation columns. R&D-broad is the like-for-like counterpart to HERD federal R&D expenditure. See the discontinuity methods note [`docs/methods_notes/fedsupport/discontinuities.md`](docs/methods_notes/fedsupport/discontinuities.md).
 - **`data/harmonized/gss_support.parquet`** — GSS funding-of-human-capital face: full-time graduate students by support mechanism × federal agency × federal/nonfederal, FY 1972–2024, native IPEDS UnitID. The direct join to HERD/FedSupport federal agencies (NIH, NSF, DOD, DOE, USDA, NASA).
@@ -37,6 +37,7 @@ Companion validation reports in `validation/reports/` carry the reconciliation a
 git clone https://github.com/QuinnyXu/quadrivium.git quadrivium
 cd quadrivium
 uv sync
+uv run etl/acquire_herd_2020_repair.py            # repair the truncated NCSES FY 2020 CSV (once)
 uv run python etl/build_herd_panel.py             # rebuild HERD financial + attribute parquets
 uv run python etl/build_herd_personnel.py         # rebuild HERD personnel parquet
 uv run python etl/build_fedsupport_obligations.py # rebuild Federal S&E Support panels
@@ -61,9 +62,9 @@ A cold reader with the lockfile, the raw zips named in `data/raw/MANIFEST.md`, a
 
 **Ships in the deposit** (tracked in git, CC-BY-4.0): the three harmonized parquets in `data/harmonized/` — SHA-256s pinned in [`data/harmonized/MANIFEST.md`](data/harmonized/MANIFEST.md) — plus the crosswalks, the methods notes, the validation reports, the NCSES reference PDFs (`data/reference/`), the lockfile, and the build scripts. You can use the harmonized panels directly, or rebuild them.
 
-**Fetched from NSF** (not redistributed): the 53 raw HERD year zips and 13 short-form zips. Their SHA-256s and download URLs are in [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md); they are U.S. government work, staged by checksum rather than redistributed (the provenance-clean choice — the zip is the bit-identical artifact NSF shipped). A consumer rebuilding from raw obtains them from NSF's HERD archive.
+**Fetched from NSF** (not redistributed): the 54 raw HERD year zips and 14 short-form zips. Their SHA-256s and download URLs are in [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md); they are U.S. government work, staged by checksum rather than redistributed (the provenance-clean choice — the zip is the bit-identical artifact NSF shipped). A consumer rebuilding from raw obtains them from NSF's HERD archive.
 
-**The integrity round-trip:** raw-zip SHAs (NSF-fetched, `data/raw/MANIFEST.md`) → `uv sync` + build → harmonized-parquet SHAs (deposit-shipped, `data/harmonized/MANIFEST.md`). A consumer who fetches the raw zips, verifies them against `data/raw/MANIFEST.md`, runs `uv sync` and the build scripts, reproduces the harmonized SHAs in `data/harmonized/MANIFEST.md`. This round-trip is verified end-to-end from a clean checkout (the harmonized panel rebuilds to the exact pinned SHA, and the FY 2024 verification grid re-asserts 58/58 at +0.000%).
+**The integrity round-trip:** raw-zip SHAs (NSF-fetched, `data/raw/MANIFEST.md`) → `uv sync` + build → harmonized-parquet SHAs (deposit-shipped, `data/harmonized/MANIFEST.md`). A consumer who fetches the raw zips, verifies them against `data/raw/MANIFEST.md`, runs `uv sync` and the build scripts, reproduces the harmonized SHAs in `data/harmonized/MANIFEST.md`. This round-trip is verified end-to-end from a clean checkout (the harmonized panel rebuilds to the exact pinned SHA, and the FY 2024 verification grid re-asserts 58/58). The FY 2025 update is reconciled to NSF 27-308 in [`validation/reports/herd_fy2025_update.md`](validation/reports/herd_fy2025_update.md), which also lists the prior-year revisions NCSES made in the same release.
 
 Methods-note figures are not deposit runtime. To rebuild figures:
 
@@ -118,7 +119,7 @@ If you use quadrivium's harmonized panels in research, please cite the deposit a
 
 **Plain text:**
 
-> Quadrivium contributors (2026). *Quadrivium: Reconstructive Harmonization of U.S. Higher-Education Survey Data.* Version 4.0.1. Zenodo. DOI: [10.5281/zenodo.20404785](https://doi.org/10.5281/zenodo.20404785) (concept DOI, all versions; see `CITATION.cff`). License: CC-BY-4.0. Version 4.0 contains three datasets — HERD (R&D expenditure-OUT panels), Federal S&E Support (federal funding-IN), and NSF GSS (graduate-student & postdoc human-capital, FY 1972–2024) — joined on the institution-year via the cross-survey institution-identity spine. GSS field names are provisional (count-matched; see `CITATION.cff` and the GSS methods note).
+> Quadrivium contributors (2026). *Quadrivium: Reconstructive Harmonization of U.S. Higher-Education Survey Data.* Version 4.1.0. Zenodo. DOI: [10.5281/zenodo.20404785](https://doi.org/10.5281/zenodo.20404785) (concept DOI, all versions; see `CITATION.cff`). License: CC-BY-4.0. Version 4.1 contains three datasets — HERD (R&D expenditure-OUT panels), Federal S&E Support (federal funding-IN), and NSF GSS (graduate-student & postdoc human-capital, FY 1972–2024) — joined on the institution-year via the cross-survey institution-identity spine. GSS field names are provisional (count-matched; see `CITATION.cff` and the GSS methods note).
 
 **BibTeX:**
 
@@ -127,10 +128,10 @@ If you use quadrivium's harmonized panels in research, please cite the deposit a
   author    = {{Quadrivium contributors}},
   title     = {{Quadrivium: Reconstructive Harmonization of U.S. Higher-Education Survey Data}},
   year      = {2026},
-  version   = {4.0.1},
+  version   = {4.1.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20404785},
-  note      = {Concept DOI (all versions); v4.0.1 version DOI 10.5281/zenodo.23093309 (corrects a HERD duplicate-row defect in v1.0.0-v4.0.0); v4.0.0 version DOI 10.5281/zenodo.20530949; v3.0.0 version DOI 10.5281/zenodo.20514381; v2.0.0 version DOI 10.5281/zenodo.20469884; v1.0.0 (HERD-only) version DOI 10.5281/zenodo.20404786. Data CC-BY-4.0; code MIT.}
+  note      = {Concept DOI (all versions); v4.1.0 adds HERD FY 2025; v4.0.1 version DOI 10.5281/zenodo.23093309 (corrects a HERD duplicate-row defect in v1.0.0-v4.0.0); v4.0.0 version DOI 10.5281/zenodo.20530949; v3.0.0 version DOI 10.5281/zenodo.20514381; v2.0.0 version DOI 10.5281/zenodo.20469884; v1.0.0 (HERD-only) version DOI 10.5281/zenodo.20404786. Data CC-BY-4.0; code MIT.}
 }
 ```
 

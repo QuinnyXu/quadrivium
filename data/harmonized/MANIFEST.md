@@ -1,5 +1,7 @@
 # `data/harmonized/` Manifest
 
+HERD rows updated 2026-12-22 (FY 2025 added; FY 2010–2024 rebuilt from the NCSES reissue — see `validation/reports/herd_fy2025_update.md`).
+
 Generated: 2026-05-25 (Skipper, Stage 2 deposit packaging; Decision A — pin harmonized-parquet SHA-256s for citation).
 
 Parallel to `data/raw/MANIFEST.md` (collected raw data) and `data/reference/MANIFEST.md` (queried-from-public-sources material). This MANIFEST is the integrity anchor for the harmonized analytical panels the deposit ships.
@@ -14,9 +16,9 @@ The SHA-256s below are the **packaging anchor**: they pin the exact bytes the de
 
 | SHA-256 | Bytes | File | Description |
 |---------|-------|------|-------------|
-| `050e874a0a056be7e0fce2a99d2e0f6778b9d534d85a1753366c7dcee843ddf8` | 5,916,130 | `herd_panel.parquet` | 50-year field-level R&D expenditure panel, FY 1975–2024; two parallel reconstructed series across the 2010 era boundary (era-A direct 1975–2009, era-B reconstructed 2010–2024 via the Q9+Q11 rule). Carries the `quality_flag` column. |
-| `b3b937ebfe54d1c2a55e08144c2fed6eeea0693e360b143e6936718d81e4e101` | 108,811 | `herd_personnel.parquet` | Q15 headcount + Q16 FTE personnel panel, FY 2022–2024 (microdata-bearing years; FY 2020–2021 are aggregate-only in NCSES Data Table 26, no per-institution microdata). No `quality_flag` column — documented imputation-provenance asymmetry vs. the financial panel (README; scoping §12). |
-| `216b8df8510fc03ce3d425e4395f2691dd723e1c384509675ebd5c276a6e6d81` | 151,158 | `herd_panel_attributes.parquet` | Institution-year Q4/Q5 attribute sibling: medical-school and clinical-trials share and value columns (era-B; era-A NULL). |
+| `f50f8c87714be657414e1c8985ef2483ec5d64da328b5fd6a22c24fdbc42230b` | 6,175,985 | `herd_panel.parquet` | 51-year field-level R&D expenditure panel, FY 1975–2025; two parallel reconstructed series across the 2010 era boundary (era-A direct 1975–2009, era-B reconstructed 2010–2025 via the Q9+Q11 rule). Carries the `quality_flag` column. |
+| `0b9d982acf5737677888a03607575e31ca9ed08c067bb86b410552097a1224a4` | 133,587 | `herd_personnel.parquet` | Q15 headcount + Q16 FTE personnel panel, FY 2022–2025 (microdata-bearing years; FY 2020–2021 are aggregate-only in NCSES Data Table 26, no per-institution microdata). No `quality_flag` column — documented imputation-provenance asymmetry vs. the financial panel (README; scoping §12). |
+| `c32b60b93ac7c7ad541443b4776b4baebc47e40e1de1a58698c09b92e44f8500` | 160,024 | `herd_panel_attributes.parquet` | Institution-year Q4/Q5 attribute sibling: medical-school and clinical-trials share and value columns (era-B; era-A NULL). |
 | `33511ffcbf791b931d793ab02a4ee2648b329c38b400f17edd46652220bd8e64` | 3,163,984 | `fedsupport_obligations.parquet` | Federal S&E Support full-series long panel, FY1971–FY2023 (v3.0 re-base): one row per dept × agency × broad/detailed activity × institution × type × state, with native IPEDS UnitID + status. All universes (higher-ed / nonprofit / FFRDC); filter via `institution_type`. Built by `etl/build_fedsupport_obligations.py`. |
 | `5f6e0d215307bf3bb9ea51f0c70c3f3320a5379651c813309769fb12dea8b352` | 730,708 | `fedsupport_institution_year.parquet` | HERD-join-ready aggregate: higher-ed (academic+consortium), matched-UNITID, aggregated to (fiscal_year, ipeds_unitid) with R&D / S&E-support / total obligation columns. |
 | `9b4b748b7c5bc84f020cf594de7795af2f8939f3db1f818f9b0bc6483b6a4bc6` | 10,121,853 | `gss_pd_nfr.parquet` | GSS postdoc + non-faculty-researcher face (dataset #3): long-format, FY1972–2024, native-UNITID-keyed. **Overlapping-marginal grain** — each row tagged `measure_group` (support / demographic / degree / citizenship / nfr …); sum WITHIN a group only. Non-zero grain; field names deferred. Built by `etl/build_gss_pd_nfr.py` from `crosswalks/gss/pd_nfr_column_map.csv`. §5 PASS vs Tables 1-9b/3-2/3-4/1-2a; validation `validation/reports/gss/gss_pd_nfr_validation.md`. |
@@ -44,6 +46,7 @@ To regenerate the parquets themselves from raw inputs:
 
 ```bash
 uv sync
+uv run etl/acquire_herd_2020_repair.py       # FY 2020 CSV repair (acquisition, once)
 uv run python etl/build_herd_panel.py        # herd_panel.parquet + herd_panel_attributes.parquet
 uv run python etl/build_herd_personnel.py    # herd_personnel.parquet
 uv run python etl/acquire_gss.py             # GSS zips -> CSV (acquisition, gitignored)

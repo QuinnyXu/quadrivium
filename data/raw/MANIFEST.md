@@ -47,7 +47,7 @@ around lets us re-stage from a single artifact if `data/raw/herd/` is lost.
 
 ## Staged files — `data/raw/herd/` (standard-form)
 
-54 files total: 53 standard-form year zips (1972-2024) + 1 FY24 Guide PDF.
+56 files total: 54 standard-form year zips (1972-2025) + the FY24 and FY25 Guide PDFs.
 Aggregate size on disk: ~150 MB. Short-form zips ship under
 `data/raw/herd/short_form/` — see the parallel section below.
 
@@ -58,6 +58,7 @@ file is a regenerable convenience for `sha256sum -c`).
 | SHA-256 | Bytes | File |
 |---------|-------|------|
 | `f4d2384ee5be72c297b39f866ab0765748c93a616b51be2f64d770fc44170455` | 399,786 | `Guide To Herd Data Files FY24.pdf` |
+| `1bf3a68d369f71ca1a923477bda9bab2e97a816dae178b1a06218c6fd4485f84` | 409,520 | `Guide To Herd Data Files FY25.pdf` |
 | `8a412b79f4e66e63680a8729a8089a1a88228a09a1d9afe48de681c1395c79f9` | 177,658 | `higher_education_r_and_d_1972.zip` |
 | `526f04dc39def1976bd386e13d477aee69528d3bc9bcd05ac9afb40baaa11094` | 347,766 | `higher_education_r_and_d_1973.zip` |
 | `135bf96d20510f0f7d108966c8d8a413bdbee21e7232e831362889913d6ef10e` | 328,087 | `higher_education_r_and_d_1974.zip` |
@@ -96,25 +97,26 @@ file is a regenerable convenience for `sha256sum -c`).
 | `ceb6e8975f97e8a29ea7bcab07fcb40d68920b6d9301681932971a5556a51e0b` | 1,381,506 | `higher_education_r_and_d_2007.zip` |
 | `e23f8d3b558dd544dd4c085d426f39dfb6341036073015ad2d0f3d56121f5891` | 1,416,570 | `higher_education_r_and_d_2008.zip` |
 | `b395b6601d11370d96e003f61d94ddd0fcda989056d5eae492333b815bd99e9a` | 1,443,276 | `higher_education_r_and_d_2009.zip` |
-| `e2ccc2338ef86d39aefbc5fc3f138caf14d6d4dc0cbf12713386f2a2dc9c9615` | 6,417,489 | `higher_education_r_and_d_2010.zip` |
-| `7b73c1f0beb7c4f29a3114cfcff6d3ef53933a945743a9890eb15b1a9d1cb884` | 7,233,335 | `higher_education_r_and_d_2011.zip` |
-| `05cc7fdd41f5f31ef6bc58bcdc903f1d14182b945a6d983cb25b3598cab911aa` | 6,531,835 | `higher_education_r_and_d_2012.zip` |
-| `ec403c2d009a9fb9dc51f625ae5d743e6a5b2fea5b44efa43a81a78495d94da0` | 6,402,365 | `higher_education_r_and_d_2013.zip` |
-| `33dd4b5da5adf0a76c09801aad2abdc34e80ee1c58171ccf6c41836c36bb2f78` | 6,379,067 | `higher_education_r_and_d_2014.zip` |
-| `4a5b7ef5b2332fdc0d345e36ce0a2e02090e731d472a6c177d2b74c9acda14f1` | 6,413,775 | `higher_education_r_and_d_2015.zip` |
-| `87fb649b0a62950fdcafa761cfd8ac372d8b5df133b1d8179f831b5ea606c980` | 6,018,732 | `higher_education_r_and_d_2016.zip` |
-| `a9ee7eae3067455c78c6ea4ff1eed9784aa6b02fa06f60219c9eec0c15814d68` | 6,199,181 | `higher_education_r_and_d_2017.zip` |
-| `30f1ccab76713ec0bb899e7eb16f43eed622389b67b414f0623bbbf79f12fb2d` | 6,198,286 | `higher_education_r_and_d_2018.zip` |
-| `f73beb48d111051b12d28070842ad4dc94f9d98d95aea3d5ebbc03d719fbc69c` | 6,271,033 | `higher_education_r_and_d_2019.zip` |
-| `cb0c928daaf9c2160c932fad4f80089c74a2965b223b7b27835914b1b0a999e6` | 6,265,848 | `higher_education_r_and_d_2020.zip` |
-| `bee103cc6a9c07c210e5b4f8117ac18d32b22ffb652c577727d7f39fdeaacc70` | 6,251,852 | `higher_education_r_and_d_2021.zip` |
-| `2edf8ce0175b6ad486b4367633dc04f5a2f1400a247cbb41c8b8b002ecea4064` | 6,505,657 | `higher_education_r_and_d_2022.zip` |
-| `7cd64fe7f74a598a5a18d66bd0f338c5f75f3984864a045af52615a06178fb1d` | 6,775,654 | `higher_education_r_and_d_2023.zip` |
-| `d1fc1df5efe4a6ddf9b333857e36cfc6e28a8eac9430984aa0fadd4968b43f1b` | 7,467,540 | `higher_education_r_and_d_2024.zip` |
+| `6881c4d3e9a70ffc5a6121fdaa901972c872ceb0f18ccfdb17936f3fa4075ba3` | 6,411,528 | `higher_education_r_and_d_2010.zip` |
+| `2dac8c78587aa5a131a8574de75d44b4b79d59c02c191e2db4d35e40e7b56e1d` | 7,229,433 | `higher_education_r_and_d_2011.zip` |
+| `310eabf8b5233f7436426f9f340757b454ef55f1372922f2ce61ff8db62e950e` | 6,519,862 | `higher_education_r_and_d_2012.zip` |
+| `20bb23f92e0a9bc54a62732fd08778fc336c85e823c45ee8aa3e3b12b4506242` | 6,392,597 | `higher_education_r_and_d_2013.zip` |
+| `8b80c2175c0a65ad3009f6a184252cda1b939c8e9660a623e53359e5fca148e8` | 6,374,450 | `higher_education_r_and_d_2014.zip` |
+| `90dddf78903174cf17182dd0324a3091fc2ea1ade87e87c1275bb2c1993a103b` | 6,400,516 | `higher_education_r_and_d_2015.zip` |
+| `92486721bdd899a8ef736805bd12776333172c4e14b766c072cdf10d58648913` | 6,498,240 | `higher_education_r_and_d_2016.zip` |
+| `760fe0cb4dbb5c1ad4cc3f6d8f68a2aec624a335bf9025dcd857ddf378cbb12d` | 6,687,575 | `higher_education_r_and_d_2017.zip` |
+| `4243fee2e0e0fb0c46a880a2d6ff2b13ee00dcd240e2c1fcd018c9b8e6e42caa` | 6,689,242 | `higher_education_r_and_d_2018.zip` |
+| `7340ade4d181f39db2276967efec361f7b085af15e97fbedccb09977a5a06ebe` | 6,770,312 | `higher_education_r_and_d_2019.zip` |
+| `d95fcb8c33aebacb84f178e6afd43a1c12cd1d8e720aac88a1b849d8464fde48` | 4,558,007 | `higher_education_r_and_d_2020.zip` |
+| `ddcb09264b2fda0fdd8bc3438a25aba9602de38b3990aa7c62dd8fced74f02bd` | 6,755,276 | `higher_education_r_and_d_2021.zip` |
+| `a24d73e9e600d9e58d042e65f228980462b54a4d8167f0a503308ab5ad2708d9` | 7,014,180 | `higher_education_r_and_d_2022.zip` |
+| `d9b1885945764a94115cbc188d2d69acb8d4969efbf8d5a821937dda02804205` | 7,307,547 | `higher_education_r_and_d_2023.zip` |
+| `50b311eb598d2932319b3e76025dfdf059c5fe0aea98d65a2143f85e4ba664b3` | 7,471,308 | `higher_education_r_and_d_2024.zip` |
+| `af1a742aa14de2bfe26d7f788e901941f01c07afbd40ce25a124f04ffed44f90` | 7,595,432 | `higher_education_r_and_d_2025.zip` |
 
-## Staged files — `data/raw/herd/short_form/` (short-form, FY 2012–2024)
+## Staged files — `data/raw/herd/short_form/` (short-form, FY 2012–2025)
 
-13 short-form year zips (FY 2012–2024). The short-form public-use files
+14 short-form year zips (FY 2012–2025). The short-form public-use files
 publish institutions below the FY 2024 Guide page 8 short-form-respondent
 threshold (institutions reporting < $1M R&D in the prior fiscal year). The
 short-form question structure is a strict subset of the standard-form
@@ -149,21 +151,73 @@ standard-form loader emits, with the two missing era-B columns NULL.
 |---------|-------|------|
 | `4269af90242d172336c1d98bfae4933c95baea71c2d0e82cc485b2005cfda355` | 165,790 | `short_form/higher_education_r_and_d_2012_short.zip` |
 | `960069e5f56a7a8e01e650f8aead4e08e1fec0923721787a32391ea1b3fe9a17` | 153,328 | `short_form/higher_education_r_and_d_2013_short.zip` |
-| `18a26ed2b5cd6198041c639308d661ec9fc196f3a8076d5318217a66417cc9e2` | 163,258 | `short_form/higher_education_r_and_d_2014_short.zip` |
+| `929df5b8ff4192b76e00a43f09d42dd88d99bd737cb98e58b24ae4bb2627c242` | 162,942 | `short_form/higher_education_r_and_d_2014_short.zip` |
 | `4819c234b0df0e23464b324abafec55ecbafdc4b505ef6d23e25cbe2ec3118c9` | 164,975 | `short_form/higher_education_r_and_d_2015_short.zip` |
-| `6f23651188750e5132826483e4bf06c242df96c5f6f43095c2e3cd3bfa2ac1ca` | 165,947 | `short_form/higher_education_r_and_d_2016_short.zip` |
+| `50d1f1d922ccc5ed20f57a8d028eeba42bcba9940a07fdf285ec4735bc39db4f` | 165,925 | `short_form/higher_education_r_and_d_2016_short.zip` |
 | `62b01c1dd2cb16d2fa58215a0c374b555277f3e985b990702f8fa47d878a0287` | 158,969 | `short_form/higher_education_r_and_d_2017_short.zip` |
 | `1d9ae78927ca1fb3603e54d350db5ce6c4eb7dc3bf9e1b0cd979b9c0102c08a1` | 170,273 | `short_form/higher_education_r_and_d_2018_short.zip` |
+| `36984343eced8aa5586170daf1e19cc636259a8c2eac213b6be496bc70d11823` | 170,844 | `short_form/higher_education_r_and_d_2019_short.zip` |
+| `7184bc16b8e2822e534cb72c0f176fae9963e5c8603aaa38f7feb3d91a512dae` | 163,318 | `short_form/higher_education_r_and_d_2020_short.zip` |
+| `93b44dfdddbdae856d82e94acb1fa7628f379d0124d42518c337c332692135d3` | 163,500 | `short_form/higher_education_r_and_d_2021_short.zip` |
+| `6511685ec669373b9cb06ce42482e0b315f3c1667d32d01e4b50767a3ea91789` | 169,209 | `short_form/higher_education_r_and_d_2022_short.zip` |
+| `d49e2ec00e5dd53dd57ad9a4a4ca9422ba943da8f8789d2e54183ce7ade5f9db` | 156,312 | `short_form/higher_education_r_and_d_2023_short.zip` |
+| `f3ac08aa7600fa00c25f738b8763364347ad29577f4a68714cfa4453a0932d30` | 154,490 | `short_form/higher_education_r_and_d_2024_short.zip` |
+| `4f57d3cc87d49900d50a2857658c98b16059c78134803fd16b38e7fe2d4a8ac8` | 152,572 | `short_form/higher_education_r_and_d_2025_short.zip` |
+
+Inside each zip: `short{year}.csv` plus `short{year}.sas7bdat`. The
+CSV member is the canonical source for the loader; the SAS file is
+fallback only.
+
+## FY 2025 update — NCSES reissue of FY 2010–2024 (staged 2026-12-22)
+
+FY 2025 was added from the NCSES public-use page
+(`https://ncses.nsf.gov/explore-data/microdata/higher-education-research-development`;
+files at `https://ncses.nsf.gov/821/assets/0/files/{file}`). With that release
+NCSES also reissued 23 earlier zips (member timestamps 2026-09-29). The tables
+in this manifest pin the reissued files. FY 1972–2009 and five short-form years
+(2012, 2013, 2015, 2017, 2018) are byte-identical to the previous staging. The
+`NSF_HERD.zip` bundle above holds the *previous* vintage and no longer
+reproduces the current panel for FY 2012 onward.
+
+**FY 2020 standard-form CSV is defective upstream.** The `herd2020.csv` member
+of the reissued zip is truncated (6,387 rows, 15 institutions, Alabama to
+Arizona). The `herd2020.sas7bdat` member is complete (242,141 rows). The SAS
+fallback is used for this year only: `uv run etl/acquire_herd_2020_repair.py`
+converts it once to the CSV below, after checking that the truncated CSV is an
+exact prefix of it. `etl/_load.py` reads that file and now also rejects any
+era-B standard-form year with fewer than 500 institutions.
+
+| SHA-256 | Bytes | File |
+|---------|-------|------|
+| `75f360b3df22b7e83ea9d85dbf386f3698e67b6a15698aed2881506fd232917b` | 45,033,862 | `repaired/herd2020.csv` |
+
+Superseded hashes, for identifying files staged before the reissue:
+
+| Superseded SHA-256 | Bytes | File |
+|---------|-------|------|
+| `e2ccc2338ef86d39aefbc5fc3f138caf14d6d4dc0cbf12713386f2a2dc9c9615` | 6,417,489 | `higher_education_r_and_d_2010.zip` |
+| `7b73c1f0beb7c4f29a3114cfcff6d3ef53933a945743a9890eb15b1a9d1cb884` | 7,233,335 | `higher_education_r_and_d_2011.zip` |
+| `05cc7fdd41f5f31ef6bc58bcdc903f1d14182b945a6d983cb25b3598cab911aa` | 6,531,835 | `higher_education_r_and_d_2012.zip` |
+| `ec403c2d009a9fb9dc51f625ae5d743e6a5b2fea5b44efa43a81a78495d94da0` | 6,402,365 | `higher_education_r_and_d_2013.zip` |
+| `33dd4b5da5adf0a76c09801aad2abdc34e80ee1c58171ccf6c41836c36bb2f78` | 6,379,067 | `higher_education_r_and_d_2014.zip` |
+| `4a5b7ef5b2332fdc0d345e36ce0a2e02090e731d472a6c177d2b74c9acda14f1` | 6,413,775 | `higher_education_r_and_d_2015.zip` |
+| `87fb649b0a62950fdcafa761cfd8ac372d8b5df133b1d8179f831b5ea606c980` | 6,018,732 | `higher_education_r_and_d_2016.zip` |
+| `a9ee7eae3067455c78c6ea4ff1eed9784aa6b02fa06f60219c9eec0c15814d68` | 6,199,181 | `higher_education_r_and_d_2017.zip` |
+| `30f1ccab76713ec0bb899e7eb16f43eed622389b67b414f0623bbbf79f12fb2d` | 6,198,286 | `higher_education_r_and_d_2018.zip` |
+| `f73beb48d111051b12d28070842ad4dc94f9d98d95aea3d5ebbc03d719fbc69c` | 6,271,033 | `higher_education_r_and_d_2019.zip` |
+| `cb0c928daaf9c2160c932fad4f80089c74a2965b223b7b27835914b1b0a999e6` | 6,265,848 | `higher_education_r_and_d_2020.zip` |
+| `bee103cc6a9c07c210e5b4f8117ac18d32b22ffb652c577727d7f39fdeaacc70` | 6,251,852 | `higher_education_r_and_d_2021.zip` |
+| `2edf8ce0175b6ad486b4367633dc04f5a2f1400a247cbb41c8b8b002ecea4064` | 6,505,657 | `higher_education_r_and_d_2022.zip` |
+| `7cd64fe7f74a598a5a18d66bd0f338c5f75f3984864a045af52615a06178fb1d` | 6,775,654 | `higher_education_r_and_d_2023.zip` |
+| `d1fc1df5efe4a6ddf9b333857e36cfc6e28a8eac9430984aa0fadd4968b43f1b` | 7,467,540 | `higher_education_r_and_d_2024.zip` |
+| `18a26ed2b5cd6198041c639308d661ec9fc196f3a8076d5318217a66417cc9e2` | 163,258 | `short_form/higher_education_r_and_d_2014_short.zip` |
+| `6f23651188750e5132826483e4bf06c242df96c5f6f43095c2e3cd3bfa2ac1ca` | 165,947 | `short_form/higher_education_r_and_d_2016_short.zip` |
 | `f733b02f976e86f8bed60779daef621023971c21fabd829b00e3730f6a100fe8` | 170,921 | `short_form/higher_education_r_and_d_2019_short.zip` |
 | `820a9704879512e180e40e0b46eb7c6307da240649227fa4724f1ee017698261` | 163,729 | `short_form/higher_education_r_and_d_2020_short.zip` |
 | `b920874bf295e6c5bf0e9de7a9df4a285c02a612eac9590e284e440e0a1085be` | 163,813 | `short_form/higher_education_r_and_d_2021_short.zip` |
 | `f53bb7dee5a8d9df0805da90d7634373b793e046cbdd1b9010bcfaf266e9e369` | 169,519 | `short_form/higher_education_r_and_d_2022_short.zip` |
 | `11a719246b5450882286a76858237212fa0c672b0e1a7aac89a8c087018dd455` | 156,747 | `short_form/higher_education_r_and_d_2023_short.zip` |
 | `2315d3777e2e40e05d46f7fb91ef9a59d8101ebeaa8538f0bc9a3330ba0d78ec` | 157,193 | `short_form/higher_education_r_and_d_2024_short.zip` |
-
-Inside each zip: `short{year}.csv` plus `short{year}.sas7bdat`. The
-CSV member is the canonical source for the loader; the SAS file is
-fallback only.
 
 ## Staged files — `data/raw/fedsupport/` (Federal S&E Support, dataset #2)
 

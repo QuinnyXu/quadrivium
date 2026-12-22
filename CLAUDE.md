@@ -22,7 +22,7 @@ Agent definitions live under `.claude/agents/` and are gitignored as personal wo
 
 Quadrivium harmonizes U.S. higher-education survey data into reproducible analytical panels that a cold reader can use without misreading the methodological discontinuities in the underlying data.
 
-**Current scope.** NSF HERD (Higher Education Research and Development survey), FY 1972–2024. The financial panel (`data/harmonized/herd_panel.parquet`) covers FY 1975–2024 field-level R&D expenditure data across the 2010 instrument redesign; the personnel sibling (`data/harmonized/herd_personnel.parquet`) covers Q15 headcount + Q16 FTE for FY 2022–2024; the Q4/Q5 attribute sibling (`data/harmonized/herd_panel_attributes.parquet`) carries medical-school and clinical-trials share / value columns.
+**Current scope.** NSF HERD (Higher Education Research and Development survey), FY 1972–2025. The financial panel (`data/harmonized/herd_panel.parquet`) covers FY 1975–2025 field-level R&D expenditure data across the 2010 instrument redesign; the personnel sibling (`data/harmonized/herd_personnel.parquet`) covers Q15 headcount + Q16 FTE for FY 2022–2025; the Q4/Q5 attribute sibling (`data/harmonized/herd_panel_attributes.parquet`) carries medical-school and clinical-trials share / value columns.
 
 **Roadmap.** The **Federal S&E Support module** (institution-level federal S&E funding to individual higher-education institutions, drawn from the Survey of Federal Science and Engineering Support to Universities, Colleges, and Nonprofit Institutions) — the funding-IN counterpart to HERD — shipped as **v2.0** (FY2020–2023 Table 12 slice); re-based to the full FY1971–2023 NCSES Build Table series at **v3.0** (see *The analytical thread* below). **Dataset #3 is ratified: NSF GSS** (Survey of Graduate Students and Postdoctorates in S&E), the human-capital / Tier-1 face of the funding→productivity thread — **GSS-first, SED deferred** (SED is person-grain and does not join the institution-identity spine natively). **Dataset #4 is the IPEDS IC snapshot** — the authoritative-identity spine backfill for the class-(a) NULL-UNITID tier — sequenced *after* GSS rather than before it. This **inverts the prior roadmap ordering** (IPEDS was sequenced ahead of GSS); the divergence from the principal's initial A-then-B lean and its evidentiary basis are recorded in `seeds/overrides.md` §12 (2026-05-31). GSS acquisition **was blocked on NSF/NCSES survey-data availability**; NSF/NCSES resumed 2026-06-02 — the **HD 4.1 GSS gate-spike** is the ready next action (dataset #3 kickoff). Other NCSES surveys follow as the contribution-process matures. Each migration applies the Reconstructive Harmonization methodology to that survey's discontinuities; the schema and validation patterns adapt to the survey's structure, the methodology does not.
 
@@ -64,6 +64,7 @@ The HERD methods note (`docs/methods_notes/reconstructive_harmonization.md`) app
 
 ```bash
 uv sync
+uv run etl/acquire_herd_2020_repair.py       # one-time FY 2020 CSV repair (acquisition)
 uv run python etl/build_herd_panel.py        # rebuild financial + attribute parquets
 uv run python etl/build_herd_personnel.py    # rebuild personnel parquet
 ```
@@ -90,22 +91,22 @@ See `docs/methods_notes/herd_panel_etl_scoping.md` §1 for the full column-by-co
 
 ### Era handling
 - **Era A** (1972–2009): 20-column raw schema, `fice` ID only, no IPEDS UNITID. Era-B-only columns NULL.
-- **Era B** (2010–2024): 23-column raw schema, adds `inst_id` + `ncses_inst_id` + `ipeds_unitid`.
+- **Era B** (2010–2025): 23-column raw schema, adds `inst_id` + `ncses_inst_id` + `ipeds_unitid`.
 - **Era boundary at 2010**, data-validated against the per-year question-structure profile in `docs/herd_question_structure_by_year.csv`. No transitional years observed.
-- **Field-level longitudinal panel: 1975–2024 (50 years).** 1972 carries only Capital expenditures and Source questions; 1973–1974 emit a Guide-undocumented `status='c'` code on field-level `column='Total'` rows (see §4 codeset-extension policy). 1972–1974 are preserved in raw deposit artifacts but excluded from field-level analyses via the `PANEL_FIRST_YEAR=1975` floor in `etl/build_herd_panel.py`.
+- **Field-level longitudinal panel: 1975–2025 (51 years).** 1972 carries only Capital expenditures and Source questions; 1973–1974 emit a Guide-undocumented `status='c'` code on field-level `column='Total'` rows (see §4 codeset-extension policy). 1972–1974 are preserved in raw deposit artifacts but excluded from field-level analyses via the `PANEL_FIRST_YEAR=1975` floor in `etl/build_herd_panel.py`.
 
 ### Era-B-internal reconstruction rule
 The 2010 redesign fragmented era-A's single field-level question into multiple era-B source-class questions (Q9 federal + Q11 nonfederal). The reconstruction primitive:
 
 ```
 all_source_total(field, year) = Q9.Total(field, year) + Q11.Total(field, year)
-for every year 2010–2024
+for every year 2010–2025
 ```
 
 The rule is era-B-internal (it recovers era-B all-source totals within era B). It is NOT a bridge across the era boundary. The full rule with FY24 Guide anchors lives in `crosswalks/era_b_reconstruction_rule.yaml`.
 
 ### 2010 era-boundary decomposition (clause (b))
-The deposit ships two parallel reconstructed series (era-A 1975–2009 direct, era-B-reconstructed 2010–2024 via the rule above) plus the methods-note decomposition characterizing the boundary itself. The 2008→2011 institution-total residual decomposes into:
+The deposit ships two parallel reconstructed series (era-A 1975–2009 direct, era-B-reconstructed 2010–2025 via the rule above) plus the methods-note decomposition characterizing the boundary itself. The 2008→2011 institution-total residual decomposes into:
 
 - **Real growth** (~26% national, FY2008→FY2011, current dollars; diagnostic 3).
 - **Definitional change at the boundary** — era-B totals include items era-A totals didn't (FY24 Guide page 14 names clinical trials and training grants).
@@ -137,7 +138,7 @@ The cross-survey join spine (`crosswalks/_shared/`, §10) is a **Reconstructive 
 
 ## 5. Validation ground truth
 
-- NSF HERD published all-institution totals.
+- NSF HERD published all-institution totals. Current vintage: **NSF 27-308** (FY 2025), checked by `etl/spikes/herd_fy2025_anchor_verify.py`.
 - **NCSES Data Table 26 (NSF 26-304)** — single-cell anchor for personnel reconciliation. FY2024 headcount = 1,086,850; FTEs = 525,960. Constraint: Table 26 covers only standard-form population ($1M+ FY23 R&D). Reconciliation filters to that population, not free-sum across all rows.
 - NSF Science & Engineering Indicators for engineering subsets.
 - ASEE *Engineering by the Numbers* for engineering-specific cross-checks.

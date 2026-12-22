@@ -2,7 +2,7 @@
 #
 # Source of truth for the cross-question summation that reconstructs era-B
 # all-source field-level R&D totals from Q9 (federal) + Q11 (nonfederal)
-# fragments within era B (2010-2024). Consumed by `etl/build_herd_panel.py`
+# fragments within era B (2010-2025). Consumed by `etl/build_herd_panel.py`
 # (HD 2.4); lifted verbatim into `docs/methods_notes/reconstructive_harmonization.md`
 # Appendix B (HD 2.1.i).
 #
@@ -21,7 +21,7 @@ authored_by: "Skipper (HD 2.1.b-yaml)"
 
 scope:
   era: B
-  year_range: [2010, 2024]
+  year_range: [2010, 2025]
   unit: kUSD_current
   grain: "(institution_id, year, discipline_fine)"
   bridges_to_era_a: false
@@ -31,7 +31,7 @@ scope:
 
 # -- The rule itself --------------------------------------------------------
 #
-# For era B (2010-2024), the reconstructed all-source field-level total is:
+# For era B (2010-2025), the reconstructed all-source field-level total is:
 #
 #     all_source_total(field, year)
 #         = Q9.column['Total'](field, year)        # federal, all-agencies
@@ -62,7 +62,7 @@ components:
           Energy, and Health and Human Services; the National Aeronautics
           and Space Administration [NASA]; NSF; and all other federal
           agencies)."
-        question_map_csv_row: "B,2010-2024,Federal expenditures by field and agency"
+        question_map_csv_row: "B,2010-2025,Federal expenditures by field and agency"
       - question: "Nonfederal expenditures by field and source"
         question_short: "Q11"
         column: "Total"
@@ -72,7 +72,7 @@ components:
           their R&D expenditures by field that were funded by nonfederal
           agency sources (i.e., state and local governments, businesses,
           nonprofit organizations, institutional funds, and other)."
-        question_map_csv_row: "B,2010-2024,Nonfederal expenditures by field and source"
+        question_map_csv_row: "B,2010-2025,Nonfederal expenditures by field and source"
     decision_rationale: |
       Era B fragmented era-A's single `Expenditures by S&E field` question
       (one all-source field-level total per row) into two source-class
@@ -110,7 +110,7 @@ dispositions:
       harmonized panel (parallel to era-A Item 3, Current Fund Research
       Equipment Expenditures by Field, FY24 Guide page 19), not to a
       component of the all-source rule.
-    question_map_csv_row: "B,2010-2024,Capitalized R&D equipment expenditures by field"
+    question_map_csv_row: "B,2010-2025,Capitalized R&D equipment expenditures by field"
 
   W2_q4_q5_carveouts:
     claude_md_anchor: "CLAUDE.md §6 disposition W2 (locked 2026-05-01)"
@@ -139,8 +139,8 @@ dispositions:
       `crosswalks/question_map.csv` carries the HERD CSV form; build code
       joins on raw_question_label when populated.
     question_map_csv_rows:
-      - "B,2010-2024,Medical school R&D expenditures"
-      - "B,2010-2024,Clinical trial R&D expenditures"
+      - "B,2010-2025,Medical school R&D expenditures"
+      - "B,2010-2025,Clinical trial R&D expenditures"
 
   W3_arra_within_federal:
     claude_md_anchor: "CLAUDE.md §6 disposition W3 (locked 2026-05-01)"
@@ -179,7 +179,7 @@ dispositions:
       (and Q11), which sidesteps the agency-rollup question entirely.
       Agency-level reconstruction is a separate (federal-only) methods-note
       section, not part of the all-source rule.
-    question_map_csv_row: "B,2010-2024,Federal expenditures by field and agency"
+    question_map_csv_row: "B,2010-2025,Federal expenditures by field and agency"
 
 # -- quality_flag propagation (HD 2.4 W4 lock, maintainer-greenlit 2026-05-09) -
 #
@@ -302,7 +302,10 @@ quality_flag_propagation:
            `etl/spikes/probe_status_c_codeset.py`).
        (b) Era-B `unspecified_zero` rows in years outside 2010-2022
            raise. FY 2023+ retired the encoding (zero occurrences in
-           both 2023 and 2024 standard-form raw files); resumption
+           both 2023 and 2024 standard-form raw files as first released;
+           the 2026-09 NCSES reissue carries zero-valued 'u' cells in
+           FY 2023-2024 on component columns only, none on the 'Total'
+           cells the panel uses, and none at all in FY 2025); resumption
            warrants panel reconvene as a publication-regime change.
        (c) Era-B 2010-2022 `unspecified_zero` rows are allowed per the
            corrected empirical baseline (~4,000 raw rows across 13
@@ -326,7 +329,7 @@ non_bridge_clause:
   bridges_to_era_a: false
   statement: |
     This rule is era-B-internal. It reconstructs era-B all-source field-
-    level totals from Q9+Q11 fragments for the years 2010-2024. It does
+    level totals from Q9+Q11 fragments for the years 2010-2025. It does
     NOT bridge era-A direct totals (1973-2009, era-A `Expenditures by S&E
     field`, column='Total') to era-B reconstructed totals. The era
     boundary at 2010 is characterized as DECOMPOSED, not bridged: the

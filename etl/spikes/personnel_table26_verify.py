@@ -36,12 +36,14 @@ import duckdb
 ROOT = Path(__file__).resolve().parent.parent.parent
 PARQUET = ROOT / "data" / "harmonized" / "herd_personnel.parquet"
 
-# Anchors from NCSES Data Table 26 (NSF 26-304),
-# data/reference/nsf26304-tab026.pdf, "All personnel functions" row.
+# Anchors from NCSES Data Table 26 (NSF 27-308, FY 2025 vintage; the NSF
+# 26-304 values above are the superseded vintage),
+# data/reference/nsf27308-tab026.xlsx, "All personnel functions" row.
 TABLE26_ANCHORS = {
-    2022: {"headcount": 1_032_569, "fte": 497_012},
-    2023: {"headcount": 1_058_388, "fte": 513_860},
-    2024: {"headcount": 1_086_850, "fte": 525_960},
+    2022: {"headcount": 1_032_211, "fte": 497_888},
+    2023: {"headcount": 1_057_699, "fte": 513_653},
+    2024: {"headcount": 1_085_640, "fte": 525_994},
+    2025: {"headcount": 1_098_601, "fte": 546_899},
 }
 
 
@@ -85,13 +87,13 @@ def main() -> int:
     n_total = 0
     for year, measure, freesum, n_inst in rows:
         anchor = TABLE26_ANCHORS[year][measure]
-        delta = int(freesum) - anchor
+        delta = round(freesum) - anchor
         pct = (delta / anchor) * 100 if anchor else float("nan")
         flag = "EXACT" if delta == 0 else "DIVERGE"
         if delta == 0:
             n_match += 1
         n_total += 1
-        print(f"{year:>6}  {measure:>10}  {int(freesum):>17,}  "
+        print(f"{year:>6}  {measure:>10}  {round(freesum):>17,}  "
               f"{anchor:>15,}  {delta:>+10,}  {pct:>+6.2f}%  {flag}")
 
     # n_institutions cell: parquet count vs anchor (anchor = NA).

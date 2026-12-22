@@ -3,11 +3,13 @@
 **Series:** Methods notes for the quadrivium HERD harmonized panel deposit.
 **Authored:** 2026-05-01 (HD 2.1.i).
 **Scope:** the 2010 era boundary in NSF's Higher Education Research and Development survey, the era-B reconstruction rule that recovers all-source field-level totals from the post-2010 source-class fragments, and the four-driver decomposition of the discontinuity itself.
-**Companion artifact:** `data/harmonized/herd_panel.parquet` (1975–2024, 50-year field-level expenditure panel, two parallel reconstructed series).
+**Companion artifact:** `data/harmonized/herd_panel.parquet` (1975–2025, 51-year field-level expenditure panel, two parallel reconstructed series).
 
 ---
 
 > **Erratum (v4.0.1, 2026-10-01).** `herd_panel.parquet` in v1.0.0-v4.0.0 contained 43,306 exact duplicate rows in FY2010-2023: a year-range-blind crosswalk join doubled seven era-B labels (aerospace, electrical engineering, and the five Geosciences rows). Geosciences totals were double-counted in FY2010-2023, which inflated the apparent FY2009->2010 Geosciences jump ($2.92B -> $5.97B; corrected $2.92B -> $2.99B), and electrical/aerospace sub-field totals were inflated. The decomposition and residual analysis in this note (sections 2-3, Appendices D-G) were computed by the HD 2.1.b spikes, not from the deposited panel, and are unaffected; national and institution-level totals are unchanged. Details: `validation/reports/herd_panel_duplicate_fanout_fix.md`.
+
+> **Data vintage (v4.1.0, 2026-12-22).** The deposited panel now runs through FY 2025 and uses the FY 2010–2024 files NCSES reissued in 2026. FY 2010–2011 values did not change, so the boundary decomposition below stands. The figures and text in this note still describe the earlier vintage through FY 2024. One visible difference: NCSES merged a duplicate question label, so FY 2010 now counts 18 distinct questions rather than 19. Details: `validation/reports/herd_fy2025_update.md`.
 
 ## 1. The 2010 cliff: a silent break in 38 years of field-level data
 
