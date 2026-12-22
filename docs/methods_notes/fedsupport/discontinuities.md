@@ -31,8 +31,9 @@ each is a documented break a reader can use either side of.
 The Build Table carries a native IPEDS UnitID across all 53 years, so the MVP's
 name-reconstruction is retired. On the join universe (academic institutions +
 academic consortia), **UNITID covers ~92–97% of dollars every year, 1971–2023**
-— flat, no early-era collapse. The join residual is **HERD-side**, not
-FedSupport-side: institutions whose HERD era-B row carries a NULL `ipeds_unitid`
+— flat, no early-era collapse. The join residual has two
+sides. In FY2023, 9.8% of dollars are rows NCSES marks `No match`, with no UNITID
+to join on. The rest is **HERD-side**, mainly institutions whose HERD era-B row carries a NULL `ipeds_unitid`
 (scoping §6.3). FedSupport→HERD joins on the native UNITID at **78.5% of FY2023
 dollars** (up from the MVP's 73.1% name-reconstruction). With the 8 UNITIDs
 reviewed and accepted on 2026-12-22 (Johns Hopkins, Ohio State, Texas A&M,
