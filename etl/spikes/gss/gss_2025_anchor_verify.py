@@ -7,6 +7,11 @@ Compares the three harmonized GSS panels with the published GSS 2025 tables:
   Table 1-11  full-time graduate students with federal support, by year
   Table 3-2   postdocs by source of support, 2025
   Table 3-4   federally supported postdocs by agency, 2025
+and tests the field names (docs/gss/gss_field_names_scope.md) against:
+  NSF 27-303 Table 1-14   science broad fields, 1975-2025
+  NSF 27-303 Table 1-1    science, engineering and health, 1975-2025
+  NSF 10-307              detailed fields, 2001-2007
+  NSF 13-314 Tables 1, 3  health groups and engineering fields, 1975-2010
 and reconciles the 2023 -> 2024 institution change with NCSES's own list of
 removed institutions.
 
@@ -117,6 +122,57 @@ def main() -> int:
         compare(f"{level.capitalize()} (Table 1-1)", w, by_year(
             "race", f"degree_level='{level}' AND gender='total' AND race='all_races' "
             "AND enrollment_status IN ('full_time','part_time')"))
+
+    # Field names. Broad fields are summed from the panel's own field_broad.
+    base = (f"FROM '{PANEL['race']}' WHERE {GRAD} "
+            "AND enrollment_status IN ('full_time','part_time')")
+    broad = {(b, y): v for b, y, v in con.execute(
+        f"SELECT field_broad, year, SUM(value) {base} GROUP BY 1, 2").fetchall()}
+    coarse = {(c, y): v for c, y, v in con.execute(
+        f"SELECT field_coarse, year, SUM(value) {base} GROUP BY 1, 2").fetchall()}
+    detail = {(c, y): v for c, y, v in con.execute(
+        f"SELECT gss_code, year, SUM(value) {base} GROUP BY 1, 2").fetchall()}
+    science = {"Agric": "Agricultural", "Biolog": "Biological", "Commun": "Communication",
+               "Comput": "Computer", "Family": "Family", "Geosc": ("Earth", "Geosc"),
+               "Mathem": "Mathematic", "Multid": "Multidisc", "Natural": "Natural",
+               "Neuro": "Neuro", "Physical": "Physical", "Psych": "Psych", "Social": "Social"}
+    head14 = next(r for r in sheet("nsf27303-tab001-014.xlsx") if r[0] == "Year")
+    want, got = {}, {}
+    for i, h in enumerate(head14):
+        for pre, names in science.items():
+            if h.startswith(pre):
+                for y, v in series("nsf27303-tab001-014.xlsx", i).items():
+                    want[(pre, y)] = v
+                    # Engineering has its own broad fields from 2020; none start
+                    # with these prefixes except "Biological, biomedical, and biosystems".
+                    got[(pre, y)] = sum(n for (b, yy), n in broad.items()
+                                        if yy == y and b.startswith(names)
+                                        and "engineering" not in b)
+    compare("Science broad fields (Table 1-14)", want, got)
+    want, got = {}, {}
+    for i, c in enumerate(("Science", "Engineering", "Health")):
+        for y, v in series(t11, i + 2).items():
+            want[(c, y)], got[(c, y)] = v, coarse.get((c, y))
+    compare("Science, engineering, health (Table 1-1)", want, got)
+    want, got = {}, {}
+    with (REF / "gss_2007_bridge.csv").open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            for col in ("2001", "2002", "2003", "2004", "2005", "2006", "2007new"):
+                if r["gss_code"] and r[f"fall_{col}"]:
+                    key = (r["gss_code"], int(col[:4]))
+                    want[key], got[key] = int(r[f"fall_{col}"]), detail.get(key, 0)
+    compare("Detailed fields, 2001-2007 (NSF 10-307)", want, got)
+    want, got = {}, {}
+    with (REF / "nsf13314_tables_1_3.csv").open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["year"].endswith("old"):
+                continue
+            y, lo = int(r["year"][:4]), r["gss_codes"][:3]
+            hi = r["gss_codes"][-3:]
+            key = (r["field_as_printed"], y)
+            want[key] = int(r["graduate_students"])
+            got[key] = sum(v for (c, yy), v in detail.items() if yy == y and lo <= c <= hi)
+    compare("Engineering, health groups 1975-2010 (NSF 13-314)", want, got)
 
     # 2025 postdoc cross-sections, "All surveyed fields" row.
     def fields_row(name: str) -> list[int]:

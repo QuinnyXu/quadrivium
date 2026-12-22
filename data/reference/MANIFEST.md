@@ -153,6 +153,31 @@ taken from the public use zips. Checked by `etl/spikes/gss/gss_2025_anchor_verif
 | `a5d1bb256bafdc70cfe4a9cd4900667b0404d379d5d56a7704e032ca99c38d4b` | 16,991 | `gss2023adjusted_institutions.xlsx` (list of 2023 institutions from the 2024 zip, flagged for the eligibility review) |
 | `f3154b64b77626e7c0e3bdf59cea14dc9ea59e3b530fd4db9e070d8a11c84e5a` | 175,948 | `2023_GSS_Adjusted_Institutions_User_Guide.pdf` (guide to that list, from the 2024 zip) |
 
+**GSS field names (staged 2026-12-22).** Sources for `crosswalks/gss/field_code_map.csv`.
+
+| SHA-256 | Bytes | File |
+|---------|-------|------|
+| `8cda4ae95d110c3109af768a8d668487825099fe514c207b078cf41f85cf47c5` | 174,910 | `gss_code_lists.csv` (NCSES code lists, 1972–2025, transcribed; page and URL per list) |
+| `8023ceecc674e59bb30d9456f62050ac7ca6623a14cf73fbad2bbc302f141091` | 6,065 | `gss_2007_bridge.csv` (NSF 10-307, graduate students by detailed field, 2001–2007 with 2007old and 2007new, transcribed) |
+| `44287f3c166029f4d36869c75c72cc7247135ecf304599f4fa2e3d1769cd1bbf` | 22,901 | `nsf13314_tables_1_3.csv` (NSF 13-314 Tables 1 and 3, health groups and engineering fields, 1975–2010, transcribed) |
+| `dda9f102d0812e9c682af0c28cc3dc2eaecbd11d45cbfdff1225eda4d4041eac` | 84,457 | `gss_2001_public_use_guide.htm` (guide to the 2001 public use files, archived page) |
+| `eca3499869dc96ea05d2431a0a19b84da1e672d790270aa088876c8580534ac3` | 89,680 | `gss_2006_survey_form.pdf` (Fall 2006 survey form with code list) |
+| `77cfbb8876470da456fe82e68716279ada5a31aed4266029d8a1c5e16f68f756` | 21,877 | `gss2016_table_a17.html` (GSS 2016 Table A-17, archived page) |
+| `72f1b7d593e2cc6a20fc2c52eab2d470de2041bfedf492ffa58679d73a6c32e2` | 45,555 | `gss2017_table_a1.html` (GSS 2017 Table A-1, archived page) |
+| `a5768a3a475dc60024c878e6e20661e876dc5f818ceff3863301c33c44d2781d` | 12,420 | `nsf22319-taba-017.xlsx` (NSF 22-319 Table A-17, 2020 codes and fields) |
+| `0ef98220009709d0095eef7e4281074edf1f33b225be18b55404d1e851866808` | 12,848 | `nsf22319-taba-018b.xlsx` (NSF 22-319 Table A-18b, field changes 2019–2020) |
+| `b57739858f7377db8c3c25fc2521a3e2143070e08e82ae8c3f42e01c5c4f68ea` | 17,488 | `nsf27303-tab001-014.xlsx` (NSF 27-303 Table 1-14, science broad fields, 1975–2025) |
+| `366435f0db6a2d4ca28628eeec0f7493140eae39731282b1ecf9acb2f3d88eb1` | 46,338 | `nsf27303-taba-005.xlsx` (NSF 27-303 Table A-5, CIP to GSS codes) |
+| `894b03dd81edc8053dc3e7d3b41f445b3076577f6cdab9e22820b75a446430fe` | 12,710 | `nsf27303-taba-006.xlsx` (NSF 27-303 Table A-6, 2025 codes and fields) |
+
+Three large reports were used but are not stored here:
+
+| SHA-256 | Bytes | Report |
+|---------|-------|------|
+| `f5717ad4d9c12e121b3f00f0d089634d3651860834062b84eb4bb9cb327b5c95` | 4,588,936 | [NSF 10-307 (Fall 2007)](https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf) |
+| `503353189b41ddec4f910a5f435d4b2da09ec79766041e1484767581cf98da71` | 7,724,053 | [NSF 13-314 (Fall 2010)](https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf) |
+| `aa3367ac16d9edb549cebeeada83f9325aa93d5ae42eb150fce79895f7c3a57e` | 9,255,577 | [NSF 13-331 (Fall 2011)](https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf) |
+
 ## Regeneration
 
 To recompute the checksum list (Windows PowerShell):

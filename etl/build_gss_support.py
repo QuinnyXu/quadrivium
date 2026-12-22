@@ -10,9 +10,8 @@ Grain decision (HD 4.2): GSS reports a **complete grid with explicit zeros**
 (2023: 86.5% of support cells are 0, 13.5% positive, 0 empty). The panel emits
 **non-zero values only**; an omitted (institution × field × degree × gender ×
 mechanism × source × agency) cell is a **structural zero** (lossless — the source
-grid is complete per reported institution-field). Field names are deferred:
-``gss_code``/``hdg_code`` are carried raw, ``field_coarse``/``field_fine`` NULL
-pending the NCSES GSS field-code reference.
+grid is complete per reported institution-field). Field names come from
+``crosswalks/gss/field_code_map.csv``, by code and period.
 
 Input: gitignored converted CSVs (``etl/acquire_gss.py``) + the crosswalk.
 Output: the deposit parquet (deterministic ORDER BY before COPY, §3).
@@ -72,6 +71,7 @@ def build_year(con, path: str, xcols: set[str]) -> int:
         SELECT
           {sel_ids},
           fc.fc AS field_coarse, fc.ff AS field_fine,
+          fc.fb AS field_broad, fc.nb AS field_name_basis,
           {year} AS year, '{era}' AS era,
           'full_time' AS enrollment_status,
           x.degree_level, x.gender, x.support_mechanism, x.source_class, x.funding_agency,
@@ -82,6 +82,7 @@ def build_year(con, path: str, xcols: set[str]) -> int:
           CAST(NULL AS VARCHAR) AS notes
         FROM long_y l JOIN xwalk x USING (source_column)
         LEFT JOIN fcmap fc ON l."gss_code" = fc.gss_code
+          AND {year} BETWEEN fc.y0 AND fc.y1
     """)
     return con.execute("SELECT COUNT(*) FROM long_y").fetchone()[0]
 
@@ -89,8 +90,10 @@ def build_year(con, path: str, xcols: set[str]) -> int:
 def main() -> int:
     con = duckdb.connect()
     xcols = crosswalk_columns(con)
+    # One row per code and period: the join below must use the year as well.
     con.execute(f"CREATE OR REPLACE TABLE fcmap AS SELECT gss_code, "
-                f"NULLIF(field_coarse,'') fc, NULLIF(field_fine,'') ff FROM "
+                f"CAST(first_year AS INT) y0, CAST(last_year AS INT) y1, "
+                f"field_coarse fc, field_fine ff, field_broad fb, field_name_basis nb FROM "
                 f"read_csv('{(ROOT / 'crosswalks' / 'gss' / 'field_code_map.csv').as_posix()}', "
                 f"header=true, all_varchar=true)")
     con.execute("""
@@ -99,6 +102,7 @@ def main() -> int:
           gss_code VARCHAR, hdg_code VARCHAR, state VARCHAR,
           hbcu_flag VARCHAR, land_grant_flag VARCHAR,
           field_coarse VARCHAR, field_fine VARCHAR,
+          field_broad VARCHAR, field_name_basis VARCHAR,
           year BIGINT, era VARCHAR, enrollment_status VARCHAR,
           degree_level VARCHAR, gender VARCHAR, support_mechanism VARCHAR,
           source_class VARCHAR, funding_agency VARCHAR,
@@ -116,6 +120,10 @@ def main() -> int:
         raise RuntimeError(f"years missing or unexpected: {sorted(years ^ set(RECORD_COUNTS))}")
     dups = con.execute(f"""SELECT COUNT(*) FROM (SELECT 1 FROM panel
         GROUP BY year, gss_school_id, gss_code, degree_level, gender, support_mechanism, source_class, funding_agency HAVING COUNT(*) > 1)""").fetchone()[0]
+    unnamed = con.execute("SELECT COUNT(*) FROM panel WHERE field_fine IS NULL "
+                          "OR field_broad IS NULL OR field_name_basis IS NULL").fetchone()[0]
+    if unnamed:
+        raise RuntimeError(f"{unnamed} rows without a field name")
     if dups:
         raise RuntimeError(f"{dups} duplicated keys at the declared grain")
     OUT.parent.mkdir(parents=True, exist_ok=True)

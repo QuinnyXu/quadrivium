@@ -88,10 +88,11 @@ ax2 = ax1.twinx()
 ax2.plot(yrs, insts, color="#c55a11", lw=1.4, ls="--", label="Institutions surveyed")
 ax2.set_ylabel("Institutions surveyed", color="#c55a11")
 for x, lab, yf, ha in [(1985.5, "1984–87\nframe contraction", 0.97, "center"),
+                       (2006.5, "2007\nfield change", 0.90, "right"),
                        (2013, "2014\nframe expansion", 0.97, "right"),
                        (2018.5, "2017\nredesign", 0.80, "left")]:
     ax1.annotate(lab, (x, ax1.get_ylim()[1] * yf), ha=ha, va="top", fontsize=7.5, color="#444")
-for x in (1984, 2014, 2017):
+for x in (1984, 2007, 2014, 2017):
     ax1.axvspan(x - 0.4, x + 0.4, color="grey", alpha=0.12)
 # 2024: NCSES removed 53 ineligible institutions (0.8% of 2023 graduate students).
 k24 = yrs.index(2024)
@@ -99,14 +100,14 @@ ax2.annotate("2024: 53 ineligible\ninstitutions removed",
              (yrs[k24], insts[k24]), textcoords="offset points", xytext=(4, -70),
              ha="right", va="top", fontsize=7.5, color="#c55a11",
              arrowprops=dict(arrowstyle="->", color="#c55a11", lw=0.7))
-ax1.set_title("GSS is frame-unstable: three discontinuities punctuate FY1972–2025", fontsize=10)
+ax1.set_title("GSS is frame-unstable: four discontinuities punctuate FY1972–2025", fontsize=10)
 save(fig, "gss_frame_instability.png")
 
 # ---------- fig 2: four-driver decomposition (grouped signed bars) ----------
-labels = ["2017 redesign", "2014 expansion", "1984–87 onset"]
-real = [-34.254, 19.215, 26.724]      # fixed-cohort change (real + definitional)
-frame = [-1.459, 14.361, -22.486]     # institutions entering/leaving the frame
-net = [-35.713, 33.576, 4.238]
+labels = ["2017 redesign", "2014 expansion", "2007 field change", "1984–87 onset"]
+real = [-34.254, 19.215, 22.197, 26.724]      # fixed-cohort change (real + definitional)
+frame = [-1.459, 14.361, -0.341, -22.486]     # institutions entering/leaving the frame
+net = [-35.713, 33.576, 21.856, 4.238]
 fig, ax = plt.subplots(figsize=(8.5, 4.4))
 x = list(range(len(labels))); w = 0.34
 ax.bar([i - w / 2 for i in x], real, w, label="Fixed-cohort change (real + definitional)", color="#2e75b6")
@@ -118,10 +119,11 @@ for i, n in enumerate(net):
 ax.axhline(0, color="black", lw=0.8)
 ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=9)
 ax.set_ylabel("Enrollment change (thousands)")
+ax.set_ylim(-43, 41)
 ax.set_title("Each GSS boundary splits into fixed-cohort vs frame components\n"
-             "(♦ net): 2017 is a definitional-dominated cohort drop; 1984–87 a frame contraction masking real growth",
-             fontsize=9.5)
-ax.legend(fontsize=8, loc="upper right")
+             "(♦ net): 2017 is a definitional-dominated cohort drop; 2007 is half new fields; 1984–87 a frame contraction masking real growth",
+             fontsize=8.5)
+ax.legend(fontsize=8, loc="lower center")
 save(fig, "gss_boundary_decomposition.png")
 
 # ---------- fig 3: validation receipt ----------

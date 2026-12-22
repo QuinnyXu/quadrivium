@@ -23,3 +23,7 @@
 # opt-out; see seeds/overrides.md "reproducible ≠ valid" kill condition.)
 data/reference/dst-table-builder/*.csv -text
 data/reference/dst-table-builder/*.txt -text
+
+# Archived NCSES web pages: keep the downloaded bytes, for the same reason.
+data/reference/gss/*.htm -text
+data/reference/gss/*.html -text
