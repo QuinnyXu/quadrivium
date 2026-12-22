@@ -133,6 +133,26 @@ and `seeds/overrides.md` §12).
 | `352b36340aac4f57e431062f08833674869e23e5f32867c265f8c4f87f5b007b` | 10,976 | `nsf25317-tab003-004.xlsx` (Table 3-4 — detailed federal source for postdocs by broad field, 2023) |
 | `6828c2ce66d007fb35a5fa114ec75c24dfa6e0da4171817c97f157d301c333c0` | 31,598 | `nsf25317-tab004-003.xlsx` (Table 4-3 — master's & doctoral students by enrollment intensity, 2023) |
 
+**GSS 2025 (staged 2026-12-22).** Tables from **NSF 27-303**, plus three files
+taken from the public use zips. Checked by `etl/spikes/gss/gss_2025_anchor_verify.py`.
+
+> **Read the flag in `gss2023adjusted_institutions.xlsx` carefully.** In
+> `f_2023adj`, **0 means removed** by the eligibility review (53 institutions)
+> and **1 means kept** (634). NCSES's guide says to exclude the 0 rows.
+
+| SHA-256 | Bytes | File |
+|---------|-------|------|
+| `4d00d1bd92c6f1b5a5a156799e23a6f4e13f2c10998a498058cad44ceb374ebd` | 15,764 | `nsf27303-tab001-001.xlsx` (Table 1-1 — graduate students, postdocs, nonfaculty researchers, 1975–2025) |
+| `4d2321a80b72f7e63241b4432f3d3d3155e8a7289adb78db63c6d61d57f44d01` | 22,292 | `nsf27303-tab001-009.xlsx` (Table 1-9 — full-time and part-time graduate students, 1975–2025) |
+| `3b38d9743475ccca3470046314cbdb432ca92e635b8914bffcc1d76757a3d14b` | 11,004 | `nsf27303-tab001-010.xlsx` (Table 1-10 — first-time full-time graduate students, 1975–2025) |
+| `c26217d5d1ba7a9c87f77d927ae6442260e6f69657515f614ae2e5f06e5c7d3f` | 15,293 | `nsf27303-tab001-011.xlsx` (Table 1-11 — primary source of support, 1975–2025) |
+| `e26616cf8e0011df358dedaf153ed6023c94e60514299663f38fb4bfe14f2777` | 9,999 | `nsf27303-tab003-002.xlsx` (Table 3-2 — source of support for postdocs, 2025) |
+| `7f59b3c9c52f2e9b623b8e6c70f42e3a827211439acd43f1de74d2f7fd66c7fc` | 10,955 | `nsf27303-tab003-004.xlsx` (Table 3-4 — federal source for postdocs, 2025) |
+| `ee69c272df0a34a341715461753a9c9a0f93f7e4fdd8a1a9cabcc01bb67dc23d` | 5,473 | `nsf27303-taba-011.xlsx` (Table A-11 — changes in institution status, 2024–25) |
+| `197edfc7c7e77890afe84e445f5337055def318e016ce1af3edd69bb6931906b` | 546,565 | `2025_GSS_User_Guide_rev.pdf` (user guide from the 2025 zip: record counts by year, field codes) |
+| `a5d1bb256bafdc70cfe4a9cd4900667b0404d379d5d56a7704e032ca99c38d4b` | 16,991 | `gss2023adjusted_institutions.xlsx` (list of 2023 institutions from the 2024 zip, flagged for the eligibility review) |
+| `f3154b64b77626e7c0e3bdf59cea14dc9ea59e3b530fd4db9e070d8a11c84e5a` | 175,948 | `2023_GSS_Adjusted_Institutions_User_Guide.pdf` (guide to that list, from the 2024 zip) |
+
 ## Regeneration
 
 To recompute the checksum list (Windows PowerShell):

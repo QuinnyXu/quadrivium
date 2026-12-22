@@ -1,7 +1,7 @@
 """etl/build_gss_race.py — HD 4.3 GSS Race (enrollment/demographic) panel.
 
 Builds ``data/harmonized/gss_race.parquet``: long-format graduate-student
-enrollment by enrollment-status × degree × gender × race, FY1972–2024,
+enrollment by enrollment-status × degree × gender × race, FY1972–2025,
 native-UNITID-keyed. Wide → long via ``crosswalks/gss/race_column_map.csv``.
 
 Same conventions as ``gss_support`` (HD 4.2): non-zero grain (omitted cell =
@@ -11,11 +11,15 @@ NULL pending the field-code crosswalk). Deterministic ORDER BY before COPY.
     uv run python etl/build_gss_race.py
 """
 from __future__ import annotations
-import csv, glob, os, re
+import csv, glob, os, re, sys
 from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from etl.acquire_gss import RECORD_COUNTS  # noqa: E402
+
 CSV_GLOB = str(ROOT / "data" / "raw" / "gss" / "csv" / "gss*_race.csv")
 XWALK = ROOT / "crosswalks" / "gss" / "race_column_map.csv"
 OUT = ROOT / "data" / "harmonized" / "gss_race.parquet"
@@ -74,6 +78,15 @@ def main() -> int:
     total = 0
     for f in sorted(glob.glob(CSV_GLOB)):
         total += build_year(con, f, xcols)
+    # A year that was never converted, or a repeated row, passes every total
+    # check it happens not to touch. Stop on either.
+    years = {r[0] for r in con.execute("SELECT DISTINCT year FROM panel").fetchall()}
+    if years != set(RECORD_COUNTS):
+        raise RuntimeError(f"years missing or unexpected: {sorted(years ^ set(RECORD_COUNTS))}")
+    dups = con.execute(f"""SELECT COUNT(*) FROM (SELECT 1 FROM panel
+        GROUP BY year, gss_school_id, gss_code, enrollment_status, degree_level, gender, race HAVING COUNT(*) > 1)""").fetchone()[0]
+    if dups:
+        raise RuntimeError(f"{dups} duplicated keys at the declared grain")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     con.execute(f"""COPY (SELECT * FROM panel
         ORDER BY unitid, gss_school_id, year, gss_code, hdg_code, enrollment_status,

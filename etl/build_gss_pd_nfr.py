@@ -1,7 +1,7 @@
 """etl/build_gss_pd_nfr.py — HD 4.3 GSS PD_NFR (postdoc + non-faculty-researcher) panel.
 
 Builds ``data/harmonized/gss_pd_nfr.parquet``: long-format postdocs and
-non-faculty researchers, FY1972–2024, native-UNITID-keyed. Wide → long via
+non-faculty researchers, FY1972–2025, native-UNITID-keyed. Wide → long via
 ``crosswalks/gss/pd_nfr_column_map.csv``.
 
 **Overlapping-marginal grain.** The PD_NFR sheet carries several marginal tables
@@ -12,11 +12,15 @@ sums WITHIN a group, never across (which would double-count). Non-zero grain
     uv run python etl/build_gss_pd_nfr.py
 """
 from __future__ import annotations
-import csv, glob, os, re
+import csv, glob, os, re, sys
 from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from etl.acquire_gss import RECORD_COUNTS  # noqa: E402
+
 CSV_GLOB = str(ROOT / "data" / "raw" / "gss" / "csv" / "gss*_pd_nfr.csv")
 XWALK = ROOT / "crosswalks" / "gss" / "pd_nfr_column_map.csv"
 OUT = ROOT / "data" / "harmonized" / "gss_pd_nfr.parquet"
@@ -25,6 +29,8 @@ ID_MAP = {
     "school_id": "gss_school_id", "gss_code": "gss_code", "hdg_code": "hdg_code",
     "institution_state": "state", "hbcu_flag": "hbcu_flag", "land_grant_flag": "land_grant_flag",
 }
+# The 1978 file carries no postdoc or researcher counts: every cell is empty or 0.
+NO_DATA_YEARS = {1978}
 CANON = ["population", "measure_group", "gender", "race", "support_mechanism",
          "source_class", "funding_agency", "degree_type", "citizenship"]
 
@@ -77,6 +83,16 @@ def main() -> int:
     total = 0
     for f in sorted(glob.glob(CSV_GLOB)):
         total += build_year(con, f, xcols)
+    # A year that was never converted, or a repeated row, passes every total
+    # check it happens not to touch. Stop on either.
+    years = {r[0] for r in con.execute("SELECT DISTINCT year FROM panel").fetchall()}
+    expected = set(RECORD_COUNTS) - NO_DATA_YEARS
+    if years != expected:
+        raise RuntimeError(f"years missing or unexpected: {sorted(years ^ expected)}")
+    dups = con.execute(f"""SELECT COUNT(*) FROM (SELECT 1 FROM panel
+        GROUP BY year, gss_school_id, gss_code, {", ".join(CANON)} HAVING COUNT(*) > 1)""").fetchone()[0]
+    if dups:
+        raise RuntimeError(f"{dups} duplicated keys at the declared grain")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     order = "unitid, gss_school_id, year, gss_code, hdg_code, population, measure_group, " \
             "gender, race, support_mechanism, source_class, funding_agency, degree_type, citizenship, value"

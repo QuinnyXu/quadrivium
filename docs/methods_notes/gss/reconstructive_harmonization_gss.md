@@ -1,7 +1,7 @@
 # Reconstructive Harmonization of the NSF GSS — methods note
 
 *How the Survey of Graduate Students and Postdoctorates in Science and Engineering
-(GSS) becomes a 53-year institution-year panel you can read across its
+(GSS) becomes a 54-year institution-year panel you can read across its
 discontinuities — and how it joins the funding data already in this database.*
 
 This note is for the cold reader: a data journalist, an institutional-research
@@ -17,34 +17,40 @@ sources of truth and live in the appendix; this is the prose translation.
 
 The GSS is an annual census of U.S. institutions granting research master's or
 doctorates in science, engineering, and health. It is the richest institution-level
-record of **who is being trained in research, and who pays for it** — but across 53
+record of **who is being trained in research, and who pays for it** — but across 54
 years it has repeatedly changed *which institutions it covers* and *what it counts*.
 
 ![GSS frame instability](figures/gss_frame_instability.png)
 
-**Three discontinuities punctuate FY1972–2024.** The surveyed institution count
+**Three discontinuities punctuate FY1972–2025.** The surveyed institution count
 (orange) is not stable: it collapses by ~190 institutions in 1984, holds for four
 years, snaps back in 1988; it jumps by ~140 in 2014; and in 2017 a full instrument
 redesign drops measured enrollment 5.2% in a single year. A reader who differences
 two GSS numbers across any of these lines, unaware, will mistake a survey change for
 a real one. The rest of this note is about making that impossible.
 
-(The smaller FY2024 dip in the institution line is *not* a fourth discontinuity: it
-is the latest, still-collecting cycle — ~52 mostly-small institutions not yet in the
-data, together under 1% of enrollment, while the core cohort is present and grew.
-Treat FY2024 institution coverage as preliminary.)
+**2024 is a small, named frame change, not late data.** Before the 2024 survey,
+NCSES reviewed 198 institutions with six or fewer units and removed 53 that no
+longer offered research-based programs ([NSF 25-346](https://ncses.nsf.gov/pubs/nsf25346)).
+They held 6,909 graduate students in 2023, or 0.8% of the total. Two more
+institutions left for other reasons. Total enrollment looks flat from 2023 to 2024
+(818,095 to 818,078), but at continuing institutions it grew by about 7,300, or
+0.9%. To compare the two years, leave the 53 out of 2023; NCSES lists them in the
+2024 public use file, where `f_2023adj = 0` means removed. Earlier versions of this
+note called 2024 a "still-collecting cycle" with preliminary coverage. That was
+wrong. Details: `validation/reports/gss/gss_boundary_2024_decomposition.md`.
 
 ## 2. What the harmonized GSS layer is
 
-Three long-format panels, FY1972–2024, each keyed on the **native IPEDS UnitID**
+Three long-format panels, FY1972–2025, each keyed on the **native IPEDS UnitID**
 the survey already carries (100% of rows, every year — there is no identity gap to
 reconstruct, unlike HERD's pre-2010 era):
 
 | Panel | What it carries | Rows |
 |---|---|---|
-| `gss_support` | full-time graduate students by **support mechanism × federal agency × federal/nonfederal** | 10.8M |
-| `gss_race` | graduate students by enrollment-status × degree-level × gender × race | 12.7M |
-| `gss_pd_nfr` | postdocs + non-faculty researchers (support, demographics, degree, citizenship) | 4.1M |
+| `gss_support` | full-time graduate students by **support mechanism × federal agency × federal/nonfederal** | 11.5M |
+| `gss_race` | graduate students by enrollment-status × degree-level × gender × race | 13.5M |
+| `gss_pd_nfr` | postdocs + non-faculty researchers (support, demographics, degree, citizenship) | 4.4M |
 
 The grain is `unitid × year × field × …`; an omitted cell is a structural zero (the
 survey reports a complete grid). `gss_support` is the **funding-of-human-capital
@@ -83,13 +89,13 @@ term may be UNITID reassignment rather than true exit.
 
 ## 4. Validation: the panel reproduces published NSF totals exactly
 
-Every panel reconciles to the published NCSES GSS 2023 statistical tables (NSF
-25-317), staged and SHA-pinned as ground truth.
+Every panel reconciles to the published NCSES tables for GSS 2023 (NSF 25-317) and
+GSS 2025 (NSF 27-303), staged and SHA-pinned as ground truth.
 
 ![GSS validation receipt](figures/gss_validation_receipt.png)
 
 **The harmonized panel reproduces published federal graduate-support counts for all
-49 years (FY1975–2023) with zero mismatches** — the blue line sits exactly on the
+51 years (FY1975–2025) with zero mismatches** — the blue line sits exactly on the
 published orange. The 2023 cross-sections reconcile cell-for-cell too: federal
 support by agency (NIH 23,172 / NSF 21,209 / …), the source split, the mechanism
 split (`gss_support` vs Tables 1-6/1-7/1-8); total/FT/PT/sex/master's/doctoral
@@ -97,7 +103,9 @@ enrollment (`gss_race` vs Tables 4-3/1-2a); and postdoc totals, source, and
 federal-by-agency (`gss_pd_nfr` vs Tables 1-9b/3-2/3-4). This exact agreement is also
 what validates the project's acquisition decision — that the published XLSX
 tabulation, read with the standard library and no new dependency, *is* the
-authoritative source.
+authoritative source. For 2025, all 386 published figures compared match: graduate
+students, postdocs and nonfaculty researchers for every published year, and the 2025
+postdoc cross-sections (`validation/reports/gss/gss_2025_update.md`).
 
 ## 5. How GSS composes with HERD and FedSupport
 
@@ -133,6 +141,7 @@ support.
   (every source column → canonical tuple, with `decision_rationale`).
 - Field-code map: `crosswalks/gss/field_code_map.csv`.
 - Per-panel validation (incl. the §5 anchor receipts): `validation/reports/gss/gss_{support,race,pd_nfr}_validation.md`.
-- Boundary decompositions: `validation/reports/gss/gss_boundary_{2017,1984,2014}_decomposition.md`.
+- Boundary decompositions: `validation/reports/gss/gss_boundary_{2017,1984,2014,2024}_decomposition.md`.
 - Builders: `etl/acquire_gss.py`, `etl/build_gss_*_column_map.py`, `etl/build_gss_{support,race,pd_nfr}.py`, `etl/build_gss_field_code_map.py`; figures `etl/spikes/gss/gss_methods_figures.py` (charts dev-group).
-- Published ground truth: NSF 25-317 tables, SHA-pinned in `data/reference/MANIFEST.md`.
+- FY 2025 receipt: `validation/reports/gss/gss_2025_update.md`; check: `etl/spikes/gss/gss_2025_anchor_verify.py`.
+- Published ground truth: NSF 25-317 and NSF 27-303 tables, SHA-pinned in `data/reference/MANIFEST.md`.

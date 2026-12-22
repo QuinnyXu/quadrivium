@@ -32,6 +32,30 @@ RAW_DIR = ROOT / "data" / "raw" / "gss"
 OUT_DIR = RAW_DIR / "csv"
 SHEETS = ("Race", "Support", "PD_NFR")
 
+# (institutions, schools, records) per year, from the NCSES "Guide to Public-Use
+# Data Files", Fall 2025 (data/reference/gss/2025_GSS_User_Guide_rev.pdf). A file
+# that does not match stops the conversion: a truncated file otherwise builds.
+RECORD_COUNTS = {
+    1972: (259, 328, 4079), 1973: (262, 340, 5688), 1974: (284, 375, 6384),
+    1975: (584, 682, 7741), 1976: (594, 693, 7815), 1977: (601, 704, 8007),
+    1978: (599, 708, 8088), 1979: (629, 745, 8252), 1980: (626, 742, 8306),
+    1981: (622, 736, 8240), 1982: (609, 724, 8134), 1983: (609, 723, 8015),
+    1984: (412, 530, 7388), 1985: (412, 525, 7437), 1986: (412, 527, 7486),
+    1987: (416, 533, 7575), 1988: (606, 723, 8416), 1989: (609, 726, 8515),
+    1990: (610, 727, 8597), 1991: (609, 726, 8719), 1992: (608, 725, 8851),
+    1993: (606, 723, 8969), 1994: (605, 722, 9092), 1995: (603, 720, 9184),
+    1996: (603, 720, 9140), 1997: (601, 722, 9162), 1998: (601, 721, 9198),
+    1999: (599, 719, 9267), 2000: (596, 716, 9260), 2001: (601, 720, 9302),
+    2002: (596, 715, 9345), 2003: (593, 712, 9377), 2004: (591, 710, 9302),
+    2005: (588, 702, 9225), 2006: (588, 707, 9271), 2007: (582, 700, 9563),
+    2008: (579, 708, 9782), 2009: (575, 703, 9909), 2010: (574, 692, 10047),
+    2011: (565, 686, 10041), 2012: (565, 684, 10115), 2013: (564, 680, 10143),
+    2014: (706, 821, 10666), 2015: (711, 824, 10830), 2016: (714, 828, 10892),
+    2017: (703, 814, 11303), 2018: (715, 817, 11604), 2019: (714, 809, 11804),
+    2020: (712, 806, 12832), 2021: (699, 787, 12905), 2022: (690, 775, 13126),
+    2023: (687, 770, 13235), 2024: (635, 715, 13251), 2025: (635, 714, 13394),
+}
+
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 RNS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 
@@ -118,22 +142,52 @@ def convert_sheet(z: zipfile.ZipFile, spath: str, sst: list[str], out_path: Path
     return data_rows, ncols
 
 
+def data_workbook(names: list[str], year: str) -> str:
+    """The data workbook, by name. Zips also carry user-guide workbooks, and in
+    the 2025 zip one of those comes first."""
+    hits = [n for n in names if re.fullmatch(rf"gss{year}_code\.xlsx", n, re.I)]
+    if len(hits) != 1:
+        raise RuntimeError(f"{year}: expected one gss{year}_Code.xlsx, found {hits}")
+    return hits[0]
+
+
+def check_counts(year: str, race_csv: Path, sheet_rows: dict[str, int]) -> None:
+    """Compare a converted year with the NCSES record counts."""
+    want = RECORD_COUNTS.get(int(year))
+    if want is None:
+        raise RuntimeError(f"{year}: add the NCSES record counts to RECORD_COUNTS")
+    inst, school, records = set(), set(), 0
+    with race_csv.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            inst.add(r["institution_id"])
+            school.add(r["school_id"])
+            records += 1
+    got = (len(inst), len(school), records)
+    if got != want:
+        raise RuntimeError(f"{year}: institutions/schools/records {got}, NCSES says {want}")
+    if set(sheet_rows.values()) != {records}:
+        raise RuntimeError(f"{year}: sheets differ in length: {sheet_rows}")
+
+
 def convert_year(zip_path: Path) -> None:
     year = re.search(r"(\d{4})", zip_path.name).group(1)
     zf = zipfile.ZipFile(zip_path)
-    xlsx_name = [n for n in zf.namelist() if n.lower().endswith(".xlsx")][0]
+    xlsx_name = data_workbook(zf.namelist(), year)
     z = zipfile.ZipFile(io.BytesIO(zf.read(xlsx_name)))
     sst = _load_shared_strings(z)
     spaths = _sheet_paths(z)
+    missing = [s for s in SHEETS if s not in spaths]
+    if missing:
+        raise RuntimeError(f"{year}: {xlsx_name} has no sheet {missing}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    sheet_rows = {}
     for sheet in SHEETS:
-        if sheet not in spaths:
-            print(f"  {year} [{sheet}] MISSING — skipped")
-            continue
         out_path = OUT_DIR / f"gss{year}_{sheet.lower()}.csv"
         rows, cols = convert_sheet(z, spaths[sheet], sst, out_path)
         _assert_clean(out_path)
+        sheet_rows[sheet] = rows
         print(f"  {year} [{sheet:7s}] -> {out_path.name}  rows={rows} cols={cols}")
+    check_counts(year, OUT_DIR / f"gss{year}_race.csv", sheet_rows)
 
 
 def main(argv: list[str]) -> int:

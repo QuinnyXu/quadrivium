@@ -305,12 +305,15 @@ TO '{report}-tab012-FY{year}.csv' (HEADER false, QUOTE '\"');"
 
 ## Staged files — `data/raw/gss/` (GSS, dataset #3)
 
-53 per-year zips FY1972–2024 from NSF/NCSES — the **Survey of Graduate
+54 per-year zips FY1972–2025 from NSF/NCSES — the **Survey of Graduate
 Students and Postdoctorates in Science and Engineering (GSS)**, dataset #3
 (ratified `seeds/overrides.md` 2026-05-31; gate `docs/gss/hd_4_1_gate_findings.md`).
 Each zip carries `gssYYYY_Code.xlsx` (the 3-sheet wide tabulation —
 Race / Support / PD_NFR, one row per institution × field, native IPEDS
-`UNITID`) + `gssYYYY_code.sas7bdat` (the microdata sibling).
+`UNITID`) + `gssYYYY_code.sas7bdat` (the microdata sibling) + the NCSES user
+guide. `etl/acquire_gss.py` selects the data workbook by name, because the 2025
+zip also carries a guide workbook, and stops if a year does not match the NCSES
+record counts.
 
 **§3 acquisition-format decision (HD 4.1, ratified 2026-06-02 — XLSX
 authoritative).** Neither member loads under the pinned runtime
@@ -331,6 +334,71 @@ regenerable intermediates** (UTF-8/LF, A1 two-build-deterministic — confirmed
 converter reproduce them).
 
 | SHA-256 | Bytes | File |
+|---------|-------|------|
+| `5b8584e7ae06a2ee0ef1ea7499f7d9e3bdd77b05753138c0be1afd03a5777e7d` | 2,655,484 | `graduate_students_postdocs_1972.zip` |
+| `aa8715ed84c552e51651c8bf4bd3316ab22eaf5746e7371eda6b26a2b1e78112` | 3,051,021 | `graduate_students_postdocs_1973.zip` |
+| `2dcd00bb21477c8bdf352a0de90ac955fc9683c571f2dafd9887433052c57273` | 3,304,264 | `graduate_students_postdocs_1974.zip` |
+| `b4bec3b0eed4bf5155ffc16132a7f8596b2527a4a506d12d84f5c47d1257326c` | 3,729,032 | `graduate_students_postdocs_1975.zip` |
+| `31c28a364c33ff2cd5e052dccbd7b60a08c68cf39cfb16313c853a2ba120ed36` | 3,826,941 | `graduate_students_postdocs_1976.zip` |
+| `053729f813ac078ac1e3c4dbd12391c410cce3e5c5dce435dcbb12219b5eabfd` | 4,003,647 | `graduate_students_postdocs_1977.zip` |
+| `38f1225772c929b9330bef8c126ad1639253bac8e530bface1b1dbd3054942f1` | 2,619,746 | `graduate_students_postdocs_1978.zip` |
+| `7afb0bcda29003f0e06d85a6d50a1895394403c2f63b89636098e58fd7938f3b` | 4,391,320 | `graduate_students_postdocs_1979.zip` |
+| `6d84c660d184280d3f070fa2c717a5958755d444ca34356aa95280773fd643b9` | 4,819,542 | `graduate_students_postdocs_1980.zip` |
+| `fd808b6290081ffdc308ff44aac02c6310e545f2c1b37822366cbb21afeeb6ea` | 4,828,191 | `graduate_students_postdocs_1981.zip` |
+| `7cea3e63b3cd534ca8e943719ea5c266254bc57744955c71266cf414daf3254e` | 4,822,737 | `graduate_students_postdocs_1982.zip` |
+| `ce2910ccac60cc71acbe53a042a7d2d9113b1af776b54e62cb2101f942673d86` | 4,881,977 | `graduate_students_postdocs_1983.zip` |
+| `3782ffff6aaa90263a972022e8aa49964736e8cf5a0f078adf2274cd4c4fa2fb` | 4,599,632 | `graduate_students_postdocs_1984.zip` |
+| `41ff0745c18d07e653b31b0193e4ebcb8ad1c69ad799f374c5437d9e2e887a3f` | 4,644,376 | `graduate_students_postdocs_1985.zip` |
+| `ad34c15960a98ac9bb2aae9c4adf0f2330801cda48ae086be670689be5c0a1c6` | 4,684,575 | `graduate_students_postdocs_1986.zip` |
+| `54a465e2d4d48a4edb9361fb8cf72bf05c91d2e9be2c490c07a3ffa143682b60` | 4,733,879 | `graduate_students_postdocs_1987.zip` |
+| `69c1f65de606a8e884816af07d4eb6ebea387b8b250a3587169a71f611b11cd0` | 5,130,180 | `graduate_students_postdocs_1988.zip` |
+| `8d2b412fe3d417a5dc10efdee18e492d9a7c52f960287c186730a44fd6b72e9d` | 5,196,427 | `graduate_students_postdocs_1989.zip` |
+| `5cabcaf97dcac5281f144eef7bb60a8382ea71fe85bec1fed329e5506cd08a0a` | 5,257,593 | `graduate_students_postdocs_1990.zip` |
+| `553ad772c6ca977194ae0cdaf7fe55479028c041eeec23a64cdafb12c7915490` | 5,357,460 | `graduate_students_postdocs_1991.zip` |
+| `0d7da07d75188944991104bd5c0156cdf19a3fd4c534d0156a73eb5b1b56a96a` | 5,458,430 | `graduate_students_postdocs_1992.zip` |
+| `f907bdc65f3e63fc734ef4b27681a6153396ae019c7f82dfa8b9b4af338969be` | 5,849,905 | `graduate_students_postdocs_1993.zip` |
+| `9c8698877a861cfe4740ed3fcf687cf3328e93d6c95ae7794dd7b55eef08b3f7` | 6,240,483 | `graduate_students_postdocs_1994.zip` |
+| `1fb546247035666204190eadcf497945264ffd90144c0833d59d952ce8272499` | 6,257,203 | `graduate_students_postdocs_1995.zip` |
+| `e75cd8accc37aa702cbebf8c0fb6906b885a3c8ce3fa51ffd3e86a030e882233` | 6,295,568 | `graduate_students_postdocs_1996.zip` |
+| `643d158d29c3bc91d8e64569f11b30c94fc5f94bef362016a8f9432b13a90ef0` | 6,307,300 | `graduate_students_postdocs_1997.zip` |
+| `427fdfa71b76d67e326b50a888b83efb128fe5c4f4e30c95fafee49fa7e51b8d` | 6,313,447 | `graduate_students_postdocs_1998.zip` |
+| `86786c19a037bcc07746e8c686acc939b9af091f61aebb07ad2bfe2c0fa409f8` | 6,650,761 | `graduate_students_postdocs_1999.zip` |
+| `8cb60f70697b2e71337da2bf11616c5617a49e8543f0f6d7e27c9f393d66bf09` | 6,759,904 | `graduate_students_postdocs_2000.zip` |
+| `6e099319b38aa5250f8e1746b1c8238b922dff58e3d049f87b6d6513c92cd712` | 6,800,294 | `graduate_students_postdocs_2001.zip` |
+| `dbac2b252070963c193df71fe6d408a81b4f67c0e7dd27414ea9c3431fb810c2` | 6,912,955 | `graduate_students_postdocs_2002.zip` |
+| `040fd2b14e8e90d7ee128877538c9733e2cdf0b63706526d9b045e3486243be7` | 6,997,479 | `graduate_students_postdocs_2003.zip` |
+| `0d68a9499daacd5cf5337f5348dcb8ed89be81a618a2f0ec4da14e17278cb0e6` | 6,985,623 | `graduate_students_postdocs_2004.zip` |
+| `85e53dd779eb023e88051167a808adb0975a786b6723cf13809d83ce71495ee7` | 6,992,378 | `graduate_students_postdocs_2005.zip` |
+| `58f9a13807c10d8983d8ac95f6a8b0cbf047a4f3af45338f28ca17f8d31bfeb1` | 7,051,711 | `graduate_students_postdocs_2006.zip` |
+| `994ae425977e95a407e7d4730af41fec872bb8f4e7226faa5eaee87543469d92` | 7,290,457 | `graduate_students_postdocs_2007.zip` |
+| `acb97df66d37e9c6677f344dbde599984d8de92144b6971646bc56785ecff75d` | 7,424,685 | `graduate_students_postdocs_2008.zip` |
+| `0877649604ef413e8c95e343a649c3b81dcebe1c63fff16a835fa284f60d9f40` | 7,527,944 | `graduate_students_postdocs_2009.zip` |
+| `01621bdd278a6c1c4c8d6650cfc41c8d0be96c2696a1e9e968602684554ef66c` | 8,676,941 | `graduate_students_postdocs_2010.zip` |
+| `dc931de0b7775186b2b8261f75023af3ec34feb462e05d832bada726ae0f0ae3` | 8,667,530 | `graduate_students_postdocs_2011.zip` |
+| `470181eaf801d045765223e3d18dd0074ebc4a3db2f720b4424b81cf41e16760` | 8,732,339 | `graduate_students_postdocs_2012.zip` |
+| `bad2ae3e0f13f4b9abbc0a59e568a3971cb3e0f4fbf71b68caa71806145acf7d` | 8,747,100 | `graduate_students_postdocs_2013.zip` |
+| `0970dd1a9df92aeb0a6ea0b29bd63416d7a64a7334aea9260bdc6687273318e4` | 9,060,077 | `graduate_students_postdocs_2014.zip` |
+| `c8d04b5629b9499ac3926999c0f06310381c1e7e72d292ddf38e471b8c968b01` | 9,165,036 | `graduate_students_postdocs_2015.zip` |
+| `997d29c7c89595dead4403284cb58e71b59a8289515184941aad1137de6881e4` | 14,580,366 | `graduate_students_postdocs_2016.zip` |
+| `a302306352f13fcd4028956c2a9cc7e5b356edb83713fa2ba8d48d2c682968af` | 25,526,810 | `graduate_students_postdocs_2017.zip` |
+| `1d19f9128d5d6f1994640b070c89e77f6aff64daf9e2cad69bb2704d64454d01` | 26,200,443 | `graduate_students_postdocs_2018.zip` |
+| `fcaf4198e2573c74ca59bbdbaab1bd290a03a9f803e7edbacbd0534fa87fa56b` | 16,366,617 | `graduate_students_postdocs_2019.zip` |
+| `4833053ed0ccf83bdcc6d3c81a7d8fa2bcfc56240b17a206f2b3ae2a2fa3ff3e` | 17,141,271 | `graduate_students_postdocs_2020.zip` |
+| `9fd2640963a30ad77132d9ec03899712266381a1f01e264fbf9486dad7fa1139` | 17,405,938 | `graduate_students_postdocs_2021.zip` |
+| `dc1eaea3df1dc8149978fdafecffb6bcc5e216cc45500481341a5ea4d900b924` | 17,628,501 | `graduate_students_postdocs_2022.zip` |
+| `138bcc31f5756f060267aaa041735a4002e10492fc675d4871644b320b44c286` | 17,323,762 | `graduate_students_postdocs_2023.zip` |
+| `d316b9b8daddcf5d9e865a00bbe1524bc7467c060b155fc27c05b867bc008f24` | 18,135,609 | `graduate_students_postdocs_2024.zip` |
+| `653bcc8be52e01620c9d600b5260d6812ede51ec1020173d81be9275264045eb` | 19,508,241 | `graduate_students_postdocs_2025.zip` |
+
+**Why every hash changed (2026-12-22).** In October 2026 NCSES added the same
+four files to each zip: a new user guide and its appendices. The data did not
+change. Removing those files and restoring the zip directory gives back the
+earlier hash exactly for 52 of the 53 years. The 2023 zip was repackaged, so its
+earlier hash cannot be recovered; its workbook rebuilds the v4.1.0 panels byte
+for byte, but its `sas7bdat` could not be compared with the original. The zips
+as first downloaded had these hashes:
+
+| SHA-256 (before October 2026) | Bytes | File |
 |---------|-------|------|
 | `428a82b8111f1e64fb53083f6611a7891f3e6d3ccbc448cb340d69bca8b10d98` | 1,682,692 | `graduate_students_postdocs_1972.zip` |
 | `ec3c46388f2d509b3d452334514e9d8b628123bc5decd48660e6c1249ee8da92` | 2,078,229 | `graduate_students_postdocs_1973.zip` |

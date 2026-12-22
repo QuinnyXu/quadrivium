@@ -1,7 +1,7 @@
 """etl/build_gss_support_column_map.py — HD 4.2 GSS Support-column crosswalk.
 
 Generates ``crosswalks/gss/support_column_map.csv``: every distinct Support-sheet
-wide-column name across FY1972–2024 → its canonical tuple
+wide-column name across FY1972–2025 → its canonical tuple
 ``(degree_level, gender, support_mechanism, source_class, funding_agency)``, with
 a per-row ``decision_rationale`` (a methods-note sentence each, §6). The map is
 the clause-(a) reconstruction object for the 2017 redesign: pre- and post-2017

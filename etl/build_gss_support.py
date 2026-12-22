@@ -2,7 +2,7 @@
 
 Builds ``data/harmonized/gss_support.parquet``: the long-format funding face of
 GSS — full-time graduate students by support mechanism × federal agency ×
-fed/nonfed, FY1972–2024, native-UNITID-keyed. Wide → long via the committed
+fed/nonfed, FY1972–2025, native-UNITID-keyed. Wide → long via the committed
 crosswalk ``crosswalks/gss/support_column_map.csv`` (every Support column →
 canonical tuple), reconciling the 2017 redesign (clause-(a)).
 
@@ -20,11 +20,15 @@ Output: the deposit parquet (deterministic ORDER BY before COPY, §3).
     uv run python etl/build_gss_support.py
 """
 from __future__ import annotations
-import csv, glob, os, re
+import csv, glob, os, re, sys
 from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from etl.acquire_gss import RECORD_COUNTS  # noqa: E402
+
 CSV_GLOB = str(ROOT / "data" / "raw" / "gss" / "csv" / "gss*_support.csv")
 XWALK = ROOT / "crosswalks" / "gss" / "support_column_map.csv"
 OUT = ROOT / "data" / "harmonized" / "gss_support.parquet"
@@ -105,6 +109,15 @@ def main() -> int:
     for f in sorted(glob.glob(CSV_GLOB)):
         n = build_year(con, f, xcols)
         total += n
+    # A year that was never converted, or a repeated row, passes every total
+    # check it happens not to touch. Stop on either.
+    years = {r[0] for r in con.execute("SELECT DISTINCT year FROM panel").fetchall()}
+    if years != set(RECORD_COUNTS):
+        raise RuntimeError(f"years missing or unexpected: {sorted(years ^ set(RECORD_COUNTS))}")
+    dups = con.execute(f"""SELECT COUNT(*) FROM (SELECT 1 FROM panel
+        GROUP BY year, gss_school_id, gss_code, degree_level, gender, support_mechanism, source_class, funding_agency HAVING COUNT(*) > 1)""").fetchone()[0]
+    if dups:
+        raise RuntimeError(f"{dups} duplicated keys at the declared grain")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     con.execute(f"""
         COPY (SELECT * FROM panel
