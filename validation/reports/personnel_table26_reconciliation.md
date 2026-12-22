@@ -1,5 +1,11 @@
 # Personnel Sibling Reconciliation: Table 26 vs `herd_personnel.parquet`
 
+> **Superseded (2026-12-22).** This report compares earlier files with NSF 26-304
+> and is kept for the record. With the files NCSES reissued in 2026 and Table 26
+> from NSF 27-308, FY 2022–2025 match in all 32 cells with no filter, so the
+> filter explanation below is withdrawn. Current receipt:
+> `validation/reports/herd_fy2025_update.md`.
+
 **Phase 3 reconciliation report. Verification framing landed (panel-locked
 2026-05-01).** This is the receipt-level document; the cell-by-cell
 verification table in §3 is the surface the methods-note and README headline

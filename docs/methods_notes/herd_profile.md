@@ -40,7 +40,7 @@ The 2014–2017 cluster looks like an upstream NSF data-export pipeline change: 
 - 2003–2009: 7 questions (matches the 2003 format-expansion finding — Non-S&E rows + per-agency Federal columns added).
 - 2010: 19 questions. **The era-B cliff: 7 → 19 questions in one year, with no question-name overlap.**
 - 2011–2024: 16–19 questions, oscillating.
-- **Reissued files (2026-09) count one fewer in every year FY 2010–2023**, because NCSES merged a duplicate label (`'Received as subrecipient'` into `'Received as a subrecipient'`). FY 2010 is now 18 questions, so the cliff reads 7 → 18 in the current files; FY 2025 has 17. The published cliff figure uses the earlier vintage.
+- **Reissued files (2026-09) count one fewer in every year FY 2010–2023**, because NCSES merged a duplicate label (`'Received as subrecipient'` into `'Received as a subrecipient'`). FY 2010 is now 18 questions, so the cliff reads 7 → 18 in the current files; FY 2025 has 17. The methods-note cliff figure uses the current files.
 
 ## Other observed anomalies
 

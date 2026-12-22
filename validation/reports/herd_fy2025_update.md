@@ -67,4 +67,4 @@ Retire the repair when NCSES posts a complete FY 2020 CSV.
 
 `crosswalks/_shared/institution_identity.csv` and its receipt were rebuilt from the new panel: FY 2023 dollar match 78.5% (was 78.4%), institution match 38.6% (was 38.2%).
 
-Not updated: the methods-note figures and the 2008–2011 boundary decomposition (FY 2010–2011 values are unchanged). Release metadata is prepared as v4.1.0.
+The methods note was updated to FY 2025 after the v4.1.0 release. Its 2008–2011 boundary decomposition was rerun from the current files and every number is unchanged.

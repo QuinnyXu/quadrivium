@@ -67,6 +67,8 @@ import matplotlib
 # Use a non-interactive backend so this runs reliably in headless contexts
 # (including under uv run with no display).
 matplotlib.use("Agg")
+# Fixed ids and no timestamp, so re-rendering unchanged data gives an identical SVG.
+matplotlib.rcParams["svg.hashsalt"] = "quadrivium"
 
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.patches as mpatches  # noqa: E402
@@ -310,7 +312,7 @@ def render() -> None:
     # legend that lives inside the axes).
     fig.suptitle(
         "FY 2008 → FY 2011 HERD reported R&D, decomposed",
-        fontsize=13, color=TEXT_DARK, x=0.06, ha="left", y=0.965,
+        fontsize=13, color=TEXT_DARK, x=0.06, ha="left", y=0.995,
     )
 
     # Subtitle / framing reference (small, muted; figure-level, below title).
@@ -407,7 +409,9 @@ def render() -> None:
     plt.subplots_adjust(top=0.86, bottom=0.30, left=0.07, right=0.92)
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUTPUT_PATH, format="svg", bbox_inches="tight")
+    fig.savefig(OUTPUT_PATH, format="svg", bbox_inches="tight", metadata={"Date": None})
+    # Keep LF line endings on Windows too.
+    OUTPUT_PATH.write_bytes(OUTPUT_PATH.read_bytes().replace(b"\r\n", b"\n"))
     # Also save a PNG fallback alongside, since some readers/Word imports
     # prefer raster. Same filename stem, different extension.
     png_path = OUTPUT_PATH.with_suffix(".png")

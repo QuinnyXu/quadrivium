@@ -1,7 +1,7 @@
 """
 etl/spikes/herd_question_count_cliff_chart.py — methods-note slot 1 anchor chart.
 
-Renders the HERD question-count cliff: 1973-2024 line chart of distinct
+Renders the HERD question-count cliff: 1972-2025 line chart of distinct
 questions per year in the field-level S&E expenditure section of the
 survey, with the 2010 boundary visually emphasized as the moment NSF
 fragmented era-A's single field-level question into era-B's source-class
@@ -25,14 +25,15 @@ DESIGN DECISIONS (Skipper-locked at HD 2.1.i finalization, 2026-05-01)
    on the discontinuity without needing the caption to say "look here".
 
 3. Numbers come straight from docs/herd_question_structure_by_year.csv
-   (HD 1.5 per-year question-structure profile). Verified at HD 2.1.i:
+   (HD 1.5 per-year question-structure profile). Current files (FY 2025
+   update, 2026-12-22):
      - 2009: distinct_question_count = 7 (era_a_question_present = true,
        era_b_*_present = false; the era-A 7-question regime).
-     - 2010: distinct_question_count = 19 (era_a_question_present = false,
+     - 2010: distinct_question_count = 18 (era_a_question_present = false,
        era_b_federal_present = true, era_b_nonfederal_present = true; the
-       era-B 19-question redesign).
-   The methods-note slot-1 sentence draft "jumped from 7 questions to 19"
-   is consistent with the source data; no caption update needed.
+       era-B redesign). Files before the 2026 NCSES reissue counted 19: they
+       spelled one question label two ways, which NCSES has since merged.
+   Year ranges and counts on the chart are read from the CSV.
 
 4. 1972 carries distinct_question_count = 2 with era_a_question_present
    = true but no field-level question (the era-A field-level question
@@ -63,6 +64,8 @@ import matplotlib
 
 # Non-interactive backend for headless / uv run reliability.
 matplotlib.use("Agg")
+# Fixed ids and no timestamp, so re-rendering unchanged data gives an identical SVG.
+matplotlib.rcParams["svg.hashsalt"] = "quadrivium"
 
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -123,7 +126,7 @@ def render() -> None:
     counts = [r["distinct_question_count"] for r in rows]
 
     # Verify the cliff numbers up front and announce them. If the data has
-    # shifted from the methods-note draft (7 -> 19), this surfaces immediately.
+    # shifted from the methods-note text (7 -> 18), this surfaces immediately.
     by_year = {r["year"]: r for r in rows}
     fy2009 = by_year[2009]
     fy2010 = by_year[2010]
@@ -151,7 +154,7 @@ def render() -> None:
     fig, ax = plt.subplots(figsize=(11.0, 6.5), dpi=110)
 
     # Era bands as background shading. Era A: 1972-2009 inclusive; Era B:
-    # 2010-2024 inclusive. The shading lands first (zorder=1) so line and
+    # 2010 onward. The shading lands first (zorder=1) so line and
     # markers sit on top.
     ax.axvspan(min(years) - 0.5, 2009.5, color=ERA_A_BAND, zorder=1)
     ax.axvspan(2009.5, max(years) + 0.5, color=ERA_B_BAND, zorder=1)
@@ -175,7 +178,7 @@ def render() -> None:
         color=WONG_VERMILION, linewidth=2.0,
         marker="s", markersize=4.5, markerfacecolor=WONG_VERMILION,
         markeredgecolor=TEXT_DARK, markeredgewidth=0.5,
-        zorder=4, label="Era B (2010-2024): fragmented into source-class questions",
+        zorder=4, label=f"Era B (2010-{max(years)}): fragmented into source-class questions",
     )
 
     # Vertical reference line at the era boundary.
@@ -256,7 +259,7 @@ def render() -> None:
     )
     ax.text(
         (2010 + max(years)) / 2, max(counts) + 6.5,
-        "Era B (2010-2024)\nHigher Ed R&D Survey",
+        f"Era B (2010-{max(years)})\nHigher Ed R&D Survey",
         ha="center", va="top",
         fontsize=10, color=WONG_VERMILION, fontweight="bold",
         zorder=2,
@@ -269,7 +272,7 @@ def render() -> None:
     # Title (figure-level for consistency with the decomposition chart).
     fig.suptitle(
         "The 2010 HERD question-count cliff",
-        fontsize=13, color=TEXT_DARK, x=0.06, ha="left", y=0.965,
+        fontsize=13, color=TEXT_DARK, x=0.06, ha="left", y=0.995,
     )
     fig.text(
         0.06, 0.925,
@@ -292,7 +295,9 @@ def render() -> None:
     plt.subplots_adjust(top=0.86, bottom=0.13, left=0.07, right=0.96)
 
     OUTPUT_SVG.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUTPUT_SVG, format="svg", bbox_inches="tight")
+    fig.savefig(OUTPUT_SVG, format="svg", bbox_inches="tight", metadata={"Date": None})
+    # Keep LF line endings on Windows too.
+    OUTPUT_SVG.write_bytes(OUTPUT_SVG.read_bytes().replace(b"\r\n", b"\n"))
     fig.savefig(OUTPUT_PNG, format="png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 

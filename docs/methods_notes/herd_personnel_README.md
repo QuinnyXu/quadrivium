@@ -64,7 +64,7 @@ function only.
 
 The published-vs-microdata split is the single largest scope boundary on
 this artifact. A consumer who wants 2020–2021 personnel totals at the
-national level reads Table 26 (5-year longitudinal, FYs 2020–24); a
+national level reads Table 26 (FYs 2020–25); a
 consumer who wants institution-level personnel detail starts at FY 2022.
 
 ## Verification verdict
@@ -103,7 +103,7 @@ on the inventory side.
 
 Harmonization decisions, the era-B reconstruction rule (financial half),
 and the personnel-specific decisions (Q15/Q16 schema, Table 26
-verification, FY-2023-anchored filter explanation) live in
+verification) live in
 `docs/methods_notes/reconstructive_harmonization.md`. The personnel section
 parallels the financial spine — same Reconstructive Harmonization framing,
 smaller scope.
@@ -121,7 +121,8 @@ uv run python etl/spikes/herd_fy2025_anchor_verify.py
 Inputs:
 - `data/raw/herd/higher_education_r_and_d_{2022,2023,2024,2025}.zip`
   (SHA-256s in `data/raw/MANIFEST.md`).
-- Anchors: `data/reference/nsf26304-tab026.pdf` (Table 26),
+- Anchors: `data/reference/nsf27308-tab026.xlsx` (Table 26, current),
+  `data/reference/nsf26304-tab026.pdf` (Table 26, previous release),
   `data/reference/nsf26304-taba-003.pdf` (Table A-3),
   `data/reference/nsf26304-taba-023.pdf` (table inventory).
 
