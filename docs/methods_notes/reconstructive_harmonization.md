@@ -9,23 +9,23 @@
 
 > **Erratum (v4.0.1, 2026-10-01).** `herd_panel.parquet` in v1.0.0-v4.0.0 contained 43,306 exact duplicate rows in FY2010-2023: a year-range-blind crosswalk join doubled seven era-B labels (aerospace, electrical engineering, and the five Geosciences rows). Geosciences totals were double-counted in FY2010-2023, which inflated the apparent FY2009->2010 Geosciences jump ($2.92B -> $5.97B; corrected $2.92B -> $2.99B), and electrical/aerospace sub-field totals were inflated. The decomposition and residual analysis in this note (sections 2-3, Appendices D-G) were computed by the HD 2.1.b spikes, not from the deposited panel, and are unaffected; national and institution-level totals are unchanged. Details: `validation/reports/herd_panel_duplicate_fanout_fix.md`.
 
-> **Data vintage (v4.1.0, 2026-12-22).** The deposited panel now runs through FY 2025 and uses the FY 2010–2024 files NCSES reissued in 2026. FY 2010–2011 values did not change, so the boundary decomposition below stands. The figures and text in this note still describe the earlier vintage through FY 2024. One visible difference: NCSES merged a duplicate question label, so FY 2010 now counts 18 distinct questions rather than 19. Details: `validation/reports/herd_fy2025_update.md`.
+> **Data vintage (FY 2025, updated 2026-12-22).** This note describes the panel through FY 2025, built from the FY 2010–2024 files NCSES reissued in 2026. FY 2008–2011 dollars did not change, and rerunning the scripts behind sections 2–3 reproduces every number, so the boundary decomposition stands. Two things did change: FY 2010 now counts 18 questions rather than 19 (§1), and the personnel mismatch with Table 26 is gone, along with the explanation earlier versions gave for it (§8.3). The copy of this note archived with v4.1.0 predates this update. Details: `validation/reports/herd_fy2025_update.md`.
 
 ## 1. The 2010 cliff: a silent break in 38 years of field-level data
 
-**Figure 0.** *HERD survey question count by year, 1972–2024.*
+**Figure 0.** *HERD survey question count by year, 1972–2025.*
 
-![HERD survey question count, 1972-2024: era-A trajectory rises gently from 2 to 7 questions across 1972-2009; at 2010 the count jumps to 19 in a single year as NSF fragments era-A's single field-level question into era-B's source-class questions Q9 and Q11; era-B settles at 16-19 questions through 2024.](figures/herd_question_count_cliff.png)
+![HERD survey question count, 1972-2025: era-A trajectory rises gently from 2 to 7 questions across 1972-2009; at 2010 the count jumps to 18 in a single year as NSF fragments era-A's single field-level question into era-B's source-class questions Q9 and Q11; era-B settles at 15-18 questions through 2025.](figures/herd_question_count_cliff.png)
 
-> *In a single year, NSF's 2010 redesign jumped HERD from 7 questions to 19 — and silently broke 38 years of field-level longitudinal continuity for users who don't know to look.*
+> *In a single year, NSF's 2010 redesign jumped HERD from 7 questions to 18 — and silently broke 38 years of field-level longitudinal continuity for users who don't know to look.*
 
-In 2010, NSF replaced the Academic R&D Expenditures Survey with the Higher Education R&D survey. The instrument went from 7 questions to 19 in a single year, with no question-name overlap. The single field-level question that anchored 1973–2009 — `Expenditures by S&E field`, one all-source dollar value per institution × field — was removed. In its place arrived a federal-source question (Q9) and a nonfederal-source question (Q11), each reporting field-level dollars by funding agency or source class.
+In 2010, NSF replaced the Academic R&D Expenditures Survey with the Higher Education R&D survey. The instrument went from 7 questions to 18 in a single year, with no question-name overlap. The single field-level question that anchored 1973–2009 — `Expenditures by S&E field`, one all-source dollar value per institution × field — was removed. In its place arrived a federal-source question (Q9) and a nonfederal-source question (Q11), each reporting field-level dollars by funding agency or source class.
 
 For a longitudinal user pulling the same column header across years, the 2010 file simply has different headers. There is no transitional year where both schemas overlap; the 2010 file fingerprint is era-B-only. *That is the cliff.* It is not a noisy boundary that careful reading can smooth. It is a clean discontinuity in what NSF asks institutions to report, and 38 years of field-level analyses sit on the older side of it.
 
 Most users meet the cliff by stopping at 2009. The deposit this methods note accompanies treats the cliff as a problem with structure: era B can be put back together on its own terms, the boundary itself can be quantitatively decomposed, and both can be published as separate, non-bridged artifacts. We call this **Reconstructive Harmonization**, and this methods note is the worked example.
 
-> Question count by year is reproduced in `docs/herd_question_structure_by_year.csv`; the 2010 row carries `distinct_question_count = 19` and is the first year with `era_a_question_present = false`.
+> Question count by year is reproduced in `docs/herd_question_structure_by_year.csv`; the 2010 row carries `distinct_question_count = 18` and is the first year with `era_a_question_present = false`. Earlier versions of this note reported 19: the original files spelled one question label two ways (`Received as subrecipient` and `Received as a subrecipient`), and NCSES merged them in the 2026 reissue. The survey itself did not change.
 
 ---
 
@@ -71,7 +71,7 @@ Six cells (every Environmental sciences → Geosciences pairing across the top-1
 
 ## 4. The era-B reconstruction rule (Q9 + Q11, all-source-internal)
 
-For every (institution, year, field) cell in era B (2010–2024), the all-source field-level R&D total is reconstructed as:
+For every (institution, year, field) cell in era B (2010–2025), the all-source field-level R&D total is reconstructed as:
 
 > **all_source_total(field, year) = Q9.column['Total'](field, year) + Q11.column['Total'](field, year)**
 
@@ -84,9 +84,9 @@ Four other questions might at first look like additional components. Each is exc
 - **ARRA federally financed R&D (2010–2014, removed FY 2015).** A within-federal sub-stream of Q9, not a parallel federal component. Build assumption is case-(a): no ARRA add to the rule. Empirical confirmation comes from the residual report; if a federal-heavy bucket reopens with a sign that traces to ARRA, the disposition reopens.
 - **Q9's per-agency columns vs. column='Total'.** Era B replaces era A's single rolled `column='Federal'` with seven agency columns (DOD, DOE, HHS, NASA, NSF, USDA, Other agencies) plus a rolled `Total`. The rule uses `column='Total'`, sidestepping the agency-rollup question entirely. Agency-level reconstruction is a separate, federal-only question outside this rule.
 
-**The non-bridge clause is load-bearing.** This rule is era-B-internal. It reconstructs era-B all-source field-level totals from Q9 + Q11 fragments for 2010–2024. *It does not bridge era A to era B.* The era boundary at 2010 is characterized as decomposed (§2), not bridged. The deposit ships two parallel reconstructed series — era-A direct (1973–2009) and era-B reconstructed (2010–2024) — plus the decomposition. It does not ship a single bridged series, and chart code that joins `era_a_value(disc, year≤2009)` onto `era_b_reconstructed(disc, year≥2010)` as a single time series is a contract violation against this clause. The harmonized panel preserves the era boundary as a column (`era ∈ {'A','B'}`); chart consumers read both eras and render them as distinct series.
+**The non-bridge clause is load-bearing.** This rule is era-B-internal. It reconstructs era-B all-source field-level totals from Q9 + Q11 fragments for 2010–2025. *It does not bridge era A to era B.* The era boundary at 2010 is characterized as decomposed (§2), not bridged. The deposit ships two parallel reconstructed series — era-A direct (1973–2009) and era-B reconstructed (2010–2025) — plus the decomposition. It does not ship a single bridged series, and chart code that joins `era_a_value(disc, year≤2009)` onto `era_b_reconstructed(disc, year≥2010)` as a single time series is a contract violation against this clause. The harmonized panel preserves the era boundary as a column (`era ∈ {'A','B'}`); chart consumers read both eras and render them as distinct series.
 
-The rule and its dispositions are reproduced verbatim in Appendix B. The full per-question disposition table is in Appendix A.
+The rule and its dispositions are reproduced in Appendix B. The full per-question disposition table is in Appendix A.
 
 ---
 
@@ -109,16 +109,16 @@ The two grains measure different things and are not directly additive. The resid
 Two parallel reconstructed series, one boundary characterization, supporting infrastructure:
 
 1. **Era-A direct field-level expenditure series, 1975–2009 (35 years).** Read directly from era A's `Expenditures by S&E field` question, `column='Total'`. FY 1972–1974 are preserved in the raw deposit artifacts but excluded from the field-level panel via the `PANEL_FIRST_YEAR=1975` floor: FY 1972 carries no field-level question, and FY 1973–1974 emit a Guide-undocumented `status='c'` code on field-level `column='Total'` rows.[^fy7274-carveout] Pre-1981 era-A field-list variability across sub-fingerprints does not affect the row-level data values, but it does shape which leaf rows are visible in the pre-1979 window.[^pre1981]
-2. **Era-B reconstructed field-level expenditure series, 2010–2024 (15 years).** Reconstructed via the Q9 + Q11 rule (§4) at the (institution, year, discipline_fine) grain.
+2. **Era-B reconstructed field-level expenditure series, 2010–2025 (16 years).** Reconstructed via the Q9 + Q11 rule (§4) at the (institution, year, discipline_fine) grain.
 3. **The boundary characterization, this methods note.** Decomposition figure (Figure 1), per-driver detail (§2), validation report and three diagnostics (§3, Appendices D–G), the rule itself (§4, Appendix B), cross-grain caveats (§5).
 4. **Discipline crosswalks.** `crosswalks/discipline_coarse.csv` (18 rows, full table in Appendix C), `crosswalks/discipline_fine.csv` (96 rows, summary by coarse bucket in Appendix C with full table cited by-path).
 5. **Question map.** `crosswalks/question_map.csv` (36 rows, summary in Appendix A) — one row per (era, year_range, question) with disposition and decision rationale. The era-B reconstruction rule is consistent with the per-row dispositions; the YAML and CSV agree on era_role and contributes_to_all_source_total for every question.
 
-What the deposit does **not** ship: a single bridged 1973–2024 time series; a deflated panel (BEA GDP-R&D price index application is HD 2.5 work, not HD 2.1); a standard-form-only reconciliation (HD 2.7 work, against NCSES Data Table 26's $1M-FY23-R&D universe). Each is a deliberate scope boundary, not an oversight.
+What the deposit does **not** ship: a single bridged 1973–2025 time series; a deflated panel (BEA GDP-R&D price index application is HD 2.5 work, not HD 2.1); a standard-form-only reconciliation (HD 2.7 work, against NCSES Data Table 26's $1M-FY23-R&D universe). Each is a deliberate scope boundary, not an oversight.
 
 **Reading grain — the `*, all` rollup vs. the leaves.** Both era-A `Expenditures by S&E field` and era-B Q9/Q11 carry, for each coarse bucket, a rolled row (`row='Engineering, all'`) *and* the underlying leaf rows (`row='Engineering, civil'`, and so on). The harmonized panel ships both, because both carry signal — the rollup is the canonical bucket total, the leaves are its disaggregation. The consumer convention follows: compute bucket-level totals from the `*, all` rollup (filter `discipline_fine LIKE '%, all'`), and compute leaf-level aggregates from the leaves with the rollups excluded. Summing a rollup *and* its leaves double-counts; at the broad-field grain it roughly doubles the value. The rollup is also the stable comparison surface across the 2010 redesign's fine-leaf shifts: the instrument changed which fine fields exist and how they nest, but the broad-field rollup is invariant to that churn in a way the leaves are not. The FY 2024 verification anchor reconciles at the rollup grain for exactly this reason (`validation/reports/panel_anchor_reconciliation.md`).
 
-**NULL semantics and the `quality_flag` column.** HERD's raw CSVs encode missing-value semantics through a combination of row-presence and a `status` column. Per the FY 2024 Guide (pages 8 and 23), a leaf-level row appears only when the institution's reported value is nonzero — so row-absence at a (institution, discipline, source-class) cell is the documented encoding for zero R&D in that cell, not a missing-data signal — while total rows always emit a record. The harmonized panel preserves status provenance through a `quality_flag` column on every row: `'reported'` for blank-status rows (~97% of FY 2024 Total-column cells), `'imputed'` for NSF-imputed rows (`status='i'`, ~3% at FY 2024), `'estimated'` for the era-A `status='e'` code (FY 2024 Guide page 25; effectively retired in practice), and `'unspecified_zero'` for raw `status='u'`. (The Guide additionally documents `status='n'`, data not available, per pages 10 and 25; it does not appear at any in-scope Total-column cell.) The Guide documents `'u'` as a valid code; its empirical scope — roughly 4,000 rows across era-B FY 2010–2022, 106 institutions, retired in FY 2023+ — is characterized in `validation/reports/herd_null_characterization_findings.md`, and its footprint on the shipped panel is 9 rows at FY 2020 Q14 for one institution (South Carolina State University). Pre-1990 era-A files emit status codes in mixed case (`'I'`/`'E'` alongside `'i'`/`'e'`); the build case-folds to the documented lowercase codeset. The era-B reconstruction rule (§4) propagates the least-good of the two component flags onto each reconstructed all-source row, with a row-absent side contributing a zero to the value and no flag. A consumer who wants institution-reported values only can filter on `quality_flag='reported'`; the default deposit view includes imputed values, consistent with NSF's published national totals.
+**NULL semantics and the `quality_flag` column.** HERD's raw CSVs encode missing-value semantics through a combination of row-presence and a `status` column. Per the FY 2024 Guide (pages 8 and 23), a leaf-level row appears only when the institution's reported value is nonzero — so row-absence at a (institution, discipline, source-class) cell is the documented encoding for zero R&D in that cell, not a missing-data signal — while total rows always emit a record. The harmonized panel preserves status provenance through a `quality_flag` column on every row: `'reported'` for blank-status rows (~96% of FY 2025 panel rows), `'imputed'` for NSF-imputed rows (`status='i'`, ~4% at FY 2025), `'estimated'` for the era-A `status='e'` code (FY 2024 Guide page 25; effectively retired in practice), and `'unspecified_zero'` for raw `status='u'`. (The Guide additionally documents `status='n'`, data not available, per pages 10 and 25; it does not appear at any in-scope Total-column cell.) The Guide documents `'u'` as a valid code. In the current files it appears on 4,625 raw cells across FY 2010–2024 (109 institutions) and not at all in FY 2025; none of those cells is in a `Total` column, so no row of the shipped panel carries `'unspecified_zero'`. (Before the 2026 reissue nine FY 2020 Q14 rows did, all for South Carolina State University; NCSES now marks them imputed.) The code's scope in the earlier files is characterized in `validation/reports/herd_null_characterization_findings.md`. Pre-1990 era-A files emit status codes in mixed case (`'I'`/`'E'` alongside `'i'`/`'e'`); the build case-folds to the documented lowercase codeset. The era-B reconstruction rule (§4) propagates the least-good of the two component flags onto each reconstructed all-source row, with a row-absent side contributing a zero to the value and no flag. A consumer who wants institution-reported values only can filter on `quality_flag='reported'`; the default deposit view includes imputed values, consistent with NSF's published national totals.
 
 ### Reproducibility under publication-regime drift (locked 2026-05-10)
 
@@ -128,13 +128,15 @@ A cold reader reproducing the verification grid consumes the staged Table Builde
 
 The FY 2024 verification anchor staged 2026-05-21 (`data/reference/dst-table-builder/dst-table-builder-FY2024.csv`; sidecar at `data/reference/dst-table-builder-FY2024-query.yaml`)[^dst-fy24-nav] surfaces a substrate-shape finding parallel to the publication-regime drift. The grid is 60 cells nominal (10 institutions × 3 disciplines × 2 source classes), 58 substantive: UCSF participates in HERD as a comprehensive R&D-performing institution but lacks an Engineering substrate, so both UCSF Engineering cells (federal and nonfederal) are structurally absent in the export. UC system Engineering R&D lives at Berkeley, San Diego, Los Angeles, Irvine, and Davis, not San Francisco — the absence is not suppression, not a disclosure-rule artifact, and not a documented zero. It is the cohort's substrate composition speaking through the cell-count: a 10-institution cohort does not imply 10-institution coverage of any given discipline. Where the publication-regime axis says the static-anchor architecture for the verification grid is heterogeneous across spot years (some cells in PDFs, others in Table Builder snapshots), the substrate axis says the cohort itself is heterogeneous across institutions (some cells are present, others are structurally absent at the institution level). The grid's cell count is not derivable from cohort × discipline × source-class multiplication alone — it requires institution-level substrate verification, and the verification grid contracts honestly to what the substrate supports. The receipt — the institution-level diagnosis, the 9 + UCSF × 4 = 58 arithmetic, and the Path A disposition — lives in the sidecar's `notes.empirical_grid_composition` block.
 
+FY 2025 is anchored differently: the check uses the published Excel tables from NSF 27-308 (Tables 2, 10, 12, and 26), and all 205 cells compared match the deposited panels, with FTE sums compared after rounding (`etl/spikes/herd_fy2025_anchor_verify.py`). It covers national totals and fields, not the institution-by-field grid above, which remains an FY 2024 check.
+
 ---
 
 ## 7. Reconstructive Harmonization, the methodological signature applied
 
 Reconstructive Harmonization is the program's owned-term framing for how we work across data discontinuities. It has three clauses:
 
-- **(a) Reconstruct what each era can support on its own terms.** Era A's 1973–2009 field-level dollars are read directly from its single field-level question; era B's 2010–2024 field-level dollars are reconstructed from Q9 + Q11 within era B (§4). Each era is reconstructed against its own instrument, not against the other.
+- **(a) Reconstruct what each era can support on its own terms.** Era A's 1973–2009 field-level dollars are read directly from its single field-level question; era B's 2010–2025 field-level dollars are reconstructed from Q9 + Q11 within era B (§4). Each era is reconstructed against its own instrument, not against the other.
 - **(b) Decompose what crossing the discontinuity actually involves.** The 2010 boundary is decomposed into real growth, definitional change, cohort expansion, and bounded unmeasurable residual (§2 and Figure 1). Driver magnitudes are reported at two grains; cross-grain caveats are explicit; what HERD alone cannot decompose is named (§5).
 - **(c) Publish both with sufficient documentation that a cold reader can use either without misreading the discontinuity.** This methods note plus the parallel-series deposit and the rule artifacts (Appendices A–C) constitute the documentation. The non-bridge clause is the consumer contract.
 
@@ -150,7 +152,7 @@ The financial spine of this methods note ends at §7. The personnel sibling depo
 
 **Era-B-only.** Q15 (Headcount of research personnel) and Q16 (Full-time equivalents of research personnel) are era-B-internal questions; no era-A counterpart exists. The 2010 HERD redesign added research-personnel reporting that the 1972–2009 instrument did not collect at this level. Within era B, Q15 first appears at FY 2010 in aggregate-only form; Q16 first appears at FY 2020. The era boundary at 2010 is therefore not the relevant discontinuity for personnel; the relevant discontinuity is the **published-vs-microdata split at FY 2022**.
 
-**Year coverage.** Published Table 26 totals span FYs 2020–2024 (5-year longitudinal). Per HD 1.2, the public-use microdata carries Q15/Q16 rows for FYs 2022–2024 only; FYs 2020–2021 are aggregate-only. The personnel parquet covers the microdata-bearing years 2022, 2023, and 2024 (~14,859 rows).
+**Year coverage.** Published Table 26 totals span FYs 2020–2025. Per HD 1.2, the public-use microdata carries Q15/Q16 rows from FY 2022 onward; FYs 2020–2021 are aggregate-only. The personnel parquet covers the microdata-bearing years 2022–2025 (20,043 rows).
 
 ### 8.2 Schema
 
@@ -160,31 +162,29 @@ The decision is locked in CLAUDE.md §6 paired-deposit framing: *"Same provenanc
 
 ### 8.3 Reconstructive Harmonization clauses applied to personnel
 
-The (a)/(b)/(c) pattern applies on a smaller surface than the financial deposit, but it applies cleanly. The discontinuity here is conceptual rather than chronological — the public-use microdata's all-respondents universe vs. NCSES Data Table 26's standard-form-population universe.
+The (a)/(b)/(c) pattern applies on a smaller surface than the financial deposit, but it applies cleanly. The potential discontinuity here is conceptual rather than chronological: whether the public-use microdata and NCSES Data Table 26 cover the same institutions.
 
-**(a) Reconstruct what each era can support on its own terms.** Era B is the only era with personnel data; the question is what the public-use microdata can report on its own terms. The parquet preserves every Q15/Q16 row from the microdata (filter-free, ~14,859 rows across 2022–2024) and aggregates institution × year × function × measure into the long-format schema above. No reconstruction rule analogous to the financial Q9 + Q11 sum is needed — Q15 and Q16 are each rolled to a `column='Total'` that already aggregates the personnel-function axis.
+**(a) Reconstruct what each era can support on its own terms.** Era B is the only era with personnel data; the question is what the public-use microdata can report on its own terms. The parquet preserves every Q15/Q16 row from the microdata (filter-free, 20,043 rows across 2022–2025) and aggregates institution × year × function × measure into the long-format schema above. No reconstruction rule analogous to the financial Q9 + Q11 sum is needed — Q15 and Q16 are each rolled to a `column='Total'` that already aggregates the personnel-function axis.
 
-**(b) Decompose what crossing the discontinuity actually involves.** The discontinuity for personnel is conceptual: the all-respondents universe of the public-use file vs. the standard-form population ($1M+ FY 2023 R&D) of NCSES Data Table 26. Decomposed:
+**(b) Decompose what crossing the discontinuity actually involves.** The question for personnel is whether the public-use file and NCSES Data Table 26, which covers the standard-form survey population, describe the same institutions. They do. Only the standard form asks Q15 and Q16, so the public-use rows come from that population already:
 
-- **FY 2024 exact (filter aligns by construction).** Table 26's standard-form criterion is "$1M+ in FY 2023." The public-use FY 2024 reporting institutions are by construction the institutions that completed the standard-form survey in FY 2024 — i.e., the FY-2023-anchored backstop set. FY 2024 free-sum equals Table 26 FY 2024 to within rounding.[^fy24-rounding]
-- **FY 2022/2023 documented divergence (filter back-applies).** Table 26's FY 2022 and FY 2023 cells include only institutions that reported $1M+ in FY 2023 — the criterion is FY-2023-anchored *across all five years* of the longitudinal, not re-evaluated per year. The public-use file does not pre-apply that backstop in retrospective years. The result is a +0.46% to +0.88% positive drift (parquet free-sum > Table 26) at FY 2022/2023, in the same direction across both years and both measures, structurally consistent with exactly this filter mechanism.
+- **FY 2022–2025 all match, with no filter.** Headcount and FTE, for the total and each of the three personnel functions, agree with Table 26 in NSF 27-308 in every year: 32 of 32 cells, with FTE sums compared after rounding.[^fte-rounding]
+- **The earlier explanation is withdrawn.** Versions of this note through v4.1.0 reported the parquet running 0.46–0.88% above Table 26 (NSF 26-304) in FY 2022 and FY 2023, and attributed the gap to a filter that NCSES anchored at FY 2023 and applied to all years. With the reissued files and the matching release of the table, the gap disappears without any filter. The likelier cause is that the files and the table came from different releases. NCSES revises earlier years as it goes: FY 2024 headcount was 1,086,850 in NSF 26-304 and is 1,085,640 in NSF 27-308.
 
-The receipts (cell-by-cell Headcount + FTE for the three years, sign-consistency, structural argument) are in `validation/reports/personnel_table26_reconciliation.md`. The headline framing carried by this section is the panel-locked verdict:
+> **FY 2022–2025 personnel totals match Table 26 in all 32 cells, provided the microdata and the table come from the same NCSES release.**
 
-> **FY 2024 exact match; FY 2022/2023 documented divergence ~0.46–0.88% structurally explained by FY-2023-anchored standard-form filter back-applied to all years.**
-
-**(c) Publish both with sufficient documentation that a cold reader can use either without misreading the discontinuity.** The deposit ships the all-respondents view; cold readers who want Table 26 alignment filter the parquet to the FY-2023-anchored standard-form respondent set. The README and this section together carry that contract; the reconciliation report carries the receipts. Public-use response rate is 99.40–99.85% across 2022/2023/2024 against the standard-form survey universe per Table A-3 (`data/reference/nsf26304-taba-003.pdf`), as a complementary completeness cross-check on the inventory side — A-3 publishes the surveyed universe (a different concept than Table 26's respondent total) and is not a parallel reconciliation anchor.
+**(c) Publish both with sufficient documentation that a cold reader can use either without misreading the discontinuity.** The parquet can be compared with Table 26 directly; no filtering is needed. The one caution is to use the table from the same release as the files. As a separate completeness check, the public-use response rate was 99.40–99.85% across FY 2022–2024 against the surveyed universe in Table A-3 (`data/reference/nsf26304-taba-003.pdf`). That check used the earlier files and has not been repeated for FY 2025.
 
 ### 8.4 What the personnel sibling does not ship
 
-A standard-form-filtered companion view (the deposit ships the all-respondents view filter-free, by Phase 1 design choice — preserves three downstream options: reconciliation, all-respondents views, future publications with different population definitions). Year coverage outside 2022–2024 (the public-use microdata does not carry per-institution rows for FYs 2020–2021; consumers needing those years read Table 26 directly). Discipline-level personnel disaggregation (Q15/Q16 are institution-total only). Demographic detail (sex, citizenship, education) is not released in the public-use file per FY 2024 Guide §1.2.
+A separate standard-form view (none is needed: the unfiltered rows already match Table 26). Year coverage outside 2022–2025 (the public-use microdata does not carry per-institution rows for FYs 2020–2021; consumers needing those years read Table 26 directly). Discipline-level personnel disaggregation (Q15/Q16 are institution-total only). Demographic detail (sex, citizenship, education) is not released in the public-use file per FY 2024 Guide §1.2.
 
 ### 8.5 Pointers
 
 - Cold-reader artifact summary and schema: `docs/methods_notes/herd_personnel_README.md`.
-- Verification receipts (6-cell grid, structural argument, A-3 cross-check): `validation/reports/personnel_table26_reconciliation.md`.
-- Builder + verifier: `etl/build_herd_personnel.py`, `etl/spikes/personnel_table26_verify.py`.
-- Anchors: `data/reference/nsf26304-tab026.pdf` (Table 26), `data/reference/nsf26304-taba-003.pdf` (Table A-3), `data/reference/nsf26304-taba-023.pdf` (table inventory).
+- Verification receipts: `validation/reports/herd_fy2025_update.md` (current, 32 cells); `validation/reports/personnel_table26_reconciliation.md` (earlier files, superseded, with the A-3 cross-check).
+- Builder + verifiers: `etl/build_herd_personnel.py`, `etl/spikes/herd_fy2025_anchor_verify.py`, `etl/spikes/personnel_table26_verify.py`.
+- Anchors: `data/reference/nsf27308-tab026.xlsx` (Table 26, current), `data/reference/nsf26304-tab026.pdf` (Table 26, previous release), `data/reference/nsf26304-taba-003.pdf` (Table A-3), `data/reference/nsf26304-taba-023.pdf` (table inventory).
 
 ---
 
@@ -203,30 +203,32 @@ The full machine-readable table is at `crosswalks/question_map.csv` (36 rows, 8 
 | A | 2003–2009 | Expenditures by field and agency | era-A-attribute | false | — |
 | A | 1979–1989 | Capital expenditures by area | era-A-attribute | false | — |
 | A | 2009 | R&D projects awarded | era-A-attribute | false | — |
-| B | 2010–2024 | Federal expenditures by field and agency (Q9) | era-B-all-source-component | **true** | Total |
-| B | 2010–2024 | Nonfederal expenditures by field and source (Q11) | era-B-all-source-component | **true** | Total |
-| B | 2010–2024 | Capitalized R&D equipment expenditures by field (Q14) | era-B-subset-of-Q9+Q11 | false | — |
+| B | 2010–2025 | Federal expenditures by field and agency (Q9) | era-B-all-source-component | **true** | Total |
+| B | 2010–2025 | Nonfederal expenditures by field and source (Q11) | era-B-all-source-component | **true** | Total |
+| B | 2010–2025 | Capitalized R&D equipment expenditures by field (Q14) | era-B-subset-of-Q9+Q11 | false | — |
 | B | 2010–2014 | ARRA federally financed R&D expenditures | era-B-subset-of-Q9+Q11 | false | — |
-| B | 2010–2024 | Medical school R&D expenditures (Q4) | era-B-attribute | false | — |
-| B | 2010–2024 | Clinical trial R&D expenditures (Q5) | era-B-attribute | false | — |
-| B | 2010–2024 | Other federal agency detail (Q10) | era-B-attribute | false | — |
-| B | 2010–2024 | R&D expenditures by character of work (Q6) | era-B-attribute | false | — |
-| B | 2010–2024 | Headcount of research personnel (Q15) | era-B-attribute | false | — |
-| B | 2020–2024 | Full-time equivalents of research personnel (Q16) | era-B-attribute | false | — |
-| B | various | (16 additional era-B-attribute and short-form rows) | era-B-attribute | false | — |
+| B | 2010–2025 | Medical school R&D expenditures (Q4) | era-B-attribute | false | — |
+| B | 2010–2025 | Clinical trial R&D expenditures (Q5) | era-B-attribute | false | — |
+| B | 2010–2025 | Other federal agency detail (Q10) | era-B-attribute | false | — |
+| B | 2010–2025 | R&D expenditures by character of work (Q6) | era-B-attribute | false | — |
+| B | 2010–2025 | Headcount of research personnel (Q15) | era-B-attribute | false | — |
+| B | 2020–2025 | Full-time equivalents of research personnel (Q16) | era-B-attribute | false | — |
+| B | various | (17 additional era-B-attribute and short-form rows) | era-B-attribute | false | — |
 
 Per-row decision rationale is in the source CSV.
 
 ---
 
-## Appendix B — Era-B reconstruction rule (verbatim from `crosswalks/era_b_reconstruction_rule.yaml`)
+## Appendix B — Era-B reconstruction rule (from `crosswalks/era_b_reconstruction_rule.yaml`)
+
+Excerpt: the text is verbatim, but the file's `quality_flag` propagation section and part of its header comment are left out.
 
 ```yaml
 # Era-B Reconstruction Rule
 #
 # Source of truth for the cross-question summation that reconstructs era-B
 # all-source field-level R&D totals from Q9 (federal) + Q11 (nonfederal)
-# fragments within era B (2010-2024). Consumed by `etl/build_herd_panel.py`
+# fragments within era B (2010-2025). Consumed by `etl/build_herd_panel.py`
 # (HD 2.4); lifted verbatim into `docs/methods_notes/reconstructive_harmonization.md`
 # Appendix B (HD 2.1.i).
 
@@ -237,7 +239,7 @@ authored_by: "Skipper (HD 2.1.b-yaml)"
 
 scope:
   era: B
-  year_range: [2010, 2024]
+  year_range: [2010, 2025]
   unit: kUSD_current
   grain: "(institution_id, year, discipline_fine)"
   bridges_to_era_a: false
@@ -247,7 +249,7 @@ scope:
 
 # -- The rule itself --------------------------------------------------------
 #
-# For era B (2010-2024), the reconstructed all-source field-level total is:
+# For era B (2010-2025), the reconstructed all-source field-level total is:
 #
 #     all_source_total(field, year)
 #         = Q9.column['Total'](field, year)        # federal, all-agencies
@@ -278,7 +280,7 @@ components:
           Energy, and Health and Human Services; the National Aeronautics
           and Space Administration [NASA]; NSF; and all other federal
           agencies)."
-        question_map_csv_row: "B,2010-2024,Federal expenditures by field and agency"
+        question_map_csv_row: "B,2010-2025,Federal expenditures by field and agency"
       - question: "Nonfederal expenditures by field and source"
         question_short: "Q11"
         column: "Total"
@@ -288,7 +290,7 @@ components:
           their R&D expenditures by field that were funded by nonfederal
           agency sources (i.e., state and local governments, businesses,
           nonprofit organizations, institutional funds, and other)."
-        question_map_csv_row: "B,2010-2024,Nonfederal expenditures by field and source"
+        question_map_csv_row: "B,2010-2025,Nonfederal expenditures by field and source"
     decision_rationale: |
       Era B fragmented era-A's single `Expenditures by S&E field` question
       (one all-source field-level total per row) into two source-class
@@ -326,7 +328,7 @@ dispositions:
       harmonized panel (parallel to era-A Item 3, Current Fund Research
       Equipment Expenditures by Field, FY24 Guide page 19), not to a
       component of the all-source rule.
-    question_map_csv_row: "B,2010-2024,Capitalized R&D equipment expenditures by field"
+    question_map_csv_row: "B,2010-2025,Capitalized R&D equipment expenditures by field"
 
   W2_q4_q5_carveouts:
     claude_md_anchor: "CLAUDE.md §6 disposition W2 (locked 2026-05-01)"
@@ -355,8 +357,8 @@ dispositions:
       `crosswalks/question_map.csv` carries the HERD CSV form; build code
       joins on raw_question_label when populated.
     question_map_csv_rows:
-      - "B,2010-2024,Medical school R&D expenditures"
-      - "B,2010-2024,Clinical trial R&D expenditures"
+      - "B,2010-2025,Medical school R&D expenditures"
+      - "B,2010-2025,Clinical trial R&D expenditures"
 
   W3_arra_within_federal:
     claude_md_anchor: "CLAUDE.md §6 disposition W3 (locked 2026-05-01)"
@@ -395,7 +397,7 @@ dispositions:
       (and Q11), which sidesteps the agency-rollup question entirely.
       Agency-level reconstruction is a separate (federal-only) methods-note
       section, not part of the all-source rule.
-    question_map_csv_row: "B,2010-2024,Federal expenditures by field and agency"
+    question_map_csv_row: "B,2010-2025,Federal expenditures by field and agency"
 
 # -- The non-bridge clause (load-bearing for downstream consumers) ----------
 
@@ -403,7 +405,7 @@ non_bridge_clause:
   bridges_to_era_a: false
   statement: |
     This rule is era-B-internal. It reconstructs era-B all-source field-
-    level totals from Q9+Q11 fragments for the years 2010-2024. It does
+    level totals from Q9+Q11 fragments for the years 2010-2025. It does
     NOT bridge era-A direct totals (1973-2009, era-A `Expenditures by S&E
     field`, column='Total') to era-B reconstructed totals. The era
     boundary at 2010 is characterized as DECOMPOSED, not bridged: the
@@ -460,23 +462,23 @@ Two crosswalks together carry the discipline taxonomy across the era boundary: `
 | era | year_range | coarse_bucket | gating | summary |
 |---|---|---|:---:|---|
 | A | 1973–2009 | Engineering | gating | `Engineering, all` rollup + ~7 leaves; bioengineering arrives 1997, metallurgical-and-materials 1990. Bucket-clean at the boundary. |
-| B | 2010–2024 | Engineering | gating | Same `Engineering, all` rollup across Q9 + Q11; FY 2017 leaf addition `Engineering, industrial and manufacturing`. |
+| B | 2010–2025 | Engineering | gating | Same `Engineering, all` rollup across Q9 + Q11; FY 2017 leaf addition `Engineering, industrial and manufacturing`. |
 | A | 1973–2009 | Life sciences | gating | `Life sciences, all` + 4 leaves (Agricultural / Biological / Medical / Other). Renames at 2010: Biological → Biological and biomedical sciences; Medical → Health sciences (label-level, scope-preserving). |
-| B | 2010–2024 | Life sciences | gating | Same rollup; FY 2017 leaf addition `Life sciences, natural resources and conservation`. |
+| B | 2010–2025 | Life sciences | gating | Same rollup; FY 2017 leaf addition `Life sciences, natural resources and conservation`. |
 | A | 1973–2009 | Physical sciences | gating | `Physical sciences, all` + 4 leaves. Three leaves (chemistry, physics, other) flagged "unmapped" by the spike RENAME heuristic — heuristic miss, identical era-B labels. |
-| B | 2010–2024 | Physical sciences | gating | Same rollup; FY 2017 leaf addition `Physical sciences, materials science` (no era-A counterpart at the fine-leaf grain). |
+| B | 2010–2025 | Physical sciences | gating | Same rollup; FY 2017 leaf addition `Physical sciences, materials science` (no era-A counterpart at the fine-leaf grain). |
 | A | 1973–2009 | Math & CS | gating | Two era-A rollups (`Mathematical sciences, all` + `Computer sciences, all`) collapse into one coarse bucket; both rename at 2010 (Mathematical → Mathematics and statistics; Computer → Computer and information sciences). |
-| B | 2010–2024 | Math & CS | gating | Same two rollup labels as renamed; CS reorganization within era B does not affect the bucket-level rollup. |
+| B | 2010–2025 | Math & CS | gating | Same two rollup labels as renamed; CS reorganization within era B does not affect the bucket-level rollup. |
 | A | 1973–2009 | **Environmental sciences** | gating | **W5 canonical drift cell.** `Environmental sciences, all` + 4 leaves. Same coarse bucket as era-B Geosciences (different label). |
-| B | 2010–2024 | **Geosciences** | gating | **W5 canonical drift cell.** `Geosciences, atmospheric sciences, and ocean sciences, all` rollup. Definitional rename + scope expansion at 2010; era-B umbrella may absorb fields era-A reported under Other or Life sciences. |
+| B | 2010–2025 | **Geosciences** | gating | **W5 canonical drift cell.** `Geosciences, atmospheric sciences, and ocean sciences, all` rollup. Definitional rename + scope expansion at 2010; era-B umbrella may absorb fields era-A reported under Other or Life sciences. |
 | A | 1973–2009 | Psychology | gating | `Psychology, all` rollup; stable label 1973–2009. Bucket-clean at the boundary. |
-| B | 2010–2024 | Psychology | gating | Same rollup, top-level present every year 2010–2024. |
+| B | 2010–2025 | Psychology | gating | Same rollup, top-level present every year 2010–2025. |
 | A | 1973–2009 | Social sciences | gating | `Social sciences, all` + 4 leaves. Leaves either rename label-level (political-science → political science and government; sociology → sociology, demography, and population studies) or stay identical. **Caveat:** at the residual gate Social sciences carried a positive median residual (+14.10%) opposite to the rest of the matrix. |
-| B | 2010–2024 | Social sciences | gating | Same rollup; FY 2017 leaf addition `Social sciences, anthropology` (no era-A counterpart at the fine-leaf grain). |
+| B | 2010–2025 | Social sciences | gating | Same rollup; FY 2017 leaf addition `Social sciences, anthropology` (no era-A counterpart at the fine-leaf grain). |
 | A | 2003–2009 | Non-S&E | supporting | Lives under a separate era-A question (`Expenditures by non-S&E field`); cross-era reconciliation requires question-level mapping, not the field-level rule. |
-| B | 2010–2024 | Non-S&E | supporting | Rolls into Q9 + Q11; 8 era-B leaves. |
+| B | 2010–2025 | Non-S&E | supporting | Rolls into Q9 + Q11; 8 era-B leaves. |
 | A | 1973–2009 | Other sciences nec | supporting | `Other sciences, all` catchall; sits outside the gating frame. |
-| B | 2010–2024 | Other sciences nec | supporting | Same catchall, identical label. |
+| B | 2010–2025 | Other sciences nec | supporting | Same catchall, identical label. |
 
 Per-row decision rationale (with FY 2024 Guide page anchors and INVENTORY §5.2 cross-references) is in `crosswalks/discipline_coarse.csv`.
 
@@ -484,8 +486,8 @@ Per-row decision rationale (with FY 2024 Guide page anchors and INVENTORY §5.2 
 
 `crosswalks/discipline_fine.csv` carries one row per (era, year_range, raw_row_label) with `discipline_coarse`, canonical `discipline_fine`, and `era_b_counterpart` columns. The full table includes:
 
-- **Era-A leaves (1973–2009): 27 rows** — one per leaf observed in the row-label harvest. Leaves with identical era-B labels (chemistry, physics, civil, mechanical, agricultural sciences, others) carry `era_b_counterpart` to their era-B match. Leaves that rename label-level at 2010 carry the era-B canonical form (e.g., `Engineering, electrical` → `Engineering, electrical, electronic, and communications`).
-- **Era-B leaves (2010–2024): 67 rows** — including raw-label variants for the seven Q9-vs.-Q11 punctuation/spelling drifts (Oxford-comma vs. no-Oxford-comma in Engineering aerospace and the five Geosciences labels; "electronic" singular vs. "electronics" plural in Engineering electrical). FY 2024 NSF settled on the Q9 spelling for both questions; the canonical `discipline_fine` value is the FY 2024 form.
+- **Era-A labels (1973–2009): 35 rows** — one per label observed in the row-label harvest, `*, all` rollups included. Leaves with identical era-B labels (chemistry, physics, civil, mechanical, agricultural sciences, others) carry `era_b_counterpart` to their era-B match. Leaves that rename label-level at 2010 carry the era-B canonical form (e.g., `Engineering, electrical` → `Engineering, electrical, electronic, and communications`).
+- **Era-B labels (2010–2025): 61 rows** — including raw-label variants for the seven Q9-vs.-Q11 punctuation/spelling drifts (Oxford-comma vs. no-Oxford-comma in Engineering aerospace and the five Geosciences labels; "electronic" singular vs. "electronics" plural in Engineering electrical). FY 2024 NSF settled on the Q9 spelling for both questions; the canonical `discipline_fine` value is the FY 2024 form.
 - **Era-B-only leaves (no era-A counterpart at the fine-leaf grain):** `Engineering, industrial and manufacturing` (FY 2017+), `Life sciences, natural resources and conservation` (FY 2017+), `Physical sciences, materials science` (FY 2017+, undocumented prior to HD 2.1.d harvest), `Social sciences, anthropology` (FY 2017+, undocumented prior to HD 2.1.d harvest).
 
 Pre-1981 era-A field-list variability across Guide-implied sub-periods (1973–74 / 1975–77 / 1978 / 1979 / 1980–89) does not manifest at the row-label axis in the data files; the harvest collapsed pre-1981 to two fingerprints (1973–1978, 1979–1983). See `docs/hd_2_1_open_items.md` "Pre-1981 Guide field-list variability" entry.
@@ -580,7 +582,7 @@ Full report: `validation/reports/era_reconciliation_2008_2011_diagnostic_3_growt
 
 Footnotes in this methods note follow GitHub-flavored Markdown convention, consolidated in this section below the document body. Use for caveats that would otherwise interrupt the structural argument's flow.
 
-[^fy24-rounding]: Headcount exact at 1,086,850; FTE off by -1 on a 525,960 anchor — a fractional-FTE cumulative-rounding artifact, not a build issue.
+[^fte-rounding]: Institutions report FTEs in fractions, and Table 26 publishes whole numbers. The FY 2025 parquet sum, for example, is 546,899.1 against a published 546,899.
 
 [^dst-fy24-nav]: Reproducibility receipt for cold readers walking the YAML sidecar's `query_parameters` block to re-issue this query against the live NSF NCSES Table Builder: see the sidecar's `cold_reader_instruction` block at `data/reference/dst-table-builder-FY2024-query.yaml` for the correct measure path ("R&D Expenditures for All Institutions" > "By Broad Field and Federal and Nonfederal Sources") and the detailed-field × standard-form-only coupling hazard. The staged CSV snapshot remains canonical per scoping doc §2(d.2) tier-(a); the receipt is tier-(b) cross-check guidance.
 
@@ -597,7 +599,7 @@ Footnotes in this methods note follow GitHub-flavored Markdown convention, conso
 - Owned-term framing: CLAUDE.md §1 *Reconstructive Harmonization*.
 - HD 2.1.b outcome (decomposition framing locked 2026-05-01): CLAUDE.md §6 HD 2.1.b outcome subsection.
 - Voice constraints (slot-1 / slot-2 / slot-3 convention): CLAUDE.md §6 *Methods-note voice* subsection.
-- Era-B reconstruction rule (verbatim Appendix B): `crosswalks/era_b_reconstruction_rule.yaml`.
+- Era-B reconstruction rule (excerpted in Appendix B): `crosswalks/era_b_reconstruction_rule.yaml`.
 - Question map (summarized Appendix A; full 36-row table by-path): `crosswalks/question_map.csv`.
 - Discipline crosswalks (full coarse table Appendix C.1; fine summary C.2; full 96-row fine table by-path): `crosswalks/discipline_coarse.csv`, `crosswalks/discipline_fine.csv`.
 - Validation reports (summarized Appendices D–G; full reports by-path): `validation/reports/era_reconciliation_2008_2011.md` and three diagnostic siblings.
