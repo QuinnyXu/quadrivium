@@ -9,19 +9,19 @@
 
 > **Erratum (v4.0.1, 2026-10-01).** `herd_panel.parquet` in v1.0.0-v4.0.0 contained 43,306 exact duplicate rows in FY2010-2023: a year-range-blind crosswalk join doubled seven era-B labels (aerospace, electrical engineering, and the five Geosciences rows). Geosciences totals were double-counted in FY2010-2023, which inflated the apparent FY2009->2010 Geosciences jump ($2.92B -> $5.97B; corrected $2.92B -> $2.99B), and electrical/aerospace sub-field totals were inflated. The decomposition and residual analysis in this note (sections 2-3, Appendices D-G) were computed by the HD 2.1.b spikes, not from the deposited panel, and are unaffected; national and institution-level totals are unchanged. Details: `validation/reports/herd_panel_duplicate_fanout_fix.md`.
 
-> **Data vintage (FY 2025, updated 2026-12-22).** This note describes the panel through FY 2025, built from the FY 2010–2024 files NCSES reissued in 2026. FY 2008–2011 dollars did not change, and rerunning the scripts behind sections 2–3 reproduces every number, so the boundary decomposition stands. Two things did change: FY 2010 now counts 18 questions rather than 19 (§1), and the personnel mismatch with Table 26 is gone, along with the explanation earlier versions gave for it (§8.3). The copy of this note archived with v4.1.0 predates this update. Details: `validation/reports/herd_fy2025_update.md`.
+> **Data vintage (FY 2025, updated 2026-12-22).** This note describes the panel through FY 2025, built from the FY 2010–2024 files NCSES reissued in 2026. FY 2008–2011 dollars did not change, and rerunning the scripts behind sections 2–3 reproduces every dollar figure and residual, so the boundary decomposition stands. Two things did change: FY 2010 now counts 18 questions rather than 19 (§1), and the personnel mismatch with Table 26 is gone, along with the explanation earlier versions gave for it (§8.3). The copy of this note archived with v4.1.0 predates this update. Details: `validation/reports/herd_fy2025_update.md`.
 
-## 1. The 2010 cliff: a silent break in 38 years of field-level data
+## 1. The 2010 cliff: a silent break in 37 years of field-level data
 
 **Figure 0.** *HERD survey question count by year, 1972–2025.*
 
 ![HERD survey question count, 1972-2025: era-A trajectory rises gently from 2 to 7 questions across 1972-2009; at 2010 the count jumps to 18 in a single year as NSF fragments era-A's single field-level question into era-B's source-class questions Q9 and Q11; era-B settles at 15-18 questions through 2025.](figures/herd_question_count_cliff.png)
 
-> *In a single year, NSF's 2010 redesign jumped HERD from 7 questions to 18 — and silently broke 38 years of field-level longitudinal continuity for users who don't know to look.*
+> *In a single year, NSF's 2010 redesign jumped HERD from 7 questions to 18 — and silently broke 37 years of field-level longitudinal continuity for users who don't know to look.*
 
 In 2010, NSF replaced the Academic R&D Expenditures Survey with the Higher Education R&D survey. The instrument went from 7 questions to 18 in a single year, with no question-name overlap. The single field-level question that anchored 1973–2009 — `Expenditures by S&E field`, one all-source dollar value per institution × field — was removed. In its place arrived a federal-source question (Q9) and a nonfederal-source question (Q11), each reporting field-level dollars by funding agency or source class.
 
-For a longitudinal user pulling the same column header across years, the 2010 file simply has different headers. There is no transitional year where both schemas overlap; the 2010 file fingerprint is era-B-only. *That is the cliff.* It is not a noisy boundary that careful reading can smooth. It is a clean discontinuity in what NSF asks institutions to report, and 38 years of field-level analyses sit on the older side of it.
+For a longitudinal user pulling the same column header across years, the 2010 file simply has different headers. There is no transitional year where both schemas overlap; the 2010 file fingerprint is era-B-only. *That is the cliff.* It is not a noisy boundary that careful reading can smooth. It is a clean discontinuity in what NSF asks institutions to report, and 37 years of field-level data (1973–2009) sit on the older side of it.
 
 Most users meet the cliff by stopping at 2009. The deposit this methods note accompanies treats the cliff as a problem with structure: era B can be put back together on its own terms, the boundary itself can be quantitatively decomposed, and both can be published as separate, non-bridged artifacts. We call this **Reconstructive Harmonization**, and this methods note is the worked example.
 
@@ -33,9 +33,9 @@ Most users meet the cliff by stopping at 2009. The deposit this methods note acc
 
 **Figure 1.** *FY 2008 → FY 2011 HERD reported R&D, decomposed.*
 
-![FY 2008 → FY 2011 HERD R&D decomposition: real growth $10.2B (76%), definitional change $3.1B (23%), cohort expansion +206 institutions (+30% N), unmeasurable residual $0.2B (1.5%)](figures/era_2010_decomposition.png)
+![FY 2008 → FY 2011 HERD R&D decomposition: real growth $10.2B (76%), definitional change $3.1B (23%), cohort expansion +222 institutions (+32% N), unmeasurable residual $0.2B (1.5%)](figures/era_2010_decomposition.png)
 
-> *At the 2010 HERD format break, what looks like a 26% jump decomposes into real growth ($10.2B, 76%), a definitional change at the boundary ($3.1B, 23%, mostly clinical-trials), and a ~30% wider survey net — leaving $0.2B unexplained at this grain.*
+> *At the 2010 HERD format break, what looks like a 26% jump decomposes into real growth ($10.2B, 76%), a definitional change at the boundary ($3.1B, 23%, mostly clinical-trials), and a ~32% wider survey net — leaving $0.2B unexplained at this grain.*
 >
 > *Bars (i), (ii), and (iv) decompose the dollar gap on the left axis and sum to it. Bar (iii) reports the cohort-N delta on the right axis: at national-pool grain, dollars from new institutions are already inside (i) and (ii), so (iii) is a separate driver class, not additive. At fixed-cohort grain the unmeasurable residual is materially larger (~14pp of the 22.5pp cohort residual; see Diagnostics 1–2).*
 
@@ -45,7 +45,7 @@ The headline number — HERD-defined national R&D rose 25.84% in current dollars
 
 **Driver 2 — definitional change at the boundary (~23% of the gap, mostly clinical trials).** Per FY 2024 HERD Methodology Guide pages 80–83 and 630–633, era B "explicitly included clinical trials and research training grants" in the R&D definition that era A did not. Q5 in era B carves out clinical-trial R&D as an institution-year attribute; the median Q5 share across our top-10 sample is 1.98% in FY 2010 and 1.86% in FY 2011. The training-grants component of the definitional shift is **not separately measurable from HERD microdata** — there is no era-B question that isolates it. Closing that part of the residual requires NIH RePORTER or NSF Award Search data joined at the institution-year level, which sits outside HD 2.1's scope.
 
-**Driver 3 — survey-population expansion (a separate driver class, not additive).** The HERD respondent pool grew from 690 institutions in FY 2008 to 896 in FY 2011, a +29.9% cohort-N expansion. At national-pool grain, dollars from new institutions are already inside drivers 1 and 2, so the cohort delta is reported on the right axis of Figure 1 as a separate class — it explains *why* the national pool is larger but does not add a fourth dollar bucket to the left-axis sum. At fixed-cohort grain the picture is different: the same 10-institution cohort residual (Diagnostic 1) is −22.5% over 2008→2011, and the unmeasurable residual is materially larger (~14 percentage points of the 22.5pp gap remain after subtracting clinical-trials and Diagnostic-3-style real growth at fixed-cohort grain).
+**Driver 3 — survey-population expansion (a separate driver class, not additive).** The HERD respondent pool grew from 690 institutions in FY 2008 to 912 in FY 2011, a +32.2% cohort-N expansion. (Earlier versions of this note said 896, which left out 16 institutions that reported no federal R&D. Dollar figures were not affected.) At national-pool grain, dollars from new institutions are already inside drivers 1 and 2, so the cohort delta is reported on the right axis of Figure 1 as a separate class — it explains *why* the national pool is larger but does not add a fourth dollar bucket to the left-axis sum. At fixed-cohort grain the picture is different: the same 10-institution cohort residual (Diagnostic 1) is −22.5% over 2008→2011, and the unmeasurable residual is materially larger (~14 percentage points of the 22.5pp gap remain after subtracting clinical-trials and Diagnostic-3-style real growth at fixed-cohort grain).
 
 **Driver 4 — bounded unmeasurable residual (~1.5% of the gap at national-pool grain).** What remains after the three named drivers — $0.2B at national-pool grain, larger at fixed-cohort grain — is what we cannot decompose further from HERD alone. We name this rather than attribute it to "noise."
 
@@ -94,7 +94,7 @@ The rule and its dispositions are reproduced in Appendix B. The full per-questio
 
 The decomposition in §2 reports the same drivers at two grains, and the magnitudes differ. The methods note's contribution depends on naming the difference clearly.
 
-**National-pool grain (Figure 1).** Cumulative FY 2008→2011 growth in HERD-defined national R&D = +25.84% in current dollars. Real growth ≈ $10.2B (76%); definitional change ≈ $3.1B (23%, mostly clinical trials at ~25% of the adjacent-year gap); cohort expansion 690→896 institutions reported on the right axis as a separate driver class; unmeasurable residual ≈ $0.2B (1.5%). Cohort dollars are inside drivers 1 and 2; (iii) is not additive to the dollar bars.
+**National-pool grain (Figure 1).** Cumulative FY 2008→2011 growth in HERD-defined national R&D = +25.84% in current dollars. Real growth ≈ $10.2B (76%); definitional change ≈ $3.1B (23%, mostly clinical trials at ~25% of the adjacent-year gap); cohort expansion 690→912 institutions reported on the right axis as a separate driver class; unmeasurable residual ≈ $0.2B (1.5%). Cohort dollars are inside drivers 1 and 2; (iii) is not additive to the dollar bars.
 
 **Fixed-cohort grain (top-10 institutions, Diagnostic 1).** Median institution-total residual = −7.62% (2009→2010 adjacent) and −22.49% (2008→2011 long-gap). Sign-consistent across all 10 institutions at the long-gap pair (10/10 era-B > era-A); 8 of 10 at the adjacent pair. Q5 clinical-trials share (Diagnostic 2): median 1.98% (2010), 1.86% (2011). The unexplained-by-clinical-trials portion of the residual: +6.19pp at adjacent, +16.94pp at long-gap. At fixed-cohort grain the unmeasurable residual is materially larger than at national-pool grain — roughly 14pp of the 22.5pp gap remains after subtracting clinical-trials and surrounding-year real growth.
 
@@ -410,7 +410,7 @@ non_bridge_clause:
     field`, column='Total') to era-B reconstructed totals. The era
     boundary at 2010 is characterized as DECOMPOSED, not bridged: the
     methods note (artifact #6) ships a four-bar decomposition (real growth
-    + definitional change incl. Q5 share + cohort expansion 690->896 +
+    + definitional change incl. Q5 share + cohort expansion 690->912 +
     bounded unmeasurable residual) that characterizes the boundary
     quantitatively. The deposit ships two parallel reconstructed series
     (era-A direct, era-B reconstructed) plus the decomposition; it does
@@ -558,8 +558,8 @@ Full report: `validation/reports/era_reconciliation_2008_2011_diagnostic_3_growt
 |---|---:|---:|---|
 | 2008 | $51.872B | 690 | era-A direct (Expenditures by S&E field, row=All col=Total) |
 | 2009 | $54.863B | 708 | era-A direct |
-| 2010 | $61.287B | 737 | era-B reconstructed (Q9 + Q11) |
-| 2011 | $65.274B | 896 | era-B reconstructed |
+| 2010 | $61.287B | 744 | era-B reconstructed (Q9 + Q11) |
+| 2011 | $65.274B | 912 | era-B reconstructed |
 
 | period | growth (current $) |
 |---|---:|
@@ -568,7 +568,7 @@ Full report: `validation/reports/era_reconciliation_2008_2011_diagnostic_3_growt
 | FY 2010 → 2011 | +6.51% |
 | **FY 2008 → 2011 cumulative** | **+25.84%** |
 
-**Sub-framing verdict: (b₂) 5–30% — residual decomposes.** Real macro growth and definitional drift are both material contributors to the era-boundary gap. The methods note's contribution claim sharpens from *we documented a discontinuity* to *we decomposed it*: real macro growth (HERD-defined ~26% over 3 years) + a named definitional carve-out we can size (Q5 clinical trials) + survey-population expansion at the era boundary (cohort N grew 690→896) + a remaining quantifiable-but-not-internally-explained residual (training grants per FY 2024 Guide; broader era-B scope language).
+**Sub-framing verdict: (b₂) 5–30% — residual decomposes.** Real macro growth and definitional drift are both material contributors to the era-boundary gap. The methods note's contribution claim sharpens from *we documented a discontinuity* to *we decomposed it*: real macro growth (HERD-defined ~26% over 3 years) + a named definitional carve-out we can size (Q5 clinical trials) + survey-population expansion at the era boundary (cohort N grew 690→912) + a remaining quantifiable-but-not-internally-explained residual (training grants per FY 2024 Guide; broader era-B scope language).
 
 **Caveat — current dollars only.** No GDP deflator applied; deflation is HD 2.5 work. BEA GDP price index for R&D rose ~1.5–2.5%/yr in 2008–2011, so constant-dollar growth would be lower than current-dollar, but the gap between the (b₁) and (b₃) sub-framings is wide enough that the current-dollar reading is dispositive for sub-framing selection.
 

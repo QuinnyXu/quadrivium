@@ -92,9 +92,15 @@ def era_b_national_total(year: int) -> tuple[float, int]:
         f"AND value IS NOT NULL"
     ).aggregate("SUM(value) AS total_kusd, COUNT(DISTINCT inst_id) AS n_inst").fetchall()
     total = float((q9[0][0] or 0.0) + (q11[0][0] or 0.0))
-    # Institution count: prefer Q9 (federal-line presence is closer to "in the survey").
-    # Both should be near-identical; report Q9.
-    n_inst = int(q9[0][1] or 0)
+    # Institution count: anyone reporting on either side. Counting Q9 alone drops
+    # institutions with no federal R&D (7 in FY 2010, 16 in FY 2011).
+    either = rel.filter(
+        f"question IN ('{ERA_B_Q9}', '{ERA_B_Q11}') "
+        f"AND row = 'All' "
+        f"AND \"column\" = 'Total' "
+        f"AND value IS NOT NULL"
+    ).aggregate("COUNT(DISTINCT inst_id) AS n_inst").fetchall()
+    n_inst = int(either[0][0] or 0)
     return total, n_inst
 
 

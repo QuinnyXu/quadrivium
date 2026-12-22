@@ -110,7 +110,7 @@ The deposit ships two parallel reconstructed series (era-A 1975–2009 direct, e
 
 - **Real growth** (~26% national, FY2008→FY2011, current dollars; diagnostic 3).
 - **Definitional change at the boundary** — era-B totals include items era-A totals didn't (FY24 Guide page 14 names clinical trials and training grants).
-- **Cohort expansion** — the all-institutions national pool grew from 690 → 896 institutions FY2008→FY2011.
+- **Cohort expansion** — the all-institutions national pool grew from 690 → 912 institutions FY2008→FY2011.
 - **Bounded unmeasurable residual** — training-grants dollars are HERD-unmeasurable as a separable component.
 
 See `validation/reports/era_reconciliation_2008_2011.md` and the three diagnostic reports for the full decomposition.

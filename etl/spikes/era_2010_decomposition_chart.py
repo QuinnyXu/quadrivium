@@ -24,7 +24,7 @@ DESIGN DECISIONS (Skipper-locked at chart-draft time, 2026-05-01)
      share) computation on the top-10 cohort, which is a different denominator.
 
 3. Non-orthogonality (HONEST):
-   - Bar (iii) Population expansion (cohort N: 690 -> 896, +206 inst., +29.9%)
+   - Bar (iii) Population expansion (cohort N: 690 -> 912, +222 inst., +32.2%)
      is visually distinct (hatched, no $ label as % of total). At national-
      pool grain the new institutions' R&D is BUNDLED INSIDE bars (i) and (ii)
      by construction. Showing (iii) as a count delta with a hatched fill
@@ -39,7 +39,7 @@ DATA SOURCES (no recomputation; values transcribed from diagnostic reports
 that are themselves reproducible from `etl/spikes/national_totals_2008_2011.py`
 and `etl/spikes/residual_2008_2011_diagnostics.py`):
 
-  - Diagnostic 3: FY2008 = $51.871804B (n=690); FY2011 = $65.274393B (n=896);
+  - Diagnostic 3: FY2008 = $51.871804B (n=690); FY2011 = $65.274393B (n=912);
     YoY 08->09 = +5.77%; 09->10 = +11.71%; 10->11 = +6.51%; cumulative = +25.84%.
   - Diagnostic 2: Q5 clinical-trials median share / unexplained-by-clinical-
     trials gap of ~6-17pp at fixed-cohort. Used here only to footnote the
@@ -91,8 +91,8 @@ FY2011_KUSD = 65_274_393.0
 
 FY2008_N = 690
 FY2009_N = 708
-FY2010_N = 737
-FY2011_N = 896
+FY2010_N = 744
+FY2011_N = 912
 
 # Cumulative gap.
 GAP_KUSD = FY2011_KUSD - FY2008_KUSD  # 13_402_589 kUSD = $13.402B
@@ -124,8 +124,8 @@ BAR_RESIDUAL_KUSD = GAP_KUSD - BAR_REAL_KUSD - BAR_BOUNDARY_KUSD
 
 # Bar (iii): population expansion. Reported as institution-count delta only;
 # its DOLLAR contribution overlaps (i) and (ii) at national-pool grain.
-POP_DELTA_N = FY2011_N - FY2008_N  # 206
-POP_DELTA_PCT = POP_DELTA_N / FY2008_N * 100.0  # +29.86%
+POP_DELTA_N = FY2011_N - FY2008_N  # 222
+POP_DELTA_PCT = POP_DELTA_N / FY2008_N * 100.0  # +32.17%
 
 
 # ---------------------------------------------------------------------------

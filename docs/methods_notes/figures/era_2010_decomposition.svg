@@ -2541,12 +2541,12 @@ L 3.5 0
     <g id="ytick_10">
      <g id="line2d_22">
       <g>
-       <use xlink:href="#m2b3f2925a5" x="790.001133" y="310.235273" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b3f2925a5" x="790.001133" y="313.640298" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_24">
       <!-- 50 -->
-      <g style="fill: #555555" transform="translate(797.001133 314.034492) scale(0.1 -0.1)">
+      <g style="fill: #555555" transform="translate(797.001133 317.439517) scale(0.1 -0.1)">
        <defs>
         <path id="DejaVuSans-35" d="M 691 4666 
 L 3169 4666 
@@ -2582,12 +2582,12 @@ z
     <g id="ytick_11">
      <g id="line2d_23">
       <g>
-       <use xlink:href="#m2b3f2925a5" x="790.001133" y="262.990546" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b3f2925a5" x="790.001133" y="269.800596" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_25">
       <!-- 100 -->
-      <g style="fill: #555555" transform="translate(797.001133 266.789764) scale(0.1 -0.1)">
+      <g style="fill: #555555" transform="translate(797.001133 273.599815) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-31"/>
        <use xlink:href="#DejaVuSans-30" x="63.623047"/>
        <use xlink:href="#DejaVuSans-30" x="127.246094"/>
@@ -2597,12 +2597,12 @@ z
     <g id="ytick_12">
      <g id="line2d_24">
       <g>
-       <use xlink:href="#m2b3f2925a5" x="790.001133" y="215.745819" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b3f2925a5" x="790.001133" y="225.960895" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_26">
       <!-- 150 -->
-      <g style="fill: #555555" transform="translate(797.001133 219.545037) scale(0.1 -0.1)">
+      <g style="fill: #555555" transform="translate(797.001133 229.760113) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-31"/>
        <use xlink:href="#DejaVuSans-35" x="63.623047"/>
        <use xlink:href="#DejaVuSans-30" x="127.246094"/>
@@ -2612,12 +2612,12 @@ z
     <g id="ytick_13">
      <g id="line2d_25">
       <g>
-       <use xlink:href="#m2b3f2925a5" x="790.001133" y="168.501091" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b3f2925a5" x="790.001133" y="182.121193" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_27">
       <!-- 200 -->
-      <g style="fill: #555555" transform="translate(797.001133 172.30031) scale(0.1 -0.1)">
+      <g style="fill: #555555" transform="translate(797.001133 185.920412) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-32"/>
        <use xlink:href="#DejaVuSans-30" x="63.623047"/>
        <use xlink:href="#DejaVuSans-30" x="127.246094"/>
@@ -2627,19 +2627,68 @@ z
     <g id="ytick_14">
      <g id="line2d_26">
       <g>
-       <use xlink:href="#m2b3f2925a5" x="790.001133" y="121.256364" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b3f2925a5" x="790.001133" y="138.281491" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_28">
       <!-- 250 -->
-      <g style="fill: #555555" transform="translate(797.001133 125.055583) scale(0.1 -0.1)">
+      <g style="fill: #555555" transform="translate(797.001133 142.08071) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-32"/>
        <use xlink:href="#DejaVuSans-35" x="63.623047"/>
        <use xlink:href="#DejaVuSans-30" x="127.246094"/>
       </g>
      </g>
     </g>
-    <g id="text_29">
+    <g id="ytick_15">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m2b3f2925a5" x="790.001133" y="94.441789" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <!-- 300 -->
+      <g style="fill: #555555" transform="translate(797.001133 98.241008) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-33" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-33"/>
+       <use xlink:href="#DejaVuSans-30" x="63.623047"/>
+       <use xlink:href="#DejaVuSans-30" x="127.246094"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_30">
      <!-- Cohort N increase (institutions) -->
      <g style="fill: #555555" transform="translate(828.446914 302.268281) rotate(-90) scale(0.11 -0.11)">
       <use xlink:href="#DejaVuSans-43"/>
@@ -2700,9 +2749,9 @@ L 485.52268 162.831724
 z
 " clip-path="url(#p8ca95a300d)" style="fill: url(#ha27b0ad6b0); stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
-   <g id="text_30">
-    <!-- +206 institutions -->
-    <g style="fill: #222222" transform="translate(489.18777 141.995068) scale(0.1 -0.1)">
+   <g id="text_31">
+    <!-- +222 institutions -->
+    <g style="fill: #222222" transform="translate(489.18777 142.539872) scale(0.1 -0.1)">
      <defs>
       <path id="DejaVuSans-Bold-2b" d="M 3053 4013 
 L 3053 2375 
@@ -2832,8 +2881,8 @@ z
      </defs>
      <use xlink:href="#DejaVuSans-Bold-2b"/>
      <use xlink:href="#DejaVuSans-Bold-32" x="83.789062"/>
-     <use xlink:href="#DejaVuSans-Bold-30" x="153.369141"/>
-     <use xlink:href="#DejaVuSans-Bold-36" x="222.949219"/>
+     <use xlink:href="#DejaVuSans-Bold-32" x="153.369141"/>
+     <use xlink:href="#DejaVuSans-Bold-32" x="222.949219"/>
      <use xlink:href="#DejaVuSans-Bold-20" x="292.529297"/>
      <use xlink:href="#DejaVuSans-Bold-69" x="327.34375"/>
      <use xlink:href="#DejaVuSans-Bold-6e" x="361.621094"/>
@@ -2848,39 +2897,9 @@ z
      <use xlink:href="#DejaVuSans-Bold-6e" x="844.189453"/>
      <use xlink:href="#DejaVuSans-Bold-73" x="915.380859"/>
     </g>
-    <!-- (+29.9%; cohort N) -->
-    <g style="fill: #222222" transform="translate(483.911207 153.19288) scale(0.1 -0.1)">
+    <!-- (+32.2%; cohort N) -->
+    <g style="fill: #222222" transform="translate(483.911207 153.737684) scale(0.1 -0.1)">
      <defs>
-      <path id="DejaVuSans-Bold-39" d="M 641 103 
-L 641 966 
-Q 928 831 1190 764 
-Q 1453 697 1709 697 
-Q 2247 697 2547 995 
-Q 2847 1294 2900 1881 
-Q 2688 1725 2447 1647 
-Q 2206 1569 1925 1569 
-Q 1209 1569 770 1986 
-Q 331 2403 331 3084 
-Q 331 3838 820 4291 
-Q 1309 4744 2131 4744 
-Q 3044 4744 3544 4128 
-Q 4044 3513 4044 2388 
-Q 4044 1231 3459 570 
-Q 2875 -91 1856 -91 
-Q 1528 -91 1228 -42 
-Q 928 6 641 103 
-z
-M 2125 2350 
-Q 2441 2350 2600 2554 
-Q 2759 2759 2759 3169 
-Q 2759 3575 2600 3781 
-Q 2441 3988 2125 3988 
-Q 1809 3988 1650 3781 
-Q 1491 3575 1491 3169 
-Q 1491 2759 1650 2554 
-Q 1809 2350 2125 2350 
-z
-" transform="scale(0.015625)"/>
       <path id="DejaVuSans-Bold-3b" d="M 716 1209 
 L 1844 1209 
 L 1844 256 
@@ -2972,10 +2991,10 @@ z
      </defs>
      <use xlink:href="#DejaVuSans-Bold-28"/>
      <use xlink:href="#DejaVuSans-Bold-2b" x="45.703125"/>
-     <use xlink:href="#DejaVuSans-Bold-32" x="129.492188"/>
-     <use xlink:href="#DejaVuSans-Bold-39" x="199.072266"/>
+     <use xlink:href="#DejaVuSans-Bold-33" x="129.492188"/>
+     <use xlink:href="#DejaVuSans-Bold-32" x="199.072266"/>
      <use xlink:href="#DejaVuSans-Bold-2e" x="268.652344"/>
-     <use xlink:href="#DejaVuSans-Bold-39" x="306.640625"/>
+     <use xlink:href="#DejaVuSans-Bold-32" x="306.640625"/>
      <use xlink:href="#DejaVuSans-Bold-25" x="376.220703"/>
      <use xlink:href="#DejaVuSans-Bold-3b" x="476.416016"/>
      <use xlink:href="#DejaVuSans-Bold-20" x="516.40625"/>
@@ -2991,7 +3010,7 @@ z
     </g>
    </g>
   </g>
-  <g id="text_31">
+  <g id="text_32">
    <!-- FY 2008 → FY 2011 HERD reported R&amp;D, decomposed -->
    <g style="fill: #222222" transform="translate(108.881133 17.077969) scale(0.13 -0.13)">
     <defs>
@@ -3124,7 +3143,7 @@ z
     <use xlink:href="#DejaVuSans-64" x="2632.613281"/>
    </g>
   </g>
-  <g id="text_32">
+  <g id="text_33">
    <!-- National-pool grain · current dollars · cumulative gap = $13.40B (+25.84%) -->
    <g style="fill: #555555" transform="translate(108.881133 40.400312) scale(0.1 -0.1)">
     <defs>
@@ -3153,38 +3172,6 @@ L 4684 1631
 L 4684 1100 
 L 678 1100 
 L 678 1631 
-z
-" transform="scale(0.015625)"/>
-     <path id="DejaVuSans-33" d="M 2597 2516 
-Q 3050 2419 3304 2112 
-Q 3559 1806 3559 1356 
-Q 3559 666 3084 287 
-Q 2609 -91 1734 -91 
-Q 1441 -91 1130 -33 
-Q 819 25 488 141 
-L 488 750 
-Q 750 597 1062 519 
-Q 1375 441 1716 441 
-Q 2309 441 2620 675 
-Q 2931 909 2931 1356 
-Q 2931 1769 2642 2001 
-Q 2353 2234 1838 2234 
-L 1294 2234 
-L 1294 2753 
-L 1863 2753 
-Q 2328 2753 2575 2939 
-Q 2822 3125 2822 3475 
-Q 2822 3834 2567 4026 
-Q 2313 4219 1838 4219 
-Q 1578 4219 1281 4162 
-Q 984 4106 628 3988 
-L 628 4550 
-Q 988 4650 1302 4700 
-Q 1616 4750 1894 4750 
-Q 2613 4750 3031 4423 
-Q 3450 4097 3450 3541 
-Q 3450 3153 3228 2886 
-Q 3006 2619 2597 2516 
 z
 " transform="scale(0.015625)"/>
      <path id="DejaVuSans-2e" d="M 684 794 
@@ -3333,7 +3320,7 @@ z
     <use xlink:href="#DejaVuSans-29" x="3750.833984"/>
    </g>
   </g>
-  <g id="text_33">
+  <g id="text_34">
    <!-- Bars (i), (ii), and (iv) decompose the dollar gap on the left axis and sum to it. Bar (iii) reports the cohort-N delta on the right axis: at -->
    <g style="fill: #222222" transform="translate(176.791406 441.392266) scale(0.085 -0.085)">
     <defs>
@@ -3771,7 +3758,7 @@ z
     <use xlink:href="#DejaVuSans-Oblique-74" x="6562.548828"/>
    </g>
   </g>
-  <g id="text_34">
+  <g id="text_35">
    <!-- national-pool grain, dollars from new institutions are already inside (i) and (ii), so (iii) is a separate driver class, not additive. At fixed-cohort -->
    <g style="fill: #222222" transform="translate(159.289375 453.992266) scale(0.085 -0.085)">
     <defs>
@@ -3960,7 +3947,7 @@ z
     <use xlink:href="#DejaVuSans-Oblique-74" x="6974.365234"/>
    </g>
   </g>
-  <g id="text_35">
+  <g id="text_36">
    <!-- grain the unmeasurable residual is materially larger (~14pp of the 22.5pp cohort residual; see Diagnostics 1–2). -->
    <g style="fill: #222222" transform="translate(217.736172 466.592266) scale(0.085 -0.085)">
     <defs>
@@ -4230,7 +4217,7 @@ z
     <use xlink:href="#DejaVuSans-Oblique-2e" x="5606.494141"/>
    </g>
   </g>
-  <g id="text_36">
+  <g id="text_37">
    <!-- Source: NSF HERD published all-institutions totals (FY 2008/2009/2010/2011), summed under the locked era-A→era-B reconstruction rule (2008–2009: 'Expenditures by S&amp;E field' row=All col=Total; 2010–2011: Q9 + Q11 row=All col=Total). -->
    <g style="fill: #555555" transform="translate(7.2 484.440234) scale(0.075 -0.075)">
     <defs>
@@ -4630,7 +4617,7 @@ z
     <use xlink:href="#DejaVuSans-2e" x="11972.544922"/>
    </g>
   </g>
-  <g id="text_37">
+  <g id="text_38">
    <!-- Diagnostics: validation/reports/era_reconciliation_2008_2011_diagnostic_{1,2,3}.md.  Spike: etl/spikes/era_2010_decomposition_chart.py.  Current dollars; no deflator. -->
    <g style="fill: #555555" transform="translate(143.84707 497.839641) scale(0.075 -0.075)">
     <defs>
