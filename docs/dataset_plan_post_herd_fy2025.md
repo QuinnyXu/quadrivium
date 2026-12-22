@@ -114,7 +114,9 @@ Expected effect, computed from the v4.1.0 parquets:
 | --- | ---: | ---: |
 | Federal dollars matched to HERD, FY 2023 | 78.5% | 84.0% |
 | Federal dollars matched to HERD, FY 2010 | 80.2% | 88.9% |
-| GSS graduate headcount matched to HERD, 2024 | 91.9% | 97.1% |
+| GSS graduate headcount matched to HERD, 2024 | 91.8% | 97.0% |
+
+*Corrected 2026-12-22: the GSS row first read 91.9% and 97.1%, which counted first-year full-time students twice.*
 
 **Rules**
 
