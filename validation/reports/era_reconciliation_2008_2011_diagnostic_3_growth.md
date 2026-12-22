@@ -21,8 +21,10 @@ Computed directly from the staged HERD microdata in `data/raw/herd/`, summed acr
 |---|---:|---:|---:|---|
 | 2008 | $51.872B | 51,871,804 | 690 | era_A direct (Expenditures by S&E field, row=All col=Total) |
 | 2009 | $54.863B | 54,862,998 | 708 | era_A direct (Expenditures by S&E field, row=All col=Total) |
-| 2010 | $61.287B | 61,286,610 | 737 | era_B reconstructed (Q9 + Q11, row=All col=Total) |
-| 2011 | $65.274B | 65,274,393 | 896 | era_B reconstructed (Q9 + Q11, row=All col=Total) |
+| 2010 | $61.287B | 61,286,610 | 744 | era_B reconstructed (Q9 + Q11, row=All col=Total) |
+| 2011 | $65.274B | 65,274,393 | 912 | era_B reconstructed (Q9 + Q11, row=All col=Total) |
+
+Institution counts corrected 2026-12-22: FY 2010 was 737 and FY 2011 was 896, which counted only institutions reporting federal R&D. Dollar totals are unchanged.
 
 ## Growth
 
@@ -44,11 +46,11 @@ This places the data in the (b2) band: real macro growth and definitional drift 
 **Decomposition shape.** Note that the institution-total residual (Diagnostic 1, median -22.5% on the fixed top-10 cohort 2008→2011) and the macro growth rate (+25.84% on the all-institutions national pool 2008→2011) measure different things and are NOT directly additive:
 
 - The **residual** is `(era_a_2008 − era_b_recon_2011) / era_a_2008` on a fixed 10-institution cohort. It expresses how much *larger* the era-B reconstruction is than the era-A direct figure for the same institutions.
-- The **macro growth** is the pool-wide HERD-defined total change including all institutions (cohort grew from 690 in FY2008 to 896 in FY2011, a ~30% institution-count increase that itself reflects survey expansion, not just real growth).
+- The **macro growth** is the pool-wide HERD-defined total change including all institutions (cohort grew from 690 in FY2008 to 912 in FY2011, a ~32% institution-count increase that itself reflects survey expansion, not just real growth).
 
 So the cleaner reading is: HERD-defined national R&D grew ~26% in current dollars between FY2008 and FY2011, with three intertwined drivers — (1) real R&D spending growth, (2) era-B definitional expansion (Q5 clinical trials + training grants + broader scope per FY24 Guide pages 80–83 and 630–633), (3) survey population expansion at the standard-form / short-form boundary in FY2010. The Diagnostic 1 residual measures the same drivers as they show up on a fixed cohort. The Q5 share (Diagnostic 2: ~25% of the adjacent-year gap, ~8pp of the long-gap residual) cleanly sits inside driver (2). What the methods note CANNOT cleanly decompose from HERD alone is the split between (1) and (2): we have HERD-defined growth (which already bakes in the era-B definitional change) but no era-A-equivalent FY2010+ recomputation, so a true "real growth net of definitional change" series would require either external data (BEA / NIPA R&D-by-sector for higher ed, with caveats) or a same-population-same-rule recomputation we are not in scope to build at HD 2.1.
 
-**Methods-note framing locks with this decomposition.** The contribution claim sharpens from *we documented a discontinuity* to *we decomposed it into real macro growth (HERD-defined ~26% over 3 years), a named definitional carve-out we can size (Q5 clinical trials, ~8pp of the long-gap institution-total residual), survey-population expansion at the era boundary (cohort N grew 690→896), and a remaining quantifiable-but-not-internally-explained residual (training grants per FY24 Guide; broader era-B scope language).* This is more methodologically substantive than (b1)'s "structural drift dominates" framing and supports a stronger Thesis-D narrative — the methods note teaches the reader to read the era boundary correctly rather than asserting one driver wins.
+**Methods-note framing locks with this decomposition.** The contribution claim sharpens from *we documented a discontinuity* to *we decomposed it into real macro growth (HERD-defined ~26% over 3 years), a named definitional carve-out we can size (Q5 clinical trials, ~8pp of the long-gap institution-total residual), survey-population expansion at the era boundary (cohort N grew 690→912), and a remaining quantifiable-but-not-internally-explained residual (training grants per FY24 Guide; broader era-B scope language).* This is more methodologically substantive than (b1)'s "structural drift dominates" framing and supports a stronger Thesis-D narrative — the methods note teaches the reader to read the era boundary correctly rather than asserting one driver wins.
 
 ## Duke anomaly footnote
 

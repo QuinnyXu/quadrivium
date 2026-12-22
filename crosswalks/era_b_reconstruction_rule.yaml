@@ -334,7 +334,7 @@ non_bridge_clause:
     field`, column='Total') to era-B reconstructed totals. The era
     boundary at 2010 is characterized as DECOMPOSED, not bridged: the
     methods note (artifact #6) ships a four-bar decomposition (real growth
-    + definitional change incl. Q5 share + cohort expansion 690->896 +
+    + definitional change incl. Q5 share + cohort expansion 690->912 +
     bounded unmeasurable residual) that characterizes the boundary
     quantitatively. The deposit ships two parallel reconstructed series
     (era-A direct, era-B reconstructed) plus the decomposition; it does
