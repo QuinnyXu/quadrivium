@@ -56,6 +56,12 @@ RECORD_COUNTS = {
     2023: (687, 770, 13235), 2024: (635, 715, 13251), 2025: (635, 714, 13394),
 }
 
+# Not institutions. In 1984-87 NCSES sampled master's-granting institutions and
+# estimated the ones it did not sample; the public files carry the estimates
+# under these two names (docs/gss/gss_1984_sampling_scope.md).
+ESTIMATE_NAMES = ("Unsampled Public Masters", "Unsampled Private Masters")
+ESTIMATE_YEARS = (1984, 1987)
+
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 RNS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 

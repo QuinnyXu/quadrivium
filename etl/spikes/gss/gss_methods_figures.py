@@ -33,7 +33,8 @@ def save(fig, name):
 
 
 def series():
-    rows = con.execute(f"""SELECT year, SUM(value) e, COUNT(DISTINCT unitid) n FROM '{RACE}'
+    rows = con.execute(f"""SELECT year, SUM(value) e, COUNT(DISTINCT gss_institution_id)
+        FILTER (WHERE quality_flag <> 'estimated') n FROM '{RACE}'
         WHERE enrollment_status IN ('full_time','part_time') AND degree_level='all_grad'
           AND gender='total' AND race='all_races' GROUP BY year ORDER BY year""").fetchall()
     return [r[0] for r in rows], [int(r[1]) for r in rows], [r[2] for r in rows]
@@ -87,7 +88,7 @@ ax1.set_xlabel("Survey year")
 ax2 = ax1.twinx()
 ax2.plot(yrs, insts, color="#c55a11", lw=1.4, ls="--", label="Institutions surveyed")
 ax2.set_ylabel("Institutions surveyed", color="#c55a11")
-for x, lab, yf, ha in [(1985.5, "1984–87\nframe contraction", 0.97, "center"),
+for x, lab, yf, ha in [(1985.5, "1984–87\nmaster's sampled", 0.97, "center"),
                        (2006.5, "2007\nfield change", 0.90, "right"),
                        (2013, "2014\nframe expansion", 0.97, "right"),
                        (2018.5, "2017\nredesign", 0.80, "left")]:
@@ -100,13 +101,13 @@ ax2.annotate("2024: 53 ineligible\ninstitutions removed",
              (yrs[k24], insts[k24]), textcoords="offset points", xytext=(4, -70),
              ha="right", va="top", fontsize=7.5, color="#c55a11",
              arrowprops=dict(arrowstyle="->", color="#c55a11", lw=0.7))
-ax1.set_title("GSS is frame-unstable: four discontinuities punctuate FY1972–2025", fontsize=10)
+ax1.set_title("GSS changes who and what it counts: four discontinuities punctuate FY1972–2025", fontsize=10)
 save(fig, "gss_frame_instability.png")
 
 # ---------- fig 2: four-driver decomposition (grouped signed bars) ----------
-labels = ["2017 redesign", "2014 expansion", "2007 field change", "1984–87 onset"]
-real = [-34.254, 19.215, 22.197, 26.724]      # fixed-cohort change (real + definitional)
-frame = [-1.459, 14.361, -0.341, -22.486]     # institutions entering/leaving the frame
+labels = ["2017 redesign", "2014 expansion", "2007 field change", "1984 sampling"]
+real = [-34.254, 19.215, 22.197, 3.802]      # fixed-cohort change (real + definitional)
+frame = [-1.459, 14.361, -0.341, 0.436]  # 1984: -23.201 not surveyed, +0.146 new, +23.491 estimated     # institutions entering/leaving the frame
 net = [-35.713, 33.576, 21.856, 4.238]
 fig, ax = plt.subplots(figsize=(8.5, 4.4))
 x = list(range(len(labels))); w = 0.34
@@ -121,7 +122,7 @@ ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=9)
 ax.set_ylabel("Enrollment change (thousands)")
 ax.set_ylim(-43, 41)
 ax.set_title("Each GSS boundary splits into fixed-cohort vs frame components\n"
-             "(♦ net): 2017 is a definitional-dominated cohort drop; 2007 is half new fields; 1984–87 a frame contraction masking real growth",
+             "(♦ net): 2017 is a definitional-dominated cohort drop; 2007 is half new fields; in 1984 NCSES estimates replace unsampled institutions",
              fontsize=8.5)
 ax.legend(fontsize=8, loc="lower center")
 save(fig, "gss_boundary_decomposition.png")

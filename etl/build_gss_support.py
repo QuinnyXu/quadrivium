@@ -26,7 +26,11 @@ import duckdb
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from etl.acquire_gss import RECORD_COUNTS  # noqa: E402
+from etl.acquire_gss import (  # noqa: E402
+    ESTIMATE_NAMES, ESTIMATE_YEARS, RECORD_COUNTS)
+
+# Rows NCSES estimated for institutions it did not sample in 1984-87.
+N_ESTIMATED = 5_591
 
 CSV_GLOB = str(ROOT / "data" / "raw" / "gss" / "csv" / "gss*_support.csv")
 XWALK = ROOT / "crosswalks" / "gss" / "support_column_map.csv"
@@ -34,6 +38,7 @@ OUT = ROOT / "data" / "harmonized" / "gss_support.parquet"
 
 ID_MAP = {  # source column -> schema column
     "UNITID": "unitid", "Institution_Name": "institution_name",
+    "institution_id": "gss_institution_id",
     "school_id": "gss_school_id", "gss_code": "gss_code", "hdg_code": "hdg_code",
     "institution_state": "state", "hbcu_flag": "hbcu_flag",
     "land_grant_flag": "land_grant_flag",
@@ -76,7 +81,9 @@ def build_year(con, path: str, xcols: set[str]) -> int:
           'full_time' AS enrollment_status,
           x.degree_level, x.gender, x.support_mechanism, x.source_class, x.funding_agency,
           CAST(ROUND(CAST(l.value AS DOUBLE)) AS BIGINT) AS value,
-          'headcount' AS unit, 'count' AS value_type, 'reported' AS quality_flag,
+          'headcount' AS unit, 'count' AS value_type, 
+          CASE WHEN l."Institution_Name" IN {ESTIMATE_NAMES} THEN 'estimated'
+               ELSE 'reported' END AS quality_flag,
           'Support' AS source_sheet,
           '{os.path.basename(path)}' AS source_file,
           CAST(NULL AS VARCHAR) AS notes
@@ -98,7 +105,7 @@ def main() -> int:
                 f"header=true, all_varchar=true)")
     con.execute("""
         CREATE TABLE panel (
-          unitid VARCHAR, institution_name VARCHAR, gss_school_id VARCHAR,
+          unitid VARCHAR, institution_name VARCHAR, gss_institution_id VARCHAR, gss_school_id VARCHAR,
           gss_code VARCHAR, hdg_code VARCHAR, state VARCHAR,
           hbcu_flag VARCHAR, land_grant_flag VARCHAR,
           field_coarse VARCHAR, field_fine VARCHAR,
@@ -124,6 +131,10 @@ def main() -> int:
                           "OR field_broad IS NULL OR field_name_basis IS NULL").fetchone()[0]
     if unnamed:
         raise RuntimeError(f"{unnamed} rows without a field name")
+    est = con.execute("SELECT COUNT(*), MIN(year), MAX(year) FROM panel "
+                      "WHERE quality_flag = 'estimated'").fetchone()
+    if est != (N_ESTIMATED, *ESTIMATE_YEARS):
+        raise RuntimeError(f"estimated rows changed: {est}")
     if dups:
         raise RuntimeError(f"{dups} duplicated keys at the declared grain")
     OUT.parent.mkdir(parents=True, exist_ok=True)

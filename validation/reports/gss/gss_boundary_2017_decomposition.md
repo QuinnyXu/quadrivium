@@ -24,8 +24,8 @@ doctoral degree-level split is introduced** (all panels gain `ma_`/`dr_` columns
 | Identity check | −34,254 + (−1,459) = **−35,713** ✓ | = net |
 
 The 2017 step is **almost entirely a fixed-cohort change** (96%), with negligible
-frame movement — the opposite of the 1984–87 and 2014 boundaries (both
-frame-dominated). Because the same 708 institutions drive it, and it reverses the
+frame movement — unlike 2014, where new institutions are a large part of the change,
+and 1984–87, when NCSES sampled master's institutions. Because the same 708 institutions drive it, and it reverses the
 otherwise-monotonic enrollment trend exactly at a documented instrument redesign,
 the fixed-cohort drop is **definitional-dominated** (a coverage/eligibility/
 measurement change), not real enrollment decline.

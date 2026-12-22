@@ -7,7 +7,7 @@
 
 Total enrollment rises **633,010 → 666,586 (net +33,576, +5.3%)** and the surveyed
 institution count jumps **576 → 716 (+140 net)** — a one-year **frame expansion**
-combined with genuine growth. Unlike 1984–87 (frame contraction with flat net) and
+combined with genuine growth. Unlike 1984–87 (master's institutions sampled, with estimates keeping the total level) and
 2017 (definitional cohort drop), 2014 moves enrollment *and* frame in the same
 (positive) direction.
 

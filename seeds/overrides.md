@@ -84,3 +84,9 @@ Not overrides (no Maintainer-override-of-agent-verdict) — calibration evidence
   - *Reasoning:* the multi-campus reading does not hold for Johns Hopkins, Ohio State or Cincinnati, whose second UNITIDs have 4, 17 and 1 rows. It does hold for Texas A&M and Connecticut, which are resolved to the main campus with a grain note. FY 2023 federal dollar match rises from 78.5% to 84.0%.
   - *Limit:* a match identifies the institution, not equal scope. Five of the 8 are marked `herd_broader` and should not be used for obligation-to-spending ratios without adjustment.
   - *Kill condition:* IPEDS identity work shows that any of the 8 maps to the wrong institution. Withdraw that row and review the method for the rest.
+
+- **2026-12-22 — GSS 1984–87 was a sample, not a frame contraction (corrects 2026-06-02 and 2026-06-03 entries).**
+  - *What was wrong:* v4.0.0 through v4.1.0 said about 190 institutions left the survey in 1984 and returned in 1988, with +26,724 growth at continuing institutions. NCSES sampled master's institutions in those years and estimated the rest. The estimates sit in two rows named "Unsampled Public Masters" and "Unsampled Private Masters", under the shared UNITID 999999, so the fixed-cohort method counted them as a continuing institution. The correct growth is +3,802.
+  - *Why the gates missed it:* totals matched, because NCSES's published totals include the estimates. No check looked at whether a row was a real institution, and no one read the technical notes for these years.
+  - *Decision (Maintainer):* mark the 10,291 rows `estimated`, keep every value, add `gss_institution_id`, and state the correction in the v4.2.0 release notes.
+  - *Kill condition:* an NCSES source showing that these rows are something other than estimates for institutions not sampled.

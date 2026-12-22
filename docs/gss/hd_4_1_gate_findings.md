@@ -79,6 +79,12 @@ carry the `999999` "no-IPEDS-match" sentinel (e.g. Scripps Research Institute,
 ≈1 institution / 478 students in 2023) — a bounded, named residual analogous to
 FedSupport's `na_ffrdc`, **not** a coverage gap.
 
+> **Correction (2026-12-22).** This record calls 1984–1987 a "frame contraction" in three
+> places and puts the 93% match down to "a few large institutions". Both are wrong. NCSES
+> sampled master's institutions in those years, and the unmatched 7% are its estimates for
+> the rest. Without them the match is 98.6–98.9%. See
+> `validation/reports/gss/gss_boundary_1984_decomposition.md`.
+
 Resolving the GSS institution set to `crosswalks/_shared/institution_identity.csv`
 (the HERD + FedSupport spine, 2,679 UNITIDs) by native UNITID, **two distinct
 rates** per §4 (GSS's value axis is **headcounts**, so the count-weighted rate is
@@ -87,7 +93,7 @@ thread-critical):
 | Era (sample) | Institution-match | Count-weighted match | Distinct GSS UNITIDs |
 |---|---|---|---|
 | 1972 | 98.8% | 99.6% | 257 |
-| 1984–1987 (frame contraction) | ~97.4% | **~92.8–93.0%** | ~420 |
+| 1984–1987 (frame contraction; *corrected above*) | ~97.4% | **~92.8–93.0%** | ~420 |
 | 2000 | 98.2% | 99.0% | 608 |
 | 2010 | 99.0% | 99.6% | 592 |
 | 2023 | 97.3% | 99.5% | 706 |
@@ -141,7 +147,7 @@ boundaries. Each is RH-decomposable:
    crosswalk** exactly like the HERD question-map, not a break.
 
 4. **Frame seams (empirically surfaced, beyond the grounding's late-2000s/2017
-   flags).** A **1984–1987 frame contraction** (distinct institutions ~610 → ~420,
+   flags).** A **1984–1987 frame contraction** (*corrected above: it was a sample*) (distinct institutions ~610 → ~420,
    the count-match dip above) and a **2014 frame expansion** (~582 → ~725) are
    population/frame changes — the HERD-style cohort/national-pool decomposition
    (à la the 2008→2011 four-driver) applies. The grounding's "late-2000s

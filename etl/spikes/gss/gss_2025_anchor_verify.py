@@ -13,7 +13,8 @@ and tests the field names (docs/gss/gss_field_names_scope.md) against:
   NSF 10-307              detailed fields, 2001-2007
   NSF 13-314 Tables 1, 3  health groups and engineering fields, 1975-2010
 and reconciles the 2023 -> 2024 institution change with NCSES's own list of
-removed institutions.
+removed institutions, and the 1984-87 sampling period with
+docs/gss/gss_1984_sampling_scope.md.
 
 Graduate students are full-time + part-time. First-time full-time students are
 already inside the full-time count and are never added to it.
@@ -35,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from etl.acquire_gss import (  # noqa: E402
-    NS, _cell_value, _col_idx, _load_shared_strings, _sheet_paths)
+    ESTIMATE_NAMES, NS, _cell_value, _col_idx, _load_shared_strings, _sheet_paths)
 
 REF = ROOT / "data" / "reference" / "gss"
 PANEL = {n: (ROOT / "data" / "harmonized" / f"gss_{n}.parquet").as_posix()
@@ -196,6 +197,45 @@ def main() -> int:
     t34 = dict(zip(head("nsf27303-tab003-004.xlsx"), fields_row("nsf27303-tab003-004.xlsx")))
     compare("Federal postdocs by agency, 2025 (Table 3-4)", {k: t34[k] for k in agency},
             {k: pd25.get(("federal", v)) for k, v in agency.items()})
+
+    # 1984-87: NCSES sampled master's institutions and estimated the rest.
+    counts = {}
+    for n in PANEL:
+        for flag, k in con.execute(f"SELECT quality_flag, COUNT(*) FROM '{PANEL[n]}' "
+                                   "GROUP BY 1").fetchall():
+            counts[n, flag] = k
+    compare("Estimated rows, 1984-87",
+            {("race", "estimated"): 4326, ("support", "estimated"): 5591,
+             ("pd_nfr", "estimated"): 374}, counts)
+    compare("Estimated graduate students, 1984-87",
+            {1984: 23491, 1985: 23697, 1986: 23903, 1987: 24109},
+            by_year("race", f"{GRAD} AND quality_flag='estimated' "
+                    "AND enrollment_status IN ('full_time','part_time')"))
+    # Who was surveyed comes from the source files: the panel omits zero counts,
+    # so an institution surveyed with no graduate students would look absent.
+    def by_institution(y: int) -> tuple[dict, int]:
+        out, est = {}, 0
+        with (CSV_DIR / f"gss{y}_race.csv").open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                v = int(float(r["ft_tot_all_races_v"] or 0)) + int(float(r["pt_tot_all_races_v"] or 0))
+                if r["Institution_Name"] in ESTIMATE_NAMES:
+                    est += v
+                else:
+                    out[r["institution_id"]] = out.get(r["institution_id"], 0) + v
+        return out, est
+
+    for a, b, want in ((1983, 1984, (3802, -23201, 146, 23491, 4238)),
+                       (1987, 1988, (1889, -273, 25519, -24109, 3026))):
+        if not (CSV_DIR / f"gss{a}_race.csv").exists():
+            print("1984-87 decomposition: SKIPPED (run etl/acquire_gss.py first)")
+            break
+        (p, e0), (q, e1) = by_institution(a), by_institution(b)
+        got = (sum(q[i] - p[i] for i in p.keys() & q.keys()),
+               -sum(p[i] for i in p.keys() - q.keys()),
+               sum(q[i] for i in q.keys() - p.keys()), e1 - e0)
+        parts = ("surveyed both years", "not surveyed", "new or returned", "estimate", "net")
+        compare(f"Decomposition {a} to {b}", dict(zip(parts, want)),
+                dict(zip(parts, (*got, sum(got)))))
 
     # 2023 -> 2024: UNITIDs that disappear, by reason. Needs the converted CSVs.
     # In NCSES's list f_2023adj = 0 means REMOVED and 1 means kept.
