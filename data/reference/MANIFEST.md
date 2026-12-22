@@ -29,6 +29,19 @@ Static-PDF anchors per `docs/methods_notes/herd_panel_etl_scoping.md`
 | `4e54ce316784df6926d8d148e92f3bbc7fe1b56520a10bf54623c364cb1440f5` | 58,716 | `nsf26304-taba-003.pdf` | Table A-3 — Population counts by degree level FYs 2019–24 (personnel sibling completeness cross-check) |
 | `ca69f36496cf859e836f3c6d74865948186f866f5a26f2a62b54e258e766e347` | 100,767 | `nsf26304-taba-023.pdf` | Table A-23 — HERD Survey data table crosswalk FY 2023 vs. FY 2024 |
 
+## Staged files — HERD FY 2025 anchors (NSF 27-308)
+
+Staged 2026-12-22 for the FY 2025 update. Read-once reconciliation anchors for
+`etl/spikes/herd_fy2025_anchor_verify.py`; never loaded by the build. Source:
+`https://ncses.nsf.gov/pubs/nsf27308/assets/data-tables/tables/{file}`.
+
+| SHA-256 | Bytes | File | Description |
+|---------|-------|------|-------------|
+| `fb27c8fab5eac11b1cc7fc76062fbef141a94438fe1addb8071e8eefb7e6cea2` | 11,976 | `nsf27308-tab002.xlsx` | Table 2 — R&D by source of funds, all institutions and by survey form: FYs 2010–25 |
+| `6a13d15c7dd7563b3c60871db707dfd9f42a0f1e32e5a2e762039a44a06fd089` | 10,648 | `nsf27308-tab010.xlsx` | Table 10 — R&D by field and source of funds: FY 2025 |
+| `93a825a7b88635e6a0ce80b39c726ccf8d1718e258b737632198f7923bd2bda3` | 17,490 | `nsf27308-tab012.xlsx` | Table 12 — R&D by type of cost (standard-form totals): FYs 2010–25 |
+| `5da3d020994b3275f7fb75fd54e712147b3b5817007d34d2627a97702e35d3ba` | 8,183 | `nsf27308-tab026.xlsx` | Table 26 — Headcount and FTEs of R&D personnel: FYs 2020–25 |
+
 ## Staged files — Federal S&E Support Table 12 PDF audit siblings (dataset #2)
 
 Added 2026-05-29 (Skipper, HD 3.2 MVP). The human-readable PDF sibling for

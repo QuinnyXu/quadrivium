@@ -8,9 +8,10 @@ Responsibilities (HD 1.2):
 - Read the staged year zip from ``data/raw/herd/`` directly. Do NOT extract
   the CSV permanently to disk under the project tree (provenance lives in
   the zip; see ``data/raw/MANIFEST.md``).
-- Accept both filename patterns inside the zip: ``herd_YYYY.csv`` (1972-2015)
-  and ``herdYYYY.csv`` (2016-2024).
-- Unify era-A (1972-2009, 20 cols, ``fice`` ID) and era-B (2010-2024,
+- Accept both filename patterns inside the zip: ``herd_YYYY.csv`` (1972-2009)
+  and ``herdYYYY.csv`` (2010-2025; FY 2010-2015 before the 2026 reissue used
+  the underscore form).
+- Unify era-A (1972-2009, 20 cols, ``fice`` ID) and era-B (2010-2025,
   23 cols, ``inst_id`` + ``ncses_inst_id`` + ``ipeds_unitid``) into a single
   long-format DuckDB relation with stable column order. Era-A rows carry
   NULLs in era-B-only columns; era-A's ``inst_state`` is mapped to
@@ -73,9 +74,22 @@ _ENCODING_LOG_FIELDS = (
 )
 
 ERA_A_LAST = 2009  # 1972-2009 use the 20-col `fice` schema
-ERA_B_FIRST = 2010  # 2010-2024 use the 23-col `inst_id` schema
+ERA_B_FIRST = 2010  # 2010-2025 use the 23-col `inst_id` schema
 YEAR_MIN = 1972
-YEAR_MAX = 2024
+YEAR_MAX = 2025
+
+# Years whose NCSES-distributed CSV member is defective and is replaced by a
+# one-time conversion of the SAS member in the same zip. FY 2020: the CSV in
+# the 2026-09-29 reissue is truncated to 15 institutions (Alabama-Arizona).
+# See etl/acquire_herd_2020_repair.py and data/raw/MANIFEST.md.
+REPAIRED_CSV = {
+    2020: RAW_HERD_DIR / "repaired" / "herd2020.csv",
+}
+
+# Completeness floor: every era-B standard-form file carries 600+ institutions.
+# A file far below that is a truncated download or a defective upstream
+# reissue, and must fail the build rather than publish a collapsed year.
+ERA_B_MIN_INSTITUTIONS = 500
 
 # Era-A schema (1972-2009): 20 cols.
 ERA_A_COLS = (
@@ -101,7 +115,7 @@ ERA_A_COLS = (
     "status",
 )
 
-# Era-B schema (2010-2024): 23 cols.
+# Era-B schema (2010-2025): 23 cols.
 ERA_B_COLS = (
     "inst_id",
     "year",
@@ -128,7 +142,7 @@ ERA_B_COLS = (
     "standardized_agency_names",
 )
 
-# Short-form schema (FY 2012-2024): 21 cols. Same as ERA_B_COLS minus
+# Short-form schema (FY 2012-2025): 21 cols. Same as ERA_B_COLS minus
 # `othinfo_s` and `standardized_agency_names`. Short-form files publish
 # in `data/raw/herd/short_form/` as `higher_education_r_and_d_{year}_short.zip`
 # containing `short{year}.csv`. Confirmed empirically across FY 2012/2017/2024
@@ -160,7 +174,7 @@ SHORT_FORM_COLS = (
     "othinfo",
 )
 SHORT_FORM_YEAR_MIN = 2012
-SHORT_FORM_YEAR_MAX = 2024
+SHORT_FORM_YEAR_MAX = 2025
 
 # Unified column order returned by read_herd_csv. Era determines whether
 # era-only columns are populated or NULL.
@@ -335,7 +349,7 @@ def _decode_with_fallback(raw_bytes: bytes, source_file: str) -> bytes:
 
 
 def zip_path_for(year: int) -> Path:
-    """Path to the staged year zip. Filename pattern is constant 1972-2024."""
+    """Path to the staged year zip. Filename pattern is constant 1972-2025."""
     if year < YEAR_MIN or year > YEAR_MAX:
         raise ValueError(f"year {year} outside HERD coverage [{YEAR_MIN}, {YEAR_MAX}]")
     return RAW_HERD_DIR / f"higher_education_r_and_d_{year}.zip"
@@ -345,7 +359,7 @@ def csv_member_for(zf: zipfile.ZipFile, year: int) -> str:
     """Return the CSV member name inside ``zf``.
 
     Handles both filename patterns documented in INVENTORY §2:
-    ``herd_YYYY.csv`` (1972-2015) and ``herdYYYY.csv`` (2016-2024).
+    ``herd_YYYY.csv`` (1972-2009) and ``herdYYYY.csv`` (2010-2025).
     Falls back to scanning the namelist if neither exact name is present.
     """
     candidates = [f"herd_{year}.csv", f"herd{year}.csv"]
@@ -362,6 +376,35 @@ def csv_member_for(zf: zipfile.ZipFile, year: int) -> str:
     )
 
 
+def source_file_name(year: int) -> str:
+    """Name of the standard-form CSV member, as recorded in ``source_file``.
+
+    Read from the zip rather than inferred from the year: NCSES renamed the
+    FY 2010-2015 members from ``herd_YYYY.csv`` to ``herdYYYY.csv`` in 2026.
+    """
+    with zipfile.ZipFile(zip_path_for(year), "r") as zf:
+        return csv_member_for(zf, year)
+
+
+def read_csv_member_bytes(year: int) -> tuple[str, bytes]:
+    """Return (member name, raw CSV bytes) for a standard-form year.
+
+    Reads the year zip, except for the ``REPAIRED_CSV`` years, which read the
+    SAS-derived replacement written by the acquisition-time repair script.
+    """
+    if year in REPAIRED_CSV:
+        path = REPAIRED_CSV[year]
+        if not path.exists():
+            raise FileNotFoundError(
+                f"{path} not found. The NCSES CSV for FY {year} is truncated; "
+                f"run `uv run etl/acquire_herd_{year}_repair.py` first."
+            )
+        return path.name, path.read_bytes()
+    with zipfile.ZipFile(zip_path_for(year), "r") as zf:
+        member = csv_member_for(zf, year)
+        return member, zf.read(member)
+
+
 def _era_for(year: int) -> str:
     return "A" if year <= ERA_A_LAST else "B"
 
@@ -375,7 +418,7 @@ def read_herd_csv(
     Parameters
     ----------
     year : int
-        4-digit fiscal year, 1972..2024.
+        4-digit fiscal year, 1972..2025.
     con : duckdb.DuckDBPyConnection, optional
         Existing DuckDB connection to register the table on. If None, a new
         in-memory connection is created and returned with the relation; the
@@ -407,15 +450,14 @@ def read_herd_csv(
     # bytes (e.g., the curly apostrophe 0x92 in "Veteran's") that fail
     # UTF-8 decoding; ``_decode_with_fallback`` retries as Latin-1 and
     # logs each substituted byte to ``validation/reports/encoding_substitutions.csv``.
-    with zipfile.ZipFile(zip_p, "r") as zf:
-        member = csv_member_for(zf, year)
-        raw_bytes = _decode_with_fallback(zf.read(member), source_file=member)
-        with tempfile.NamedTemporaryFile(
-            suffix=f"_herd_{year}.csv",
-            delete=False,
-        ) as tmp:
-            tmp_path = Path(tmp.name)
-            tmp.write(raw_bytes)
+    member, member_bytes = read_csv_member_bytes(year)
+    raw_bytes = _decode_with_fallback(member_bytes, source_file=member)
+    with tempfile.NamedTemporaryFile(
+        suffix=f"_herd_{year}.csv",
+        delete=False,
+    ) as tmp:
+        tmp_path = Path(tmp.name)
+        tmp.write(raw_bytes)
 
     try:
         # Read everything as VARCHAR first so we don't lose precision or
@@ -429,7 +471,7 @@ def read_herd_csv(
             era_cols = ERA_B_COLS
 
         # Note on read_csv_auto: HERD CSVs are clean enough that header=True
-        # plus all_varchar=True gives stable parses across all 53 years
+        # plus all_varchar=True gives stable parses across all 54 years
         # (verified empirically by the discipline-rename spike).
         con.execute(
             f"""
@@ -457,6 +499,17 @@ def read_herd_csv(
                 f"({era_cols}), got {len(actual_cols)} ({actual_cols}). "
                 "Update etl/_load.py if the upstream schema changed."
             )
+
+        if era == "B":
+            n_inst = con.execute(
+                f"SELECT COUNT(DISTINCT inst_id) FROM _herd_raw_{year}"
+            ).fetchone()[0]
+            if n_inst < ERA_B_MIN_INSTITUTIONS:
+                raise RuntimeError(
+                    f"HERD {year} ({zip_p.name}): only {n_inst} institutions "
+                    f"(expected >= {ERA_B_MIN_INSTITUTIONS}). The CSV member "
+                    "looks truncated; compare it with the sas7bdat member."
+                )
 
         # Project to unified schema with the questionnaire_no row filter.
         # Use a regex match in DuckDB; mirrors `_NONDATA_QNO_RE`.
@@ -647,7 +700,7 @@ def read_herd_short_form_csv(
 
     Parallel to `read_herd_csv` but consumes the short-form public-use
     file (`data/raw/herd/short_form/higher_education_r_and_d_{year}_short.zip`,
-    coverage FY 2012-2024).
+    coverage FY 2012-2025).
 
     Schema: 21 raw columns (`SHORT_FORM_COLS`), projected to the same
     `UNIFIED_COLS` returned by `read_herd_csv`. `othinfo_s` and
@@ -668,7 +721,7 @@ def read_herd_short_form_csv(
     Parameters
     ----------
     year : int
-        4-digit fiscal year, 2012..2024.
+        4-digit fiscal year, 2012..2025.
     con : duckdb.DuckDBPyConnection, optional
         Existing DuckDB connection; if None, a new in-memory connection
         is created.

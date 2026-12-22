@@ -9,10 +9,10 @@ Spine: `crosswalks/_shared/institution_identity.csv` (UNITID-keyed). Backfill of
 
 | Axis | Matched | Total | Rate |
 |---|---:|---:|---:|
-| **Institutions** (FedSupport higher-ed UNITIDs in HERD era-B) | 1,023 | 2,679 | **38.2%** |
-| **Dollars** (FY2023, thread-critical) | $38,407,871K | $48,961,658K | **78.4%** |
+| **Institutions** (FedSupport higher-ed UNITIDs in HERD era-B) | 1,034 | 2,679 | **38.6%** |
+| **Dollars** (FY2023, thread-critical) | $38,414,324K | $48,961,658K | **78.5%** |
 
-The join target is HERD era-B's **1,072** non-null UNITIDs. The dollar rate is the share of FY2023 higher-ed obligations whose native FedSupport UNITID is present in the HERD era-B panel.
+The join target is HERD era-B's **1,083** non-null UNITIDs. The dollar rate is the share of FY2023 higher-ed obligations whose native FedSupport UNITID is present in the HERD era-B panel.
 
 ## 1. Why the residual is HERD-side — and why most of it is NOT a clean backfill
 
@@ -25,9 +25,9 @@ On the FedSupport side identity is now authoritative (native UNITID, ~90.2% of F
 
 ## 2. HERD-backfill OFFER — offer-only, Seam-B-gated, gated to IPEDS #4
 
-Of the **65** HERD era-B names that carry NULL `ipeds_unitid` on every row: **15** match exactly one FedSupport native UNITID (offered), **11** match multiple campus UNITIDs (system-vs-campus grain, **Seam B** — UNOFFERED, no forced pick; this is where the dollar-dominant giants land), **39** have no FedSupport higher-ed match. **Per the ratified disposition these offers are NOT written into the HERD panel** — they record what the join would reach once the IPEDS #4 cycle resolves HERD's UNITIDs.
+Of the **60** HERD era-B names that carry NULL `ipeds_unitid` on every row: **14** match exactly one FedSupport native UNITID (offered), **11** match multiple campus UNITIDs (system-vs-campus grain, **Seam B** — UNOFFERED, no forced pick; this is where the dollar-dominant giants land), **35** have no FedSupport higher-ed match. **Per the ratified disposition these offers are NOT written into the HERD panel** — they record what the join would reach once the IPEDS #4 cycle resolves HERD's UNITIDs.
 
-If the single-candidate offers were backfilled into HERD, the FY2023 dollar-match would rise from **78.4%** to only **79.4%** (+1.0%, $475,533K) — the clean backfill is small; the large recovery is gated behind the Seam-B campus resolution (IPEDS #4), not this offer.
+If the single-candidate offers were backfilled into HERD, the FY2023 dollar-match would rise from **78.5%** to only **79.4%** (+1.0%, $475,533K) — the clean backfill is small; the large recovery is gated behind the Seam-B campus resolution (IPEDS #4), not this offer.
 
 Top single-candidate backfill offers (HERD-NULL → FedSupport native UNITID):
 

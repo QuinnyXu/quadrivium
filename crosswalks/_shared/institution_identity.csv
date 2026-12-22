@@ -533,7 +533,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 141307,South Georgia State C.,Georgia,1995-1995,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 141325,Wesleyan C.,Georgia,1975-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 141334,U. West Georgia,Georgia,1971-2023,yes,University of West Georgia,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-141486,Chaminade U. Honolulu,Hawaii,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+141486,Chaminade U. Honolulu,Hawaii,1971-2023,yes,Chaminade University of Honolulu,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 141565,"U. Hawaii, Hilo",Hawaii,1977-2023,yes,University of Hawaii at Hilo,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 141574,"U. Hawaii, Manoa",Hawaii,1971-2023,yes,University of Hawaii at Manoa,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 141644,Hawai'i Pacific U.,Hawaii,1993-2023,yes,Hawaii Pacific University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
@@ -682,8 +682,8 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 150941,Huntington U.,Indiana,1975-1978,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 151050,"Ivy Tech Community C., central office",Indiana,2008-2008,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 151102,"Purdue U., Fort Wayne",Indiana,1993-2015,yes,"Indiana University-Purdue University, Fort Wayne",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-151111,"Indiana U., Indianapolis",Indiana,1992-2023,yes,"Indiana University-Purdue University, Indianapolis, IUPUI",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-151263,U. Indianapolis,Indiana,1976-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+151111,"Indiana U., Indianapolis",Indiana,1992-2023,yes,"Indiana University-Purdue University, Indianapolis",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
+151263,U. Indianapolis,Indiana,1976-2022,yes,University of Indianapolis,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 151290,Indiana Institute of Technology,Indiana,1971-2010,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 151306,Indiana State U.,Indiana,1992-2023,yes,University of Southern Indiana,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 151324,Indiana State U.,Indiana,1971-2023,yes,Indiana State University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
@@ -930,7 +930,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 163426,Montgomery C.,Maryland,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 163453,Morgan State U.,Maryland,1971-2023,yes,Morgan State University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 163462,Mount St. Mary's U.,Maryland,1972-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-163578,Notre Dame of Maryland U.,Maryland,1973-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+163578,Notre Dame of Maryland U.,Maryland,1973-2023,yes,Notre Dame of Maryland University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 163611,Johns Hopkins U.,Maryland,1971-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 163657,Prince George's Community C.,Maryland,1973-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 163842,"St. Mary's Seminary and U., Baltimore",Maryland,2018-2019,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -944,7 +944,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 164155,U.S. Naval Academy,Maryland,1998-2023,yes,United States Naval Academy,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 164173,Stevenson U.,Maryland,1976-2016,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 164216,Washington C.,Maryland,1972-2018,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-164270,McDaniel C.,Maryland,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+164270,McDaniel C.,Maryland,1971-2023,yes,McDaniel College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 164447,American International C.,Massachusetts,1971-2015,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 164465,Amherst C.,Massachusetts,1971-2023,yes,Amherst College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 164492,Anna Maria C.,Massachusetts,1991-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -1261,7 +1261,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 180328,Little Big Horn C.,Montana,1988-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 180373,Miles Community C.,Montana,1980-2000,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 180382,"U. Montana, Missoula",Montana,2001-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-180416,Montana Technological U.,Montana,1971-2023,yes,Montana Tech of University of Montana,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
+180416,Montana Technological U.,Montana,1971-2023,yes,Montana Technological University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 180461,"Montana State U., Bozeman",Montana,1971-2023,yes,"Montana State University, Bozeman",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 180470,"Montana U. System, system office",Montana,1980-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 180489,"U. Montana, Missoula",Montana,1971-2023,yes,"University of Montana, The, Missoula",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
@@ -1823,7 +1823,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 207403,Oklahoma Baptist U.,Oklahoma,1971-1987,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 207449,Oklahoma City Community C.,Oklahoma,1979-2016,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 207458,Oklahoma City U.,Oklahoma,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-207500,"U. Oklahoma, The, Norman",Oklahoma,1971-2023,yes,"University of Oklahoma, The",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
+207500,"U. Oklahoma, The, Norman",Oklahoma,1971-2023,yes,"University of Oklahoma, The, Norman and Health Science Center",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 207564,"Oklahoma State U., Stillwater",Oklahoma,2014-2014,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 207582,Oral Roberts U.,Oklahoma,1972-2023,yes,Oral Roberts University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 207661,Rogers State U.,Oklahoma,1981-2013,yes,Rogers State University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
@@ -2101,7 +2101,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 220589,Lambuth U.,Tennessee,1971-1974,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 220598,Lane C.,Tennessee,1971-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 220604,LeMoyne-Owen C.,Tennessee,1971-2020,yes,Le Moyne-Owen College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-220613,Lee U.,Tennessee,1976-2016,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+220613,Lee U.,Tennessee,1976-2016,yes,Lee University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 220631,Lincoln Memorial U.,Tennessee,1974-2023,yes,Lincoln Memorial University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 220710,Maryville C.,Tennessee,1971-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 220792,Meharry Medical C.,Tennessee,1971-2023,yes,Meharry Medical College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
@@ -2273,7 +2273,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 230010,Bridgerland Technical C.,Utah,2018-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 230038,"Brigham Young U., Provo",Utah,1971-2023,yes,"Brigham Young University, Provo",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 230092,Utah State U. Eastern,Utah,1973-2007,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-230171,Utah Tech U.,Utah,1974-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+230171,Utah Tech U.,Utah,1974-2021,yes,Utah Tech University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 230597,Snow C.,Utah,1971-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 230603,Southern Utah U.,Utah,1971-2023,yes,Southern Utah University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 230621,Stevens-Henager C.,Utah,1972-1972,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2299,7 +2299,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 231086,Southern Vermont C.,Vermont,1971-2005,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 231095,"Sterling C., Craftsbury Common",Vermont,1992-2002,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 231147,Vermont Law School,Vermont,1991-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-231165,Vermont State U.,Vermont,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+231165,Vermont State U.,Vermont,1971-2023,yes,Vermont State University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 231174,U. Vermont,Vermont,1971-2023,yes,University of Vermont,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 231420,Averett U.,Virginia,1972-1992,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 231536,"Virginia Community C., System Office",Virginia,1971-2000,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2317,7 +2317,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 232089,Ferrum C.,Virginia,1972-2009,yes,Ferrum College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 232186,George Mason U.,Virginia,1972-2023,yes,George Mason University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 232195,"Virginia Community C., System Office",Virginia,1972-2002,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-232256,Hampden-Sydney C.,Virginia,1971-2019,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+232256,Hampden-Sydney C.,Virginia,1971-2019,yes,Hampden-Sydney College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 232265,Hampton U.,Virginia,1971-2023,yes,Hampton University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 232308,Hollins U.,Virginia,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 232414,"Virginia Community C., System Office",Virginia,1977-2015,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2378,7 +2378,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 235097,Eastern Washington U.,Washington,1971-2023,yes,Eastern Washington University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 235103,Edmonds C.,Washington,1972-2020,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 235149,Everett Community C.,Washington,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-235167,"Evergreen State C., The",Washington,1972-2022,yes,Evergreen State College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
+235167,"Evergreen State C., The",Washington,1972-2022,yes,"Evergreen State College, The",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 235237,"Pierce C., Fort Steilacoom",Washington,1972-2002,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 235316,Gonzaga U.,Washington,1971-2023,yes,Gonzaga University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 235334,Grays Harbor C.,Washington,1972-2018,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2424,7 +2424,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 237312,U. Charleston,West Virginia,1995-2022,yes,University of Charleston,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 237330,Concord U.,West Virginia,1971-2023,yes,Concord University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 237358,Davis and Elkins C.,West Virginia,1971-2007,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-237367,Fairmont State U.,West Virginia,1971-2022,yes,Fairmont State University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
+237367,Fairmont State U.,West Virginia,1971-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 237385,Glenville State C.,West Virginia,1971-2013,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 237525,Marshall U.,West Virginia,1971-2023,yes,Marshall University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 237640,Ohio Valley U.,West Virginia,2005-2005,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2526,12 +2526,12 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 243081,Ponce Health Sciences U.,Puerto Rico,1981-2023,yes,Ponce Health Sciences University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243106,"U. Puerto Rico, Aguadilla",Puerto Rico,2008-2023,yes,"University of Puerto Rico, Aguadilla",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243115,"U. Puerto Rico, Arecibo",Puerto Rico,1987-2013,yes,University of Puerto Rico at Arecibo,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-243133,"U. Puerto Rico, Bayamon",Puerto Rico,2023-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+243133,"U. Puerto Rico, Bayamon",Puerto Rico,2023-2023,yes,University of Puerto Rico at Bayamon,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243142,"U. Puerto Rico, Carolina",Puerto Rico,1987-2010,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 243151,"U. Puerto Rico, Cayey",Puerto Rico,1978-2023,yes,University of Puerto Rico at Cayey,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243160,"U. Puerto Rico, System Office",Puerto Rico,1971-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 243179,"U. Puerto Rico, Humacao",Puerto Rico,1978-2023,yes,University of Puerto Rico at Humacao,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-243188,"U. Puerto Rico, Utuado",Puerto Rico,1997-2017,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+243188,"U. Puerto Rico, Utuado",Puerto Rico,1997-2017,yes,University of Puerto Rico at Utuado,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243197,"U. Puerto Rico, Mayaguez",Puerto Rico,1971-2023,yes,University of Puerto Rico at Mayaguez,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243203,"U. Puerto Rico, Medical Sciences Campus",Puerto Rico,1971-2023,yes,"University of Puerto Rico, Medical Sciences Campus",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243212,"U. Puerto Rico, Ponce",Puerto Rico,1987-2023,yes,University of Puerto Rico at Ponce,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
@@ -2548,7 +2548,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 243762,U. Connecticut,Connecticut,1992-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 243780,"Purdue U., West Lafayette",Indiana,1971-2023,yes,"Purdue University, West Lafayette",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 243823,Parker U.,Texas,1991-1992,yes,Parker University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-243832,"EDP U. Puerto Rico, San Juan",Puerto Rico,2023-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+243832,"EDP U. Puerto Rico, San Juan",Puerto Rico,2023-2023,yes,"EDP University of Puerto Rico, San Juan",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 244437,Georgia State U.-Perimeter C.,Georgia,1971-2015,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 245838,Antioch U.,Ohio,2011-2021,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 245865,Antioch U.,Ohio,1998-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2640,7 +2640,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 443368,"Illinois Eastern Community Colleges, all campuses",Illinois,1987-1996,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 445054,"Toyota Technological Institute, Chicago",Illinois,2010-2023,yes,Toyota Technological Institute at Chicago,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 445188,"U. California, Merced",California,2009-2023,yes,"University of California, Merced",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
-446640,Harrisburg U. Science and Technology,Pennsylvania,2005-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
+446640,Harrisburg U. Science and Technology,Pennsylvania,2005-2023,yes,Harrisburg University of Science and Technology,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 446774,Blue Ridge Community and Technical C.,West Virginia,2020-2020,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
 446932,Clarkson U.,New York,2009-2016,yes,Union Graduate College,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 446978,"Colorado State U., system office",Colorado,2009-2023,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
@@ -2653,7 +2653,7 @@ ipeds_unitid,fedsupport_name,state,fedsupport_years,joins_herd_erab,herd_inst_na
 455406,Pacific Northwest U. of Health Sciences,Washington,2010-2022,yes,Pacific Northwest University of Health Sciences,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 456542,Geisinger Commonwealth School of Medicine,Pennsylvania,2009-2018,yes,"Commonwealth Medical College, The",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 459204,Unitek C.,California,2019-2019,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)
-459736,Touro C. and U. System,New York,2006-2023,yes,Touro University,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
+459736,Touro C. and U. System,New York,2006-2023,yes,"Touro University, Vallejo",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 459824,Touro C. and U. System,New York,2021-2023,yes,"Touro University, Nevada",native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 459949,"Texas A&M U., San Antonio",Texas,2018-2023,yes,Texas A&M University-San Antonio,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); joins HERD era-B on UNITID
 461315,Keweenaw Bay Ojibwa Community C.,Michigan,2008-2022,no,,native_unitid,FedSupport native IPEDS UnitID (NCSES-assigned); no HERD era-B row carries this UNITID (NSF-funded institution outside the HERD UNITID set or HERD-side NULL — see backfill offer)

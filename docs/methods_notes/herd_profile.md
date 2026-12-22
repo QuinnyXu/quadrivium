@@ -1,11 +1,11 @@
 # HERD per-year profile (HD 1.5)
 
-_Generated 2026-04-30. 53 staged years profiled (1972–2024)._
+_Generated 2026-04-30; updated 2026-12-22 for FY 2025. 54 staged years profiled (1972–2025)._
 
 ## Era boundaries as observed
 
 - **Era A** (carries `question = 'Expenditures by S&E field'` only): **1973–2009** (37 years).
-- **Era B** (carries the federal/nonfederal source-class split, no era-A question): **2010–2024** (15 years).
+- **Era B** (carries the federal/nonfederal source-class split, no era-A question): **2010–2025** (16 years).
 - **Transitional (carries both)**: none observed. The 2010 boundary is a clean cliff.
 - **Pre-era-A** (carries neither): **1972**. Only `'Capital expenditures by area'` (6,654 rows) and `'Source'` (2,574 rows) are present; no field-level discipline question. The era-A field-level question first appears in 1973.
 
@@ -13,7 +13,7 @@ This validates the encoded boundary in `etl/_load.py` (`ERA_A_LAST = 2009`, `ERA
 
 ## Encoding fallback (UTF-8 → Latin-1)
 
-5 of 53 years required the UTF-8 → Latin-1 fallback during raw-bytes scan. The pattern:
+5 of 54 years required the UTF-8 → Latin-1 fallback during raw-bytes scan. The pattern:
 
 | Year | Substitutions |
 |---|---:|
@@ -24,7 +24,7 @@ This validates the encoded boundary in `etl/_load.py` (`ERA_A_LAST = 2009`, `ERA
 | 2015 | 158 |
 | 2016 | 159 |
 | 2017 | 308 |
-| 2018–2024 | 0 |
+| 2018–2025 | 0 |
 
 The 2014–2017 cluster looks like an upstream NSF data-export pipeline change: 2010's lone substitution is a single Windows-1252 curly apostrophe in "Veteran's"; 2014 introduces wide Windows-1252 contamination; 2018+ is clean again. Hypothesis: web-form-collected free-text fields started flowing through unconverted from Windows clients in 2014, then NSF normalized to UTF-8 export starting 2018.
 
@@ -40,6 +40,7 @@ The 2014–2017 cluster looks like an upstream NSF data-export pipeline change: 
 - 2003–2009: 7 questions (matches the 2003 format-expansion finding — Non-S&E rows + per-agency Federal columns added).
 - 2010: 19 questions. **The era-B cliff: 7 → 19 questions in one year, with no question-name overlap.**
 - 2011–2024: 16–19 questions, oscillating.
+- **Reissued files (2026-09) count one fewer in every year FY 2010–2023**, because NCSES merged a duplicate label (`'Received as subrecipient'` into `'Received as a subrecipient'`). FY 2010 is now 18 questions, so the cliff reads 7 → 18 in the current files; FY 2025 has 17. The published cliff figure uses the earlier vintage.
 
 ## Other observed anomalies
 

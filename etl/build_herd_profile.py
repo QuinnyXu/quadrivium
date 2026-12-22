@@ -11,7 +11,7 @@ Outputs three artifacts:
    - per (year, dimension ∈ {questionnaire_no, question, row, column},
      value, n_rows). Filter by dimension for per-dim breakdowns.
 
-3. ``docs/methods_notes/herd_profile.md`` (1-page summary)
+3. ``validation/profile/herd_profile_generated.md`` (1-page summary)
    - era boundaries as observed; transitional-year findings; encoding
      fallback distribution; anything unexpected for the panel.
 
@@ -24,7 +24,6 @@ Author: Skipper, 2026-04-30 (HD 1.5).
 from __future__ import annotations
 
 import sys
-import zipfile
 from pathlib import Path
 
 import duckdb
@@ -34,7 +33,7 @@ from etl._load import (
     YEAR_MAX,
     YEAR_MIN,
     _scan_invalid_utf8_bytes,
-    csv_member_for,
+    read_csv_member_bytes,
     read_herd_csv,
     zip_path_for,
 )
@@ -46,7 +45,9 @@ ERA_B_NONFEDERAL = "Nonfederal expenditures by field and source"
 ROOT = Path(__file__).resolve().parent.parent
 OUT_QUESTION_STRUCT = ROOT / "docs" / "herd_question_structure_by_year.csv"
 OUT_PROFILE_PARQUET = ROOT / "validation" / "profile" / "herd_profile.parquet"
-OUT_PROFILE_MD = ROOT / "docs" / "methods_notes" / "herd_profile.md"
+# Written beside the profile, not over docs/methods_notes/herd_profile.md: that
+# note carries hand-written analysis which a regeneration would destroy.
+OUT_PROFILE_MD = ROOT / "validation" / "profile" / "herd_profile_generated.md"
 
 
 def years_available() -> list[int]:
@@ -60,10 +61,7 @@ def years_available() -> list[int]:
 
 def scan_year_encoding(year: int) -> int:
     """Number of invalid-UTF-8 byteranges in this year's raw CSV (no log writes)."""
-    zip_p = zip_path_for(year)
-    with zipfile.ZipFile(zip_p, "r") as zf:
-        member = csv_member_for(zf, year)
-        raw = zf.read(member)
+    _, raw = read_csv_member_bytes(year)
     return len(_scan_invalid_utf8_bytes(raw))
 
 
@@ -259,7 +257,7 @@ def main() -> int:
     # ---- Methods-note md ------------------------------------------------
     md_lines: list[str] = []
     md_lines.append("# HERD per-year profile (HD 1.5)\n")
-    md_lines.append(f"_Generated 2026-04-30. {len(all_stats)} years profiled._\n")
+    md_lines.append(f"_Generated 2026-12-22. {len(all_stats)} years profiled._\n")
     md_lines.append("\n## Era boundaries as observed\n")
     if era_a_only:
         md_lines.append(
@@ -310,7 +308,7 @@ def main() -> int:
         "question, row, column}.\n"
     )
 
-    OUT_PROFILE_MD.write_text("".join(md_lines), encoding="utf-8")
+    OUT_PROFILE_MD.write_text("".join(md_lines), encoding="utf-8", newline="\n")
     print(f"wrote {OUT_PROFILE_MD}")
     return 0
 
