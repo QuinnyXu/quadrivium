@@ -90,3 +90,9 @@ Not overrides (no Maintainer-override-of-agent-verdict) — calibration evidence
   - *Why the gates missed it:* totals matched, because NCSES's published totals include the estimates. No check looked at whether a row was a real institution, and no one read the technical notes for these years.
   - *Decision (Maintainer):* mark the 10,291 rows `estimated`, keep every value, add `gss_institution_id`, and state the correction in the v4.2.0 release notes.
   - *Kill condition:* an NCSES source showing that these rows are something other than estimates for institutions not sampled.
+
+- **2026-12-22 — SED reopened for a test.**
+  - *Previous position:* SED is deferred because it is person-grain and does not join the spine.
+  - *Decision (Maintainer):* run a one-table test. No build is authorized until the gate passes.
+  - *Reasoning:* the NCSES data explorer lists public counts by institution for 1958–2025.
+  - *Kill condition:* fewer than 95% of doctorates match by institution, or suppression prevents institution totals.
