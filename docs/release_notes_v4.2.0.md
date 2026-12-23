@@ -1,7 +1,5 @@
 # Release notes: v4.2.0
 
-> **Draft for review.** Not tagged or published. Delete this line before pasting into the GitHub release.
-
 **Title:** v4.2.0: GSS 2025, Federal S&E Support FY 2024, and a correction to GSS 1984–87
 
 ## Correction: GSS 1984–87
