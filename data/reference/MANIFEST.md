@@ -57,6 +57,17 @@ mirroring the FY24 Guide and Table-26 PDFs). Source URL pattern:
 | `8b967a91d4a4c48bc96094651c2bd9095d88b473dc768cccbf7b617ffe0994ef` | 493,443 | `nsf24326-tab012.pdf` | Federal S&E Support Table 12 — FY2022 (NSF 24-326) audit sibling |
 | `762e9a8e9f7f790c467009735cd99fbc5217d8b349b08fba4a1c161031d9fb9d` | 513,299 | `nsf25339-tab012.pdf` | Federal S&E Support Table 12 — FY2023 (NSF 25-339) audit sibling; == HD 3.1 §7 gate slice |
 
+## Staged files — `data/reference/fedsupport/` (Federal S&E Support FY 2024 anchor)
+
+Downloaded 2026-12-23 from
+`https://ncses.nsf.gov/pubs/nsf26320/assets/data-tables/tables/nsf26320-tab012.xlsx`.
+Read-once anchor for `etl/spikes/fedsupport_fy2024_anchor_verify.py`; never
+loaded by the build.
+
+| SHA-256 | Bytes | File | Description |
+|---------|-------|------|-------------|
+| `bdef19d6c4f54d48ca87bbfb1b155149157ebe343192dd200104b655353b3440` | 80,171 | `nsf26320-tab012.xlsx` | Table 12 — federal obligations for S&E to universities and colleges, by state, institution and type of activity: FY 2024 (NSF 26-320) |
+
 ## Staged files — `data/reference/dst-table-builder/`
 
 Table Builder CSV snapshots + per-spot-year YAML query sidecars per
@@ -132,6 +143,51 @@ and `seeds/overrides.md` §12).
 | `cf41573dfb9951892cded09e55d9b3edcd7361b9dc372e7882a4c913774f1993` | 9,968 | `nsf25317-tab003-002.xlsx` (Table 3-2 — source of support for postdocs by broad field, 2023) |
 | `352b36340aac4f57e431062f08833674869e23e5f32867c265f8c4f87f5b007b` | 10,976 | `nsf25317-tab003-004.xlsx` (Table 3-4 — detailed federal source for postdocs by broad field, 2023) |
 | `6828c2ce66d007fb35a5fa114ec75c24dfa6e0da4171817c97f157d301c333c0` | 31,598 | `nsf25317-tab004-003.xlsx` (Table 4-3 — master's & doctoral students by enrollment intensity, 2023) |
+
+**GSS 2025 (staged 2026-12-22).** Tables from **NSF 27-303**, plus three files
+taken from the public use zips. Checked by `etl/spikes/gss/gss_2025_anchor_verify.py`.
+
+> **Read the flag in `gss2023adjusted_institutions.xlsx` carefully.** In
+> `f_2023adj`, **0 means removed** by the eligibility review (53 institutions)
+> and **1 means kept** (634). NCSES's guide says to exclude the 0 rows.
+
+| SHA-256 | Bytes | File |
+|---------|-------|------|
+| `4d00d1bd92c6f1b5a5a156799e23a6f4e13f2c10998a498058cad44ceb374ebd` | 15,764 | `nsf27303-tab001-001.xlsx` (Table 1-1 — graduate students, postdocs, nonfaculty researchers, 1975–2025) |
+| `4d2321a80b72f7e63241b4432f3d3d3155e8a7289adb78db63c6d61d57f44d01` | 22,292 | `nsf27303-tab001-009.xlsx` (Table 1-9 — full-time and part-time graduate students, 1975–2025) |
+| `3b38d9743475ccca3470046314cbdb432ca92e635b8914bffcc1d76757a3d14b` | 11,004 | `nsf27303-tab001-010.xlsx` (Table 1-10 — first-time full-time graduate students, 1975–2025) |
+| `c26217d5d1ba7a9c87f77d927ae6442260e6f69657515f614ae2e5f06e5c7d3f` | 15,293 | `nsf27303-tab001-011.xlsx` (Table 1-11 — primary source of support, 1975–2025) |
+| `e26616cf8e0011df358dedaf153ed6023c94e60514299663f38fb4bfe14f2777` | 9,999 | `nsf27303-tab003-002.xlsx` (Table 3-2 — source of support for postdocs, 2025) |
+| `7f59b3c9c52f2e9b623b8e6c70f42e3a827211439acd43f1de74d2f7fd66c7fc` | 10,955 | `nsf27303-tab003-004.xlsx` (Table 3-4 — federal source for postdocs, 2025) |
+| `ee69c272df0a34a341715461753a9c9a0f93f7e4fdd8a1a9cabcc01bb67dc23d` | 5,473 | `nsf27303-taba-011.xlsx` (Table A-11 — changes in institution status, 2024–25) |
+| `197edfc7c7e77890afe84e445f5337055def318e016ce1af3edd69bb6931906b` | 546,565 | `2025_GSS_User_Guide_rev.pdf` (user guide from the 2025 zip: record counts by year, field codes) |
+| `a5d1bb256bafdc70cfe4a9cd4900667b0404d379d5d56a7704e032ca99c38d4b` | 16,991 | `gss2023adjusted_institutions.xlsx` (list of 2023 institutions from the 2024 zip, flagged for the eligibility review) |
+| `f3154b64b77626e7c0e3bdf59cea14dc9ea59e3b530fd4db9e070d8a11c84e5a` | 175,948 | `2023_GSS_Adjusted_Institutions_User_Guide.pdf` (guide to that list, from the 2024 zip) |
+
+**GSS field names (staged 2026-12-22).** Sources for `crosswalks/gss/field_code_map.csv`.
+
+| SHA-256 | Bytes | File |
+|---------|-------|------|
+| `8cda4ae95d110c3109af768a8d668487825099fe514c207b078cf41f85cf47c5` | 174,910 | `gss_code_lists.csv` (NCSES code lists, 1972–2025, transcribed; page and URL per list) |
+| `8023ceecc674e59bb30d9456f62050ac7ca6623a14cf73fbad2bbc302f141091` | 6,065 | `gss_2007_bridge.csv` (NSF 10-307, graduate students by detailed field, 2001–2007 with 2007old and 2007new, transcribed) |
+| `44287f3c166029f4d36869c75c72cc7247135ecf304599f4fa2e3d1769cd1bbf` | 22,901 | `nsf13314_tables_1_3.csv` (NSF 13-314 Tables 1 and 3, health groups and engineering fields, 1975–2010, transcribed) |
+| `dda9f102d0812e9c682af0c28cc3dc2eaecbd11d45cbfdff1225eda4d4041eac` | 84,457 | `gss_2001_public_use_guide.htm` (guide to the 2001 public use files, archived page) |
+| `eca3499869dc96ea05d2431a0a19b84da1e672d790270aa088876c8580534ac3` | 89,680 | `gss_2006_survey_form.pdf` (Fall 2006 survey form with code list) |
+| `77cfbb8876470da456fe82e68716279ada5a31aed4266029d8a1c5e16f68f756` | 21,877 | `gss2016_table_a17.html` (GSS 2016 Table A-17, archived page) |
+| `72f1b7d593e2cc6a20fc2c52eab2d470de2041bfedf492ffa58679d73a6c32e2` | 45,555 | `gss2017_table_a1.html` (GSS 2017 Table A-1, archived page) |
+| `a5768a3a475dc60024c878e6e20661e876dc5f818ceff3863301c33c44d2781d` | 12,420 | `nsf22319-taba-017.xlsx` (NSF 22-319 Table A-17, 2020 codes and fields) |
+| `0ef98220009709d0095eef7e4281074edf1f33b225be18b55404d1e851866808` | 12,848 | `nsf22319-taba-018b.xlsx` (NSF 22-319 Table A-18b, field changes 2019–2020) |
+| `b57739858f7377db8c3c25fc2521a3e2143070e08e82ae8c3f42e01c5c4f68ea` | 17,488 | `nsf27303-tab001-014.xlsx` (NSF 27-303 Table 1-14, science broad fields, 1975–2025) |
+| `366435f0db6a2d4ca28628eeec0f7493140eae39731282b1ecf9acb2f3d88eb1` | 46,338 | `nsf27303-taba-005.xlsx` (NSF 27-303 Table A-5, CIP to GSS codes) |
+| `894b03dd81edc8053dc3e7d3b41f445b3076577f6cdab9e22820b75a446430fe` | 12,710 | `nsf27303-taba-006.xlsx` (NSF 27-303 Table A-6, 2025 codes and fields) |
+
+Three large reports were used but are not stored here:
+
+| SHA-256 | Bytes | Report |
+|---------|-------|------|
+| `f5717ad4d9c12e121b3f00f0d089634d3651860834062b84eb4bb9cb327b5c95` | 4,588,936 | [NSF 10-307 (Fall 2007)](https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf) |
+| `503353189b41ddec4f910a5f435d4b2da09ec79766041e1484767581cf98da71` | 7,724,053 | [NSF 13-314 (Fall 2010)](https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf) |
+| `aa3367ac16d9edb549cebeeada83f9325aa93d5ae42eb150fce79895f7c3a57e` | 9,255,577 | [NSF 13-331 (Fall 2011)](https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf) |
 
 ## Regeneration
 

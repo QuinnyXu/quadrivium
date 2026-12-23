@@ -1,7 +1,7 @@
 """etl/build_gss_race_column_map.py — HD 4.3 GSS Race-column crosswalk.
 
 Generates ``crosswalks/gss/race_column_map.csv``: every Race-sheet wide column
-(FY1972–2024) → canonical ``(degree_level, enrollment_status, gender, race)``,
+(FY1972–2025) → canonical ``(degree_level, enrollment_status, gender, race)``,
 with per-row ``decision_rationale`` (§6). Reconciles the 2017 redesign and the
 OMB-1997 race-taxonomy bridge (clause-(a)): NCSES carries legacy (`asian_pi_98`,
 `other_98`) parallel to modern OMB-1997 categories 1972–2016, retired at 2017 —

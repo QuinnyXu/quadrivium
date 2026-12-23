@@ -7,7 +7,7 @@ block). A faithful long panel therefore carries a **`measure_group` discriminato
 so a consumer sums WITHIN a marginal, never across them (which would double-count).
 
 Generates ``crosswalks/gss/pd_nfr_column_map.csv``: every PD_NFR wide column
-(FY1972–2024) → ``(population, measure_group, gender, race, support_mechanism,
+(FY1972–2025) → ``(population, measure_group, gender, race, support_mechanism,
 source_class, funding_agency, degree_type, citizenship)`` (unused axes = 'all'),
 with per-row ``decision_rationale``. Reconciles the 2017 relabel (felshp=fel,
 trneeshp=trn, rsch_grnt=grt, oth_mech=om, *_degr suffix dropped, nmed=nonmed,

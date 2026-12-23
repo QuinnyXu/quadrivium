@@ -2,69 +2,69 @@ cff-version: 1.2.0
 message: "If you use quadrivium's harmonized panels in research, please cite as below."
 title: "Quadrivium: Reconstructive Harmonization of U.S. Higher-Education Survey Data"
 type: dataset
-version: "4.1.0"
+version: "4.2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/QuinnyXu/quadrivium"
 authors:
   - name: "Quadrivium contributors"
 abstract: >-
-  An integrated database harmonizing multiple NSF/NCSES higher-education surveys
-  into reproducible analytical panels, using Reconstructive Harmonization: each
-  era is reconstructed on its own terms, methodological discontinuities are
-  decomposed into named, quantified components (real growth, definitional change,
-  population expansion, bounded residual), and both are published with
+  An integrated database harmonizing NSF/NCSES higher-education surveys into
+  reproducible analytical panels, using Reconstructive Harmonization: each era
+  is reconstructed on its own terms, methodological discontinuities are
+  decomposed into named, quantified components (real growth, definitional
+  change, population expansion, bounded residual), and both are published with
   documentation a cold reader can use without misreading the discontinuity.
-  Version 4.1 contains three datasets joined into one integrated object. (a) HERD —
-  NSF Higher Education Research and Development survey data (FY 1972–2025) across
-  the 2010 instrument redesign: a 51-year field-level R&D expenditure panel
-  (FY 1975–2025), a Q15/Q16 research-personnel panel (FY 2022–2025), and a Q4/Q5
-  attribute sibling; this is the expenditure-OUT face (R&D spent, by institution /
-  field / source class). (b) Federal S&E Support — a 53-year (FY 1971–FY 2023)
-  institution-level panel of federal science-and-engineering obligations to
-  higher-education institutions, drawn from the NSF Survey of Federal Science and
-  Engineering Support to Universities, Colleges, and Nonprofit Institutions and
-  carrying a native IPEDS UnitID; this is the funding-IN face (federal S&E dollars
-  committed to individual higher-education institutions). (c) GSS — NSF Survey of
-  Graduate Students and Postdoctorates in Science and Engineering (FY 1972–2024),
-  carrying a native IPEDS UnitID across all 53 years: three long-format panels
-  (graduate-student federal support by mechanism and federal agency; enrollment by
-  degree level, gender, and race; postdoctoral and non-faculty-researcher counts);
-  this is the human-capital face — the federally-supported graduate students and
-  postdocs that research funding trains. The value of the database is the integrated
-  whole: HERD (expenditure-OUT), Federal S&E Support (funding-IN), and GSS
-  (human-capital) are linked on the institution-year hub via the cross-survey
-  institution-identity spine, so funding committed to an institution can be read
-  against the R&D it spent and the researchers it trained. The funding-IN ↔
-  expenditure-OUT join carries documented misalignments (federal-obligation
-  fiscal-year basis vs. institution reporting-year basis, and institutional-grain
-  differences); see the methods notes for the decomposition. Each dataset is
-  validated against published NSF/NCSES ground truth (GSS reproduces published
-  federal graduate-support counts for all 49 years FY1975–2023 with zero
-  mismatches). GSS field names are provisional: reconstructed by
-  count-matching to published NSF totals (exact for the 91 of 131 codes active in
-  2023; field_coarse is Science / Engineering / Health super-broad only; ~40
-  historical-only codes left NULL pending the NCSES field-code reference).
-  Version 4.0.1 corrects a defect in the HERD financial panel
-  (herd_panel.parquet) present in v1.0.0-v4.0.0: 43,306 exact duplicate rows
-  in FY2010-2023, caused by a year-range-blind crosswalk join that doubled
-  seven era-B labels (aerospace, electrical engineering, and the five
-  Geosciences rows). Geosciences field totals were double-counted in
-  FY2010-2023 (e.g., FY2023 $8.07B vs the corrected $4.04B), and
-  electrical/aerospace engineering sub-field totals were inflated;
-  Engineering-all, Computer and information sciences, institution-level
-  totals, FY2024, and the attribute, personnel, Federal S&E Support and GSS
-  panels are unaffected. Users of v4.0.0 or earlier should re-pull
-  herd_panel.parquet.
-  Version 4.1.0 adds HERD FY 2025 to the expenditure, attribute and personnel
-  panels and rebuilds FY 2010–2024 from the files NCSES reissued with that
-  release. HERD values for FY 2012–2024 therefore differ slightly from v4.0.1
-  (all-institution totals by less than 0.05% in any year; some individual
-  institutions by more); FY 1975–2011 values are unchanged. The reissued FY 2020
-  standard-form CSV is truncated upstream, so FY 2020 is read from the complete
-  SAS file in the same NCSES zip. The HERD panels match 205 of 205 cells checked
-  against the published FY 2025 tables (NSF 27-308), with FTE sums compared
-  after rounding. The Federal S&E Support and GSS panels are unchanged; the
-  cross-survey identity spine was rebuilt from the updated HERD panel.
+
+  Version 4.2 contains three datasets. (a) HERD, the NSF Higher Education
+  Research and Development survey (FY 1972–2025): a 51-year field-level R&D
+  expenditure panel (FY 1975–2025) across the 2010 redesign, a
+  research-personnel panel (FY 2022–2025), and a medical-school and
+  clinical-trials attribute panel. (b) Federal S&E Support (FY 1971–2024):
+  federal science and engineering obligations to higher-education institutions,
+  from the NSF Survey of Federal Science and Engineering Support to
+  Universities, Colleges, and Nonprofit Institutions. (c) GSS, the NSF Survey of
+  Graduate Students and Postdoctorates in Science and Engineering (1972–2025):
+  graduate students by source of support, graduate enrollment by degree level,
+  gender and race, and postdoctoral appointees and nonfaculty researchers.
+
+  The three are linked by institution and year through a shared identity
+  crosswalk and IPEDS UnitIDs, so federal funding committed to an institution
+  can be read against the R&D it spent and the researchers it trained. The join
+  has documented limits: federal obligations follow the federal fiscal year and
+  HERD follows the institution's, and the surveys do not always define an
+  institution the same way. Discontinuities within each survey are decomposed in
+  the methods notes: HERD in 2010, and GSS in 1984–87, 2007, 2014, 2017 and
+  2024.
+
+  CORRECTION in version 4.2.0. Versions 4.0.0 through 4.1.0 described GSS
+  1984–87 wrongly. They called it a frame contraction, with about 190
+  institutions leaving and returning. In fact NCSES sampled master's
+  institutions in those years and estimated the rest. Those versions also marked
+  10,291 rows of estimates as "reported"; they are now marked "estimated". No
+  value changed. Anyone who used 1984–87 institution counts or growth from those
+  versions should recheck them.
+
+  Also new in version 4.2.0: GSS 2025; Federal S&E Support FY 2024, with the
+  full series rebuilt from the current NCSES release; GSS field names taken from
+  NCSES code lists for each period, replacing the provisional names; an NCSES
+  institution ID in the GSS panels, which can change over time; and reviewed
+  UnitIDs for 8 HERD institutions. With them, 83.8% of FY 2024 federal dollars
+  match HERD, against 78.0% without. This counts a UnitID HERD used in any year
+  since 2010; a join by institution and year matches 81.6%. In the same release
+  NCSES moved $147 million from "Department of Defense, other" to the Air Force
+  for FY 2021–2023, so Air Force figures for those years differ from version
+  4.1.0 while Defense totals do not. From FY 2023 the University of Nebraska's
+  Lincoln campus, Medical Center and Central Administration are one record with
+  no UnitID. The HERD panels are unchanged from version 4.1.0. In GSS, all 2,160
+  published figures and decomposition values checked match. The FY 2024 federal
+  total matches the published table within rounding.
+
+  Earlier corrections. Version 4.0.1 removed 43,306 duplicate rows from the HERD
+  financial panel (FY 2010–2023) that had doubled Geosciences totals and
+  inflated electrical and aerospace engineering; users of version 4.0.0 or
+  earlier should download herd_panel.parquet again. Version 4.1.0 added HERD FY
+  2025 and rebuilt FY 2010–2024 from files NCSES reissued, so HERD values for FY
+  2012–2024 differ slightly from version 4.0.1.
 keywords:
   - higher education
   - research and development

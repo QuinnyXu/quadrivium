@@ -1,0 +1,917 @@
+list_id,survey_years,gss_code,broad_field,field_name,source,url
+guide_2001,1972-2001,101,Engineering,Aerospace engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,102,Engineering,Agricultural engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,103,Engineering,Biomedical engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,104,Engineering,Chemical engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,105,Engineering,Civil engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,106,Engineering,Electrical engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,107,Engineering,Engineering science and engineering physics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,108,Engineering,Industrial/manufacturing engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,109,Engineering,Mechanical engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,110,Engineering,Metallurgical and materials engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,111,Engineering,Mining engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,112,Engineering,Nuclear engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,113,Engineering,Petroleum engineering,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,114,Engineering,Engineering nec,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,201,Physical Sciences,Astronomy,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,202,Physical Sciences,Chemistry,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,203,Physical Sciences,Physics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,204,Physical Sciences,Physical sciences nec,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,301,"Earth, Atmospheric, and Ocean Sciences",Atmospheric sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,302,"Earth, Atmospheric, and Ocean Sciences",Geosciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,303,"Earth, Atmospheric, and Ocean Sciences",Ocean sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,304,"Earth, Atmospheric, and Ocean Sciences","Earth, atmospheric, and ocean sciences nec","Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,401,Computer Sciences,Computer science,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,402,Mathematical Sciences,Mathematics and applied mathematics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,403,Mathematical Sciences,Statistics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,501,Agricultural Sciences,Agricultural sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,601,Biological Sciences,Anatomy,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,602,Biological Sciences,Biochemistry,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,603,Biological Sciences,Biology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,604,Biological Sciences,Biometry and epidemiology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,605,Biological Sciences,Biophysics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,606,Biological Sciences,Botany,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,607,Biological Sciences,Cell and molecular biology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,608,Biological Sciences,Ecology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,609,Biological Sciences,Entomology and parasitology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,610,Biological Sciences,Genetics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,611,Biological Sciences,"Microbiology, immunology, and virology","Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,612,Biological Sciences,Nutrition,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,613,Biological Sciences,Pathology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,614,Biological Sciences,Pharmacology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,615,Biological Sciences,Physiology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,616,Biological Sciences,Zoology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,617,Biological Sciences,Biosciences nec,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,701,Health Sciences,Anesthesiology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,702,Health Sciences,Cardiology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,703,Health Sciences,Oncology/cancer research,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,704,Health Sciences,Endocrinology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,705,Health Sciences,Gastroenterology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,706,Health Sciences,Hematology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,707,Health Sciences,Neurology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,708,Health Sciences,Obstetrics and gynecology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,709,Health Sciences,Ophthalmology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,710,Health Sciences,Otorhinolaryngology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,711,Health Sciences,Pediatrics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,712,Health Sciences,Preventive medicine and community health,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,713,Health Sciences,Psychiatry,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,714,Health Sciences,Pulmonary disease,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,715,Health Sciences,Radiology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,716,Health Sciences,Surgery,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,717,Health Sciences,Clinical medicine nec,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,718,Health Sciences,Dental sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,719,Health Sciences,Nursing,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,720,Health Sciences,Pharmaceutical sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,721,Health Sciences,Veterinary sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,722,Health Sciences,Health related nec,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,723,Health Sciences,Communication disorders sciences,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,801,Psychology,"Psychology, combined","Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,802,Psychology,"Psychology, except clinical","Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,803,Psychology,Clinical psychology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,901,Social Sciences,Agricultural economics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,902,Social Sciences,Anthropology (cultural and social),"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,903,Social Sciences,Economics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,904,Social Sciences,Geography,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,905,Social Sciences,History and philosophy of science,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,906,Social Sciences,Linguistics,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,907,Social Sciences,Political science/public administration,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,908,Social Sciences,Sociology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,909,Social Sciences,Sociology /anthropology,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+guide_2001,1972-2001,910,Social Sciences,Social sciences nec,"Guide to the 2001 GSS public use files, ""Area and Discipline"" list",https://webharvest.gov/peth04/20041025132506/http:/nsf.gov/sbe/srs/gss01dug/data.htm
+form_2006,2006,101,,Aerospace engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,102,,Agricultural engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,103,,Biomedical engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,104,,Chemical engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,105,,Civil engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,106,,Electrical engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,107,,Engineering science and engineering physics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,108,,Industrial/manufacturing engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,109,,Mechanical engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,110,,Metallurgical and materials engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,111,,Mining engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,112,,Nuclear engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,113,,Petroleum engineering,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,114,,Engineering nec,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,201,,Astronomy,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,202,,Chemistry,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,203,,Physics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,204,,Physical sciences nec,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,301,,Atmospheric sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,302,,Geosciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,303,,Ocean sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,304,,"Earth, atmospheric, and ocean sciences nec","Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,401,,Computer science,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,402,,Mathematics and applied mathematics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,403,,Statistics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,501,,Agricultural sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,601,,Anatomy,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,602,,Biochemistry,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,603,,Biology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,604,,Biometry and epidemiology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,605,,Biophysics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,606,,Botany,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,607,,Cell and molecular biology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,608,,Ecology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,609,,Entomology and parasitology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,610,,Genetics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,611,,"Microbiology, immunology, and virology","Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,612,,Nutrition,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,613,,Pathology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,614,,Pharmacology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,615,,Physiology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,616,,Zoology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,617,,Biosciences nec,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,701,,Anesthesiology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,702,,Cardiology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,703,,Oncology/cancer research,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,704,,Endocrinology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,705,,Gastroenterology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,706,,Hematology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,707,,Neurology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,708,,Obstetrics and gynecology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,709,,Ophthalmology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,710,,Otorhinolaryngology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,711,,Pediatrics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,712,,Preventive medicine and community health,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,713,,Psychiatry,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,714,,Pulmonary disease,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,715,,Radiology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,716,,Surgery,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,717,,Clinical medicine nec,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,718,,Dental sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,719,,Nursing,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,720,,Pharmaceutical sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,721,,Veterinary sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,722,,Health-related nec,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,723,,Communication disorders sciences,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,801,,"Psychology, combined","Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,802,,"Psychology, except clinical","Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,803,,Clinical psychology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,901,,Agricultural economics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,902,,Anthropology (cultural and social),"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,903,,Economics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,904,,Geography,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,905,,History and philosophy of science,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,906,,Linguistics,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,907,,Political science/public administration,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,908,,Sociology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,909,,Sociology/anthropology,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+form_2006,2006,910,,Social sciences nec,"Fall 2006 survey form, crosswalk, pp. 13-14",https://webarchive.library.unt.edu/web/20130302134949/http:/www.nsf.gov/statistics/srvygradpostdoc/surveys/srvygradpostdoc_2006.pdf
+list_2007,2007,101,,Aerospace engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,102,,Agricultural engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,103,,Biomedical engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,104,,Chemical engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,105,,Civil engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,106,,Electrical engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,107,,Engineering science & physics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,108,,Industrial/manufacturing engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,109,,Mechanical engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,110,,Metallurgical and materials engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,111,,Mining engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,112,,Nuclear engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,113,,Petroleum engineering,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,114,,Engineering nec,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,201,,Astronomy,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,202,,Chemistry,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,203,,Physics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,204,,Physical sciences nec,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,301,,Atmospheric sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,302,,Geosciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,303,,Ocean sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,304,,"Earth, atmospheric, and ocean sciences nec","NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,401,,Computer science,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,402,,Mathematics and applied mathematics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,403,,Statistics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,501,,Agricultural sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,601,,Anatomy,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,602,,Biochemistry,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,603,,Biology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,604,,Biometry and epidemiology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,605,,Biophysics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,606,,Botany,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,607,,Cell and molecular biology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,608,,Ecology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,609,,Entomology and parasitology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,610,,Genetics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,611,,"Microbiology, immunology, and virology","NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,612,,Nutrition,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,613,,Pathology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,614,,Pharmacology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,615,,Physiology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,616,,Zoology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,617,,Biosciences nec,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,701,,Anesthesiology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,702,,Cardiology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,703,,Oncology/cancer research,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,704,,Endocrinology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,705,,Gastroenterology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,706,,Hematology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,707,,Neurology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,708,,Obstetrics and gynecology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,709,,Ophthalmology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,710,,Otorhinolaryngology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,711,,Pediatrics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,712,,Preventive medicine and community health,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,713,,Psychiatry,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,714,,Pulmonary disease,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,715,,Radiology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,716,,Surgery,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,717,,Clinical medicine nec,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,718,,Dental sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,719,,Nursing,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,720,,Pharmaceutical sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,721,,Veterinary sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,722,,Health-related nec,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,723,,Communication disorders sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,801,,"Psychology, combined","NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,802,,"Psychology, except clinical","NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,803,,Clinical psychology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,901,,Agricultural economics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,902,,Anthropology (cultural and social),"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,903,,Economics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,904,,Geography,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,905,,History and philosophy of science (combined program),"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,906,,Linguistics,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,907,,Political science/public administration,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,908,,Sociology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,909,,Sociology /anthropology,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,910,,Social sciences nec,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,920,,Family and consumer sciences/human sciences,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,930,,Communication,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,940,,Architecture,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,950,,Neuroscience,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2007,2007,980,,Multidisciplinary/interdisciplinary studies,"NSF 10-307, 2007 GSS Code List, PDF pp. 255-263",https://web.archive.org/web/2012/http://www.nsf.gov/statistics/nsf10307/pdf/nsf10307.pdf
+list_2010,2010,101,,Aerospace engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,102,,Agricultural engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,103,,Biomedical engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,104,,Chemical engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,105,,Civil engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,106,,Electrical engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,107,,Engineering science & physics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,108,,Industrial/manufacturing engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,109,,Mechanical engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,110,,Metallurgical and materials engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,111,,Mining engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,112,,Nuclear engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,113,,Petroleum engineering,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,114,,Engineering nec,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,201,,Astronomy,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,202,,Chemistry,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,203,,Physics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,204,,Physical sciences nec,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,301,,Atmospheric sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,302,,Geosciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,303,,Ocean sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,304,,"Earth, atmospheric, and ocean sciences nec","NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,401,,Computer science,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,402,,Mathematics and applied mathematics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,403,,Statistics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,501,,Agricultural sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,601,,Anatomy,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,602,,Biochemistry,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,603,,Biology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,604,,Biometry and epidemiology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,605,,Biophysics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,606,,Botany,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,607,,Cell and molecular biology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,608,,Ecology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,609,,Entomology and parasitology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,610,,Genetics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,611,,"Microbiology, immunology, and virology","NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,612,,Nutrition,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,613,,Pathology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,614,,Pharmacology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,615,,Physiology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,616,,Zoology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,617,,Biosciences nec,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,701,,Anesthesiology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,702,,Cardiology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,703,,Oncology/cancer research,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,704,,Endocrinology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,705,,Gastroenterology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,706,,Hematology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,707,,Neurology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,708,,Obstetrics and gynecology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,709,,Ophthalmology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,710,,Otorhinolaryngology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,711,,Pediatrics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,712,,Preventive medicine and community health,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,713,,Psychiatry,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,714,,Pulmonary disease,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,715,,Radiology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,716,,Surgery,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,717,,Clinical medicine nec,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,718,,Dental sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,719,,Nursing science,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,720,,Pharmaceutical sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,721,,Veterinary sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,722,,Health-related nec,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,723,,Communication disorders sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,801,,"Psychology, combined","NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,802,,"Psychology, except clinical","NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,803,,Clinical psychology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,901,,Agricultural economics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,902,,Anthropology (cultural and social),"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,903,,Economics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,904,,Geography,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,905,,History and philosophy of science (combined program),"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,906,,Linguistics,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,907,,Political science/public administration,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,908,,Sociology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,909,,Sociology /anthropology,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,910,,Social sciences nec,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,920,,Family and consumer sciences/human sciences,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,930,,Communication,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,940,,Architecture,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,950,,Neuroscience,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2010,2010,980,,Multidisciplinary/interdisciplinary studies,"NSF 13-314, 2010 GSS Code List, PDF pp. 260-267",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13314/pdf/nsf13314.pdf
+list_2011,2011,101,,Aerospace engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,102,,Agricultural engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,103,,Biomedical engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,104,,Chemical engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,105,,Civil engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,106,,Electrical engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,107,,"Engineering science, mechanics and physics","NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,108,,Industrial and manufacturing engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,109,,Mechanical engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,110,,Metallurgical and materials engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,111,,Mining engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,112,,Nuclear engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,113,,Petroleum engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,114,,Engineering nec,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,115,,Biological and biosystems engineering,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,116,,Nanotechnology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,201,,Astronomy and astrophysics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,202,,Chemistry,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,203,,Physics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,204,,Physical sciences nec,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,205,,Materials sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,301,,Atmospheric sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,302,,Geosciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,303,,Ocean sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,304,,"Earth, atmospheric, and ocean sciences nec","NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,401,,Computer science,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,402,,Mathematics and applied mathematics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,403,,Statistics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,501,,Agricultural sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,601,,Anatomy,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,602,,Biochemistry,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,603,,Biology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,604,,Biometry and epidemiology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,605,,Biophysics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,606,,Botany and plant biology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,607,,Cell and molecular biology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,608,,Ecology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,609,,Entomology and parasitology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,610,,Genetics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,611,,"Microbiology, immunology, and virology","NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,612,,Nutrition,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,613,,Pathology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,614,,Pharmacology and toxicology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,615,,Physiology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,616,,Zoology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,617,,Biosciences nec,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,701,,Anesthesiology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,702,,Cardiovascular science,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,703,,Oncology and cancer research,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,704,,Endocrinology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,705,,Gastroenterology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,706,,Hematology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,707,,Neurology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,708,,Obstetrics and gynecology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,709,,Ophthalmology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,710,,Otorhinolaryngology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,711,,Pediatrics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,712,,Preventive medicine and community health,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,713,,Psychiatry,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,714,,Pulmonary disease,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,715,,Radiology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,716,,Surgery,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,717,,Clinical medicine nec,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,718,,Dental sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,719,,Nursing science,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,720,,Pharmaceutical sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,721,,Veterinary sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,722,,Health-related nec,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,723,,Communication disorders sciences,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,801,,"Psychology, general","NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,802,,"Psychology, except clinical","NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,803,,Clinical psychology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,901,,Agricultural economics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,902,,Anthropology (cultural and social),"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,903,,Economics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,904,,Geography,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,905,,History and philosophy of science (combined program),"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,906,,Linguistics,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,907,,Political science and government,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,908,,Sociology,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,909,,Sociology and anthropology (combined program),"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,910,,Social sciences nec,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,911,,Criminal justice - safety studies,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,912,,International relations and national security studies,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,913,,Public administration,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,914,,Public policy analysis,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,920,,"Family and consumer sciences, and human sciences","NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,930,,Communication,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,940,,Architecture,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,950,,Neurobiology and neuroscience,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+list_2011,2011,980,,Multidisciplinary and interdisciplinary studies,"NSF 13-331, 2011 GSS Code List, PDF pp. 250-258",https://wayback.archive-it.org/5902/2018/https://www.nsf.gov/statistics/nsf13331/pdf/nsf13331.pdf
+table_2016,2016,101,Engineering,Aerospace engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,102,Engineering,Agricultural engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,103,Engineering,Biomedical engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,104,Engineering,Chemical engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,105,Engineering,Civil engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,106,Engineering,Electrical engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,107,Engineering,"Engineering science, mechanics and physics","GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,108,Engineering,Industrial and manufacturing engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,109,Engineering,Mechanical engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,110,Engineering,Metallurgical and materials engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,111,Engineering,Mining engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,112,Engineering,Nuclear engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,113,Engineering,Petroleum engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,114,Engineering,Engineering nec,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,115,Engineering,Biological and biosystems engineering,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,116,Multidisciplinary and interdisciplinary studies,Nanotechnology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,201,Physical sciences,Astronomy and astrophysics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,202,Physical sciences,Chemistry,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,203,Physical sciences,Physics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,204,Physical sciences,Physical sciences nec,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,205,Engineering,Materials sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,301,"Earth, atmospheric, and ocean sciences",Atmospheric sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,302,"Earth, atmospheric, and ocean sciences",Geosciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,303,"Earth, atmospheric, and ocean sciences",Ocean sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,304,"Earth, atmospheric, and ocean sciences","Earth, atmospheric, and ocean sciences nec","GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,401,Computer sciences,Computer science,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,402,Mathematics and statistics,Mathematics and applied mathematics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,403,Mathematics and statistics,Statistics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,501,Agricultural sciences,Agricultural sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,601,Biological sciences,Anatomy,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,602,Biological sciences,Biochemistry,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,603,Biological sciences,Biology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,604,Biological sciences,Biometry and epidemiology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,605,Biological sciences,Biophysics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,606,Biological sciences,Botany and plant biology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,607,Biological sciences,Cell and molecular biology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,608,Biological sciences,Ecology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,609,Biological sciences,Entomology and parasitology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,610,Biological sciences,Genetics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,611,Biological sciences,"Microbiology, immunology, and virology","GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,612,Biological sciences,Nutrition,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,613,Biological sciences,Pathology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,614,Biological sciences,Pharmacology and toxicology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,615,Biological sciences,Physiology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,616,Biological sciences,Zoology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,617,Biological sciences,Biosciences nec,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,701,Health,Anesthesiology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,702,Health,Cardiovascular science,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,703,Health,Oncology and cancer research,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,704,Health,Endocrinology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,705,Health,Gastroenterology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,706,Health,Hematology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,707,Health,Neurology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,708,Health,Obstetrics and gynecology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,709,Health,Ophthalmology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,710,Health,Otorhinolaryngology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,711,Health,Pediatrics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,712,Health,Preventive medicine and community health,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,713,Health,Psychiatry,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,714,Health,Pulmonary disease,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,715,Health,Radiology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,716,Health,Surgery,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,717,Health,Clinical medicine nec,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,718,Health,Dental sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,719,Health,Nursing science,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,720,Health,Pharmaceutical sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,721,Health,Veterinary sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,722,Health,Health-related nec,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,723,Health,Communication disorders sciences,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,801,Psychology,"Psychology, general","GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,802,Psychology,"Psychology, except clinical","GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,803,Psychology,Clinical psychology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,901,Social sciences,Agricultural economics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,902,Social sciences,Anthropology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,903,Social sciences,Economics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,904,Social sciences,Geography,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,905,Social sciences,History and philosophy of science (combined program),"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,906,Social sciences,Linguistics,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,907,Social sciences,Political science and government,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,908,Social sciences,Sociology,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,909,Social sciences,Sociology and anthropology (combined program),"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,910,Social sciences,Social sciences nec,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,911,Social sciences,Criminal justice - safety studies,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,912,Social sciences,International relations and national security studies,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,913,Social sciences,Public administration,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,914,Social sciences,Public policy analysis,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,920,Family and consumer sciences and human sciences,"Family and consumer sciences, and human sciences","GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,930,Communication,Communication,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,940,Engineering,Architecture,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,950,Neurobiology and neuroscience,Neurobiology and neuroscience,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2016,2016,980,Multidisciplinary and interdisciplinary studies,Multidisciplinary and interdisciplinary studies,"GSS 2016, Table A-17",https://wayback.archive-it.org/5902/20240828212450/https://ncsesdata.nsf.gov/gradpostdoc/2016/html/GSS2016_TTA_17.html
+table_2017,2017,101,Engineering,"Aerospace, aeronautical, and astronautical engineering","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,102,Engineering,Agricultural engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,103,Engineering,Bioengineering and biomedical engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,104,Engineering,Chemical engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,105,Engineering,Civil engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,106,Engineering,"Electrical, electronics, and communications engineering","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,107,Engineering,"Engineering mechanics, physics, and science","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,108,Engineering,Industrial and manufacturing engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,109,Engineering,Mechanical engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,110,Engineering,Metallurgical and materials engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,111,Engineering,Mining and mineral engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,112,Engineering,Nuclear engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,113,Engineering,Petroleum engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,114,Engineering,Engineering nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,115,Engineering,Biological and biosystems engineering,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,116,Multidisciplinary and interdisciplinary studies,Nanotechnology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,201,Physical sciences,Astronomy and astrophysics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,202,Physical sciences,Chemistry,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,203,Physical sciences,Physics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,204,Physical sciences,Physical sciences nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,205,Engineering,Materials sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,301,"Earth, atmospheric, and ocean sciences",Atmospheric sciences and meteorology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,302,"Earth, atmospheric, and ocean sciences",Geological and earth sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,303,"Earth, atmospheric, and ocean sciences",Ocean and marine sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,304,"Earth, atmospheric, and ocean sciences","Geoscience, atmospheric, and ocean sciences nec","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,402,Mathematics and statistics,Mathematics and applied mathematics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,403,Mathematics and statistics,Statistics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,410,Computer sciences,Computer science,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,411,Computer sciences,"Computer and information sciences, general","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,412,Computer sciences,Computer and information sciences nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,501,Agricultural sciences,Agricultural sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,510,Agricultural sciences,Environmental science and studies,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,511,Agricultural sciences,"Forestry, natural resources, and conservation","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,602,Biological sciences,Biochemistry,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,603,Biological sciences,Biology and biological sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,605,Biological sciences,Biophysics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,606,Biological sciences,Botany and plant biology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,610,Biological sciences,Genetics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,611,Biological sciences,Microbiological sciences and immunology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,612,Biological sciences,Nutrition science,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,613,Biological sciences,Pathology and experimental pathology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,614,Biological sciences,Pharmacology and toxicology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,615,Biological sciences,Physiology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,616,Biological sciences,Zoology and animal biology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,617,Biological sciences,Biological and biomedical sciences nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,618,Biological sciences,Biostatistics and bioinformatics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,619,Biological sciences,"Cell, cellular biology, and anatomical sciences","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,620,Biological sciences,Ecology and population biology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,621,Biological sciences,Epidemiology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,622,Biological sciences,Molecular biology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,623,Biological sciences,Biomedical sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,624,Biological sciences,Biotechnology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,701,Clinical medicine,Anesthesiology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,702,Clinical medicine,Cardiology and cardiovascular disease,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,703,Clinical medicine,Oncology and cancer research,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,704,Clinical medicine,"Endocrinology, diabetes, and metabolism","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,705,Clinical medicine,Gastroenterology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,706,Clinical medicine,Hematology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,707,Clinical medicine,Neurology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,708,Clinical medicine,Obstetrics and gynecology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,709,Clinical medicine,Ophthalmology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,710,Clinical medicine,Otorhinolaryngology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,711,Clinical medicine,Pediatrics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,712,Clinical medicine,Public health,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,713,Clinical medicine,Psychiatry,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,714,Clinical medicine,Pulmonary disease,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,715,Clinical medicine,Radiological sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,716,Clinical medicine,Surgery,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,717,Clinical medicine,Clinical medicine nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,718,Other health,Dental sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,719,Other health,Nursing and nursing science,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,720,Other health,Pharmaceutical sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,721,Other health,Veterinary biomedical and clinical sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,722,Other health,Health-related nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,723,Other health,Communication disorders sciences,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,801,Psychology,"Psychology, general","GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,803,Psychology,Clinical psychology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,804,Psychology,Counseling and applied psychology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,805,Psychology,Research and experimental psychology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,901,Social sciences,Agricultural economics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,902,Social sciences,Anthropology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,903,Social sciences,Economics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,904,Social sciences,Geography and cartography,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,905,Social sciences,History and philosophy of science (combined program),"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,906,Social sciences,Linguistics,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,907,Social sciences,Political science and government,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,908,Social sciences,Sociology,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,910,Social sciences,Social sciences nec,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,911,Social sciences,Criminal justice - safety studies,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,912,Social sciences,International relations and national security studies,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,913,Social sciences,Public administration,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,914,Social sciences,Public policy analysis,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,915,Family and consumer sciences and human sciences,Human development,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,930,Communication,Communication,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,940,Engineering,Architecture,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,950,Neurobiology and neuroscience,Neurobiology and neuroscience,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2017,2017,980,Multidisciplinary and interdisciplinary studies,Multidisciplinary and interdisciplinary studies,"GSS 2017, Table A-1 (broad field is the 2016 one)",https://wayback.archive-it.org/5902/20240828214234/https://ncsesdata.nsf.gov/gradpostdoc/2017/html/gss17-dt-taba001.html
+table_2019,2019,101,,"Aerospace, aeronautical, and astronautical engineering","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,102,,Agricultural engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,103,,Bioengineering and biomedical engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,104,,Chemical engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,105,,Civil engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,106,,"Electrical, electronics, and communications engineering","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,107,,"Engineering mechanics, physics, and science","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,108,,Industrial and manufacturing engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,109,,Mechanical engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,110,,Metallurgical and materials engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,111,,Mining engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,112,,Nuclear engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,113,,Petroleum engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,114,,Engineering nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,115,,Biological and biosystems engineering,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,116,,Nanotechnology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,201,,Astronomy and astrophysics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,202,,Chemistry,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,203,,Physics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,204,,Physical sciences nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,205,,Materials sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,301,,Atmospheric sciences and meteorology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,302,,Geological and earth sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,303,,Ocean and marine sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,304,,"Geoscience, atmospheric, and ocean sciences nec","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,402,,Mathematics and applied mathematics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,403,,Statistics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,410,,Computer science,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,411,,Computer and information science,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,412,,Computer and information science nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,501,,Agricultural sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,510,,Environmental science and studies,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,511,,"Forestry, natural resources and conservation","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,602,,Biochemistry,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,603,,Biology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,605,,Biophysics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,606,,Botany and plant biology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,610,,Genetics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,611,,Microbiological sciences and immunology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,612,,Nutrition science,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,613,,Pathology and experimental pathology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,614,,Pharmacology and toxicology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,615,,Physiology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,616,,Zoology and animal biology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,617,,Biological and biomedical sciences nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,618,,Biostatistics and bioinformatics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,619,,"Cell, cellular biology, and anatomical sciences","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,620,,Ecology and population biology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,621,,Epidemiology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,622,,Molecular biology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,623,,Biomedical sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,624,,Biotechnology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,701,,Anesthesiology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,702,,Cardiology and cardiovascular disease,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,703,,Oncology and cancer research,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,704,,"Endocrinology, diabetes, and metabolism","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,705,,Gastroenterology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,706,,Hematology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,707,,Neurology and neurosurgery,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,708,,Obstetrics and gynecology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,709,,Ophthalmology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,710,,Otorhinolaryngology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,711,,Pediatrics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,712,,Public health,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,713,,Psychiatry,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,714,,Pulmonary disease,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,715,,Radiological sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,716,,Surgery,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,717,,Clinical medicine nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,718,,Dental sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,719,,Nursing science,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,720,,Pharmaceutical sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,721,,Veterinary biomedical and clinical sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,722,,Other health nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,723,,Communication disorders sciences,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,724,,Kinesiology and exercise science,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,801,,"Psychology, general","NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,803,,Clinical psychology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,804,,Counseling and applied psychology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,805,,Research and experimental psychology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,901,,Agricultural economics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,902,,Anthropology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,903,,Economics (except agricultural),"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,904,,Geography and cartography,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,905,,History and philosophy of science and technology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,906,,Linguistics,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,907,,Political science and government,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,908,,Sociology,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,910,,Social sciences nec,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,911,,Criminal justice and safety studies,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,912,,International relations and national security studies,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,914,,Public policy analysis,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,915,,Human development,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,950,,Neurobiology and neuroscience,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2019,2019,980,,Multidisciplinary and interdisciplinary studies,"NSF 22-319, Table A-18b (2019 columns)",https://ncses.nsf.gov/pubs/nsf22319/table/A-18b
+table_2020,2020,101,"Aerospace, aeronautical, and astronautical engineering","Aerospace, aeronautical, and astronautical engineering","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,102,"Engineering, other",Agricultural engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,104,"Chemical, petroleum, and chemical-related engineering",Chemical engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,105,"Civil, environmental, transportation and related engineering fields",Civil engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,106,"Electrical, electronics, communications and computer engineering","Electrical, electronics, and communications engineering","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,107,"Engineering, other","Engineering mechanics, physics, and science","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,108,"Industrial, manufacturing, systems engineering and operations research",Industrial and manufacturing engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,109,Mechanical engineering,Mechanical engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,112,"Engineering, other",Nuclear engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,113,"Chemical, petroleum, and chemical-related engineering",Petroleum engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,117,"Civil, environmental, transportation and related engineering fields","Architectural, environmental, construction and surveying engineering","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,118,"Electrical, electronics, communications and computer engineering",Computer engineering,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,119,"Industrial, manufacturing, systems engineering and operations research",Systems engineering and operations research,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,120,"Biological, biomedical, and biosystems engineering","Biological, biomedical, and biosystems engineering","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,121,"Metallurgical, mining, materials and related engineering fields","Metallurgical, mining, materials and related engineering fields","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,122,"Engineering, other","Engineering, other","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,201,Physical sciences,Astronomy and astrophysics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,202,Physical sciences,Chemistry,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,203,Physical sciences,Physics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,204,Physical sciences,Physical sciences nec,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,205,Physical sciences,Materials sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,301,"Geoscience, atmospheric, and ocean sciences",Atmospheric sciences and meteorology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,302,"Geoscience, atmospheric, and ocean sciences",Geological and earth sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,303,"Geoscience, atmospheric, and ocean sciences",Ocean and marine sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,304,"Geoscience, atmospheric, and ocean sciences","Geoscience, atmospheric, and ocean sciences nec","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,403,Mathematics and statistics,Statistics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,404,Mathematics and statistics,Applied mathematics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,405,Mathematics and statistics,Mathematics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,410,Computer and information sciences,Computer science,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,411,Computer and information sciences,Computer and information science,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,412,Computer and information sciences,Computer and information science nec,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,413,Computer and information sciences,Computer and information systems security,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,414,Computer and information sciences,Information technology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,415,Computer and information sciences,Information science and studies,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,416,Computer and information sciences,"Artificial intelligence, informatics and computer and information science topics","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,501,Agricultural and veterinary sciences,Agricultural sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,502,Agricultural and veterinary sciences,Veterinary biomedical and clinical sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,510,Natural resources and conservation,Environmental science and studies,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,511,Natural resources and conservation,"Forestry, natural resources and conservation","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,602,Biological and biomedical sciences,Biochemistry,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,603,Biological and biomedical sciences,Biology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,605,Biological and biomedical sciences,Biophysics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,606,Biological and biomedical sciences,Botany and plant biology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,610,Biological and biomedical sciences,Genetics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,611,Biological and biomedical sciences,Microbiological sciences and immunology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,612,Biological and biomedical sciences,Nutrition science,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,613,Biological and biomedical sciences,Pathology and experimental pathology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,614,Biological and biomedical sciences,Pharmacology and toxicology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,615,Biological and biomedical sciences,Physiology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,616,Biological and biomedical sciences,Zoology and animal biology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,617,Biological and biomedical sciences,Biological and biomedical sciences nec,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,618,Biological and biomedical sciences,Biostatistics and bioinformatics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,619,Biological and biomedical sciences,"Cell, cellular biology, and anatomical sciences","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,620,Biological and biomedical sciences,Ecology and population biology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,621,Biological and biomedical sciences,Epidemiology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,622,Biological and biomedical sciences,Molecular biology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,623,Biological and biomedical sciences,Biomedical sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,624,Biological and biomedical sciences,Biotechnology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,626,Biological and biomedical sciences,Neurobiology and neuroscience,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,701,Clinical medicine,Anesthesiology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,702,Clinical medicine,Cardiology and cardiovascular disease,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,703,Clinical medicine,Oncology and cancer research,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,704,Clinical medicine,"Endocrinology, diabetes, and metabolism","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,705,Clinical medicine,Gastroenterology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,706,Clinical medicine,Hematology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,707,Clinical medicine,Neurology and neurosurgery,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,708,Clinical medicine,Obstetrics and gynecology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,709,Clinical medicine,Ophthalmology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,710,Clinical medicine,Otorhinolaryngology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,711,Clinical medicine,Pediatrics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,712,Clinical medicine,Public health,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,713,Clinical medicine,Psychiatry,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,714,Clinical medicine,Pulmonary disease,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,715,Clinical medicine,Radiological sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,716,Clinical medicine,Surgery,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,717,Clinical medicine,Clinical medicine nec,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,718,Other health,Dental sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,719,Other health,Nursing science,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,720,Other health,Pharmaceutical sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,722,Other health,Health-related nec,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,723,Other health,Communication disorders sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,724,Other health,Kinesiology and exercise science,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,729,Clinical medicine,Medical clinical sciences and clinical and medical laboratory sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,801,Psychology,"Psychology, general","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,803,Psychology,Clinical psychology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,804,Psychology,Applied psychology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,805,Psychology,Research and experimental psychology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,806,Psychology,Counseling psychology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,815,Psychology,Human development,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,901,Social sciences,Agricultural and natural resource economics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,902,Social sciences,Anthropology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,903,Social sciences,Economics (except agricultural and natural resource),"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,904,Social sciences,Geography and cartography,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,906,Social sciences,Linguistics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,907,Social sciences,Political science and government,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,908,Social sciences,Sociology and population studies,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,911,Social sciences,Criminal justice and safety studies,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,912,Social sciences,International relations and national security studies,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,914,Social sciences,Public policy analysis,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,916,Social sciences,"Area, ethnic, cultural, gender, and group studies","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,917,Social sciences,Criminology,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,918,Social sciences,Urban studies and affairs,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,919,Social sciences,"Social sciences, other","NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,980,Multidisciplinary and interdisciplinary studies,Multidisciplinary and interdisciplinary studies nec,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,981,Multidisciplinary and interdisciplinary studies,Computational science,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,982,Multidisciplinary and interdisciplinary studies,Biological and physical sciences,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,983,Multidisciplinary and interdisciplinary studies,International and global studies,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+table_2020,2020,984,Multidisciplinary and interdisciplinary studies,Data science and data analytics,"NSF 22-319, Table A-17",https://ncses.nsf.gov/pubs/nsf22319/table/A-17
+guide_2025,2025,101,"Aerospace, Aeronautical, and Astronautical Engineering","Aerospace, aeronautical, and astronautical engineering","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,102,Other Engineering,Agricultural engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,104,"Chemical, Petroleum, and Chemical-Related Engineering",Chemical engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,105,"Civil, Environmental, Transportation, and Related Engineering Fields",Civil engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,106,"Electrical, Electronics, Communications, and Computer Engineering","Electrical, electronics, and communications engineering","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,107,Other Engineering,"Engineering mechanics, physics, and science","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,108,"Industrial, Manufacturing, Systems Engineering, and Operations Research",Industrial and manufacturing engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,109,Mechanical Engineering,Mechanical engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,112,Other Engineering,Nuclear engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,113,"Chemical, Petroleum, and Chemical-Related Engineering",Petroleum engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,117,"Civil, Environmental, Transportation, and Related Engineering Fields","Architectural, environmental, construction and surveying engineering","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,118,"Electrical, Electronics, Communications, and Computer Engineering",Computer engineering,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,119,"Industrial, Manufacturing, Systems Engineering, and Operations Research",Systems engineering and operations research,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,120,"Biological, Biomedical, and Biosystems Engineering","Biological, biomedical, and biosystems engineering","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,121,"Metallurgical, Mining, Materials, and Related Engineering Fields","Metallurgical, mining, materials and related engineering fields","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,122,Other Engineering,"Engineering, other","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,201,Physical Sciences,Astronomy and astrophysics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,202,Physical Sciences,Chemistry,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,203,Physical Sciences,Physics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,204,Physical Sciences,Physical sciences nec,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,205,Physical Sciences,Materials sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,301,"Geosciences, Atmospheric Sciences, and Ocean Sciences",Atmospheric sciences and meteorology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,302,"Geosciences, Atmospheric Sciences, and Ocean Sciences",Geological and earth sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,303,"Geosciences, Atmospheric Sciences, and Ocean Sciences",Ocean and marine sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,304,"Geosciences, Atmospheric Sciences, and Ocean Sciences","Geosciences, atmospheric, and ocean sciences nec","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,403,Mathematics and Statistics,Statistics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,404,Mathematics and Statistics,Applied mathematics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,405,Mathematics and Statistics,Mathematics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,410,Computer and Information Sciences,Computer science,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,411,Computer and Information Sciences,"Computer and information sciences, general","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,412,Computer and Information Sciences,Computer and information sciences nec,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,413,Computer and Information Sciences,Computer and information systems security,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,414,Computer and Information Sciences,Information technology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,415,Computer and Information Sciences,Information science and studies,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,416,Computer and Information Sciences,"Super Intelligence, informatics, and computer and information science topics","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,501,Agricultural and Veterinary Sciences,Agricultural sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,502,Agricultural and Veterinary Sciences,Veterinary biomedical and clinical sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,510,Natural Resources and Conservation,Environmental science and studies,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,511,Natural Resources and Conservation,"Forestry, natural resources and conservation","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,602,Biological and Biomedical Sciences,Biochemistry,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,603,Biological and Biomedical Sciences,Biology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,605,Biological and Biomedical Sciences,Biophysics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,606,Biological and Biomedical Sciences,Botany and plant biology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,610,Biological and Biomedical Sciences,Genetics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,611,Biological and Biomedical Sciences,Microbiological sciences and immunology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,612,Biological and Biomedical Sciences,Nutrition science,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,613,Biological and Biomedical Sciences,Pathology and experimental pathology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,614,Biological and Biomedical Sciences,Pharmacology and toxicology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,615,Biological and Biomedical Sciences,Physiology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,616,Biological and Biomedical Sciences,Zoology and animal biology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,617,Biological and Biomedical Sciences,Biological and biomedical sciences nec,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,618,Biological and Biomedical Sciences,Biostatistics and bioinformatics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,619,Biological and Biomedical Sciences,"Cell, cellular biology, and anatomical sciences","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,620,Biological and Biomedical Sciences,Ecology and population biology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,621,Biological and Biomedical Sciences,Epidemiology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,622,Biological and Biomedical Sciences,Molecular biology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,623,Biological and Biomedical Sciences,Biomedical sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,624,Biological and Biomedical Sciences,Biotechnology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,626,Biological and Biomedical Sciences,Neurobiology and neuroscience,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,701,Clinical Medicine,Anesthesiology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,702,Clinical Medicine,Cardiology and cardiovascular disease,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,703,Clinical Medicine,Oncology and cancer research,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,704,Clinical Medicine,"Endocrinology, diabetes, and metabolism","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,705,Clinical Medicine,Gastroenterology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,706,Clinical Medicine,Hematology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,707,Clinical Medicine,Neurology and neurosurgery,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,708,Clinical Medicine,Obstetrics and gynecology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,709,Clinical Medicine,Ophthalmology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,710,Clinical Medicine,Otorhinolaryngology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,711,Clinical Medicine,Pediatrics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,712,Clinical Medicine,Public health,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,713,Clinical Medicine,Psychiatry,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,714,Clinical Medicine,Pulmonary disease,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,715,Clinical Medicine,Radiological sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,716,Clinical Medicine,Surgery,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,717,Clinical Medicine,Clinical medicine nec,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,718,Other Health,Dental sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,719,Other Health,Nursing science,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,720,Other Health,Pharmaceutical sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,722,Other Health,Health-related nec,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,723,Other Health,Communication disorders sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,724,Other Health,Kinesiology and exercise science,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,729,Clinical Medicine,Medical clinical sciences and clinical and medical laboratory sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,801,Psychology,"Psychology, general","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,803,Psychology,Clinical psychology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,804,Psychology,Applied psychology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,805,Psychology,Research and experimental psychology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,806,Psychology,Counseling psychology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,815,Psychology,Human development,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,901,Social Sciences,Agricultural and natural resource economics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,902,Social Sciences,Anthropology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,903,Social Sciences,Economics (except agricultural and natural resource),"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,904,Social Sciences,Geography and cartography,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,906,Social Sciences,Linguistics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,907,Social Sciences,Political science and government,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,908,Social Sciences,Sociology and population studies,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,911,Social Sciences,Criminal justice and safety studies,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,912,Social Sciences,International relations and national security studies,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,914,Social Sciences,Public policy analysis,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,916,Social Sciences,"Area, ethnic, culture, gender, and group studies","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,917,Social Sciences,Criminology,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,918,Social Sciences,Urban studies and affairs,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,919,Social Sciences,"Social sciences, other","2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,980,Multidisciplinary and Interdisciplinary Studies,Multidisciplinary and interdisciplinary sciences nec,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,981,Multidisciplinary and Interdisciplinary Studies,Computational science,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,982,Multidisciplinary and Interdisciplinary Studies,Biological and physical sciences,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,983,Multidisciplinary and Interdisciplinary Studies,International and global studies,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip
+guide_2025,2025,984,Multidisciplinary and Interdisciplinary Studies,Data science and data analytics,"2025 GSS User Guide, gss_code list, pp. 11-14",https://ncses.nsf.gov/826/assets/0/files/graduate_students_postdocs_2025.zip

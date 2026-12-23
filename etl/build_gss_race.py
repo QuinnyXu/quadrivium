@@ -1,26 +1,35 @@
 """etl/build_gss_race.py — HD 4.3 GSS Race (enrollment/demographic) panel.
 
 Builds ``data/harmonized/gss_race.parquet``: long-format graduate-student
-enrollment by enrollment-status × degree × gender × race, FY1972–2024,
+enrollment by enrollment-status × degree × gender × race, FY1972–2025,
 native-UNITID-keyed. Wide → long via ``crosswalks/gss/race_column_map.csv``.
 
 Same conventions as ``gss_support`` (HD 4.2): non-zero grain (omitted cell =
-structural zero); field names deferred (``gss_code`` raw, ``field_coarse/fine``
-NULL pending the field-code crosswalk). Deterministic ORDER BY before COPY.
+structural zero); field names from
+``crosswalks/gss/field_code_map.csv``, by code and period. Deterministic ORDER BY before COPY.
 
     uv run python etl/build_gss_race.py
 """
 from __future__ import annotations
-import csv, glob, os, re
+import csv, glob, os, re, sys
 from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from etl.acquire_gss import (  # noqa: E402
+    ESTIMATE_NAMES, ESTIMATE_YEARS, RECORD_COUNTS)
+
+# Rows NCSES estimated for institutions it did not sample in 1984-87.
+N_ESTIMATED = 4_326
+
 CSV_GLOB = str(ROOT / "data" / "raw" / "gss" / "csv" / "gss*_race.csv")
 XWALK = ROOT / "crosswalks" / "gss" / "race_column_map.csv"
 OUT = ROOT / "data" / "harmonized" / "gss_race.parquet"
 ID_MAP = {
     "UNITID": "unitid", "Institution_Name": "institution_name",
+    "institution_id": "gss_institution_id",
     "school_id": "gss_school_id", "gss_code": "gss_code", "hdg_code": "hdg_code",
     "institution_state": "state", "hbcu_flag": "hbcu_flag", "land_grant_flag": "land_grant_flag",
 }
@@ -44,14 +53,18 @@ def build_year(con, path, xcols):
     con.execute(f"""INSERT INTO panel
         SELECT {sel_ids},
           fc.fc AS field_coarse, fc.ff AS field_fine,
+          fc.fb AS field_broad, fc.nb AS field_name_basis,
           {year} AS year, '{era}' AS era,
           x.enrollment_status, x.degree_level, x.gender, x.race,
           CAST(ROUND(CAST(l.value AS DOUBLE)) AS BIGINT) AS value,
-          'headcount' AS unit, 'count' AS value_type, 'reported' AS quality_flag,
+          'headcount' AS unit, 'count' AS value_type,
+          CASE WHEN l."Institution_Name" IN {ESTIMATE_NAMES} THEN 'estimated'
+               ELSE 'reported' END AS quality_flag,
           'Race' AS source_sheet, '{os.path.basename(path)}' AS source_file,
           CAST(NULL AS VARCHAR) AS notes
         FROM long_y l JOIN xwalk x USING (source_column)
-        LEFT JOIN fcmap fc ON l."gss_code" = fc.gss_code""")
+        LEFT JOIN fcmap fc ON l."gss_code" = fc.gss_code
+          AND {year} BETWEEN fc.y0 AND fc.y1""")
     return con.execute("SELECT COUNT(*) FROM long_y").fetchone()[0]
 
 
@@ -60,20 +73,40 @@ def main() -> int:
     con.execute(f"CREATE OR REPLACE TABLE xwalk AS SELECT * FROM "
                 f"read_csv('{XWALK.as_posix()}', header=true, all_varchar=true)")
     xcols = {r[0] for r in con.execute("SELECT source_column FROM xwalk").fetchall()}
+    # One row per code and period: the join below must use the year as well.
     con.execute(f"CREATE OR REPLACE TABLE fcmap AS SELECT gss_code, "
-                f"NULLIF(field_coarse,'') fc, NULLIF(field_fine,'') ff FROM "
+                f"CAST(first_year AS INT) y0, CAST(last_year AS INT) y1, "
+                f"field_coarse fc, field_fine ff, field_broad fb, field_name_basis nb FROM "
                 f"read_csv('{(ROOT / 'crosswalks' / 'gss' / 'field_code_map.csv').as_posix()}', "
                 f"header=true, all_varchar=true)")
     con.execute("""CREATE TABLE panel (
-        unitid VARCHAR, institution_name VARCHAR, gss_school_id VARCHAR, gss_code VARCHAR,
+        unitid VARCHAR, institution_name VARCHAR, gss_institution_id VARCHAR, gss_school_id VARCHAR, gss_code VARCHAR,
         hdg_code VARCHAR, state VARCHAR, hbcu_flag VARCHAR, land_grant_flag VARCHAR,
-        field_coarse VARCHAR, field_fine VARCHAR, year BIGINT, era VARCHAR,
+        field_coarse VARCHAR, field_fine VARCHAR,
+          field_broad VARCHAR, field_name_basis VARCHAR, year BIGINT, era VARCHAR,
         enrollment_status VARCHAR, degree_level VARCHAR, gender VARCHAR, race VARCHAR,
         value BIGINT, unit VARCHAR, value_type VARCHAR, quality_flag VARCHAR,
         source_sheet VARCHAR, source_file VARCHAR, notes VARCHAR)""")
     total = 0
     for f in sorted(glob.glob(CSV_GLOB)):
         total += build_year(con, f, xcols)
+    # A year that was never converted, or a repeated row, passes every total
+    # check it happens not to touch. Stop on either.
+    years = {r[0] for r in con.execute("SELECT DISTINCT year FROM panel").fetchall()}
+    if years != set(RECORD_COUNTS):
+        raise RuntimeError(f"years missing or unexpected: {sorted(years ^ set(RECORD_COUNTS))}")
+    dups = con.execute(f"""SELECT COUNT(*) FROM (SELECT 1 FROM panel
+        GROUP BY year, gss_school_id, gss_code, enrollment_status, degree_level, gender, race HAVING COUNT(*) > 1)""").fetchone()[0]
+    unnamed = con.execute("SELECT COUNT(*) FROM panel WHERE field_fine IS NULL "
+                          "OR field_broad IS NULL OR field_name_basis IS NULL").fetchone()[0]
+    if unnamed:
+        raise RuntimeError(f"{unnamed} rows without a field name")
+    est = con.execute("SELECT COUNT(*), MIN(year), MAX(year) FROM panel "
+                      "WHERE quality_flag = 'estimated'").fetchone()
+    if est != (N_ESTIMATED, *ESTIMATE_YEARS):
+        raise RuntimeError(f"estimated rows changed: {est}")
+    if dups:
+        raise RuntimeError(f"{dups} duplicated keys at the declared grain")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     con.execute(f"""COPY (SELECT * FROM panel
         ORDER BY unitid, gss_school_id, year, gss_code, hdg_code, enrollment_status,

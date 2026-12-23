@@ -121,7 +121,7 @@ def main() -> int:
       "(a separate institution type carrying the `na_ffrdc` sentinel by design) "
       "in the denominator. On the **join universe** (academic + consortium, "
       "FFRDC excluded — consistent with (b)/(c)), early-era coverage is "
-      "**~92–97%**, not 65%, and there is no 1998/99 cliff. The FFRDC reporting "
+      "**90.1–96.8%**, not 65%, and there is no 1998/99 cliff. The FFRDC reporting "
       "boundary is real but belongs to the FFRDC universe (§3 below), not the "
       "higher-ed join. Caught by independent recompute; logged as a calibration "
       "finding in `seeds/overrides.md`.")
@@ -133,8 +133,18 @@ def main() -> int:
     for fy, n, rm, d, dm in cov:
         a(f"| {fy} | {n:,} | {rm/n:.1%} | {d:,.0f} | {dm/d:.1%} |")
     a("")
-    a("Coverage is a flat **~92–97% dollars** across all 53 years. Row-level "
-      "coverage is similarly flat (~92–97%). No early-era collapse.")
+    def span(vals):
+        return f"{min(vals):.1%}"[:-1] + f"–{max(vals):.1%}"
+    d_early = span([dm / d for fy, n, rm, d, dm in cov if fy <= 2015])
+    d_late = span([dm / d for fy, n, rm, d, dm in cov if fy >= 2016])
+    r_all = span([rm / n for fy, n, rm, d, dm in cov])
+    a(f"Dollar coverage is **{d_early} through FY2015** and **{d_late} from "
+      f"FY2016**. Row-level coverage is {r_all}. No early-era collapse.")
+    a("")
+    a("**FY2023 and FY2024.** NCSES removed the three UnitIDs of the University "
+      "of Nebraska's Lincoln campus, Medical Center and Central Administration "
+      "from FY2023, after they began reporting as one record. That lowered FY2023 "
+      "from 90.2% in the previous export. See `identity_spine_match_rate.md`.")
     a("")
     a("## 2. The genuine join-universe steps (decomposed, four-driver template)")
     a("")
