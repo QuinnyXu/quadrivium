@@ -57,6 +57,17 @@ mirroring the FY24 Guide and Table-26 PDFs). Source URL pattern:
 | `8b967a91d4a4c48bc96094651c2bd9095d88b473dc768cccbf7b617ffe0994ef` | 493,443 | `nsf24326-tab012.pdf` | Federal S&E Support Table 12 — FY2022 (NSF 24-326) audit sibling |
 | `762e9a8e9f7f790c467009735cd99fbc5217d8b349b08fba4a1c161031d9fb9d` | 513,299 | `nsf25339-tab012.pdf` | Federal S&E Support Table 12 — FY2023 (NSF 25-339) audit sibling; == HD 3.1 §7 gate slice |
 
+## Staged files — `data/reference/fedsupport/` (Federal S&E Support FY 2024 anchor)
+
+Downloaded 2026-12-23 from
+`https://ncses.nsf.gov/pubs/nsf26320/assets/data-tables/tables/nsf26320-tab012.xlsx`.
+Read-once anchor for `etl/spikes/fedsupport_fy2024_anchor_verify.py`; never
+loaded by the build.
+
+| SHA-256 | Bytes | File | Description |
+|---------|-------|------|-------------|
+| `bdef19d6c4f54d48ca87bbfb1b155149157ebe343192dd200104b655353b3440` | 80,171 | `nsf26320-tab012.xlsx` | Table 12 — federal obligations for S&E to universities and colleges, by state, institution and type of activity: FY 2024 (NSF 26-320) |
+
 ## Staged files — `data/reference/dst-table-builder/`
 
 Table Builder CSV snapshots + per-spot-year YAML query sidecars per

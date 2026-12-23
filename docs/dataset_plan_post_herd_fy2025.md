@@ -118,6 +118,8 @@ Expected effect, computed from the v4.1.0 parquets:
 
 *Corrected 2026-12-22: the GSS row first read 91.9% and 97.1%, which counted first-year full-time students twice.*
 
+*Later rates: NCSES's FY 2024 release lowered the FY 2023 figures. Current rates are in `validation/reports/fedsupport/identity_spine_match_rate.md`.*
+
 **Rules**
 
 - Add columns such as `resolved_unitid`, `resolution_method` and `decision_rationale` to the shared spine. Names are the team's choice.

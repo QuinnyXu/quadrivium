@@ -21,7 +21,7 @@ Emits two harmonized parquets:
       expenditure; S&E-support is the documented superset (d).
 
 Validation (b): per-year higher-ed (academic+consortium) totals reconcile to
-the published Table 12 grand-total anchors (FY2020–FY2023 exact). The 53-year
+the published Table 12 grand-total anchors (FY2020–FY2024, within rounding). The 54-year
 series is printed for the coverage receipt + methods note.
 
 Reproducibility (§3): RFC-4180 read via read_csv_auto only; ORDER BY ALL
@@ -61,13 +61,15 @@ RECEIPT = (ROOT / "validation" / "reports" / "fedsupport"
 
 # Published higher-ed-only (academic+consortium) Table 12 grand-total anchors
 # (kUSD). FY2020/2021/2023 from HD 3.1 §2 + §9; FY2022 derived at acquisition,
-# InfoBrief NSF 24-325 cross-checked. These are the (b) overlap anchors the
+# InfoBrief NSF 24-325 cross-checked; FY2024 from NSF 26-320 Table 12
+# (data/reference/fedsupport/nsf26320-tab012.xlsx). These are the (b) overlap anchors the
 # Build Table export must reproduce to supersede Table 12.
 GRAND_TOTAL_ANCHOR = {
     2020: 39_122_152,
     2021: 43_222_829,
     2022: 44_628_417,
     2023: 48_961_658,
+    2024: 46_854_308,
 }
 
 
@@ -107,8 +109,8 @@ def main() -> int:
         print(f"{fy:>5} {got:>16,.0f} {anchor:>14,} {diff:>+10,.0f}"
               f"  {'OK' if ok else 'MISMATCH'}")
 
-    # --- full 53-year higher-ed series (for the coverage receipt / methods note) ---
-    print("\n--- higher-ed series FY1971-FY2023 (academic+consortium) ---")
+    # --- full 54-year higher-ed series (for the coverage receipt / methods note) ---
+    print(f"\n--- higher-ed series FY{y0}-FY{y1} (academic+consortium) ---")
     series = con.execute(
         f"SELECT fiscal_year, SUM(obligations_kusd) FROM fs_long WHERE {he} "
         "GROUP BY fiscal_year ORDER BY fiscal_year"
@@ -179,6 +181,14 @@ def _write_receipt(con: duckdb.DuckDBPyConnection, series) -> None:
       "audit siblings (the MVP's `fedsupport_parse_reconciliation.md` is "
       "superseded by this receipt).")
     a("")
+    a("**FY2024 (added 2026-12-23).** The anchor is NSF 26-320, Table 12. NCSES "
+      "imputed FY2024 data for three Department of Defense offices and one "
+      "Department of Energy office, using each institution's share from the "
+      "previous survey. Its technical notes do not name the offices and the "
+      "export does not mark the rows, so they carry no flag here. The Library "
+      "of Congress did not report. Cell-level check: "
+      "`etl/spikes/fedsupport_fy2024_anchor_verify.py`.")
+    a("")
     a("## Overlap reconciliation (higher-ed academic+consortium vs anchors)")
     a("")
     a("| FY | export higher-ed $K | published anchor $K | diff | diff % |")
@@ -193,7 +203,7 @@ def _write_receipt(con: duckdb.DuckDBPyConnection, series) -> None:
     a("The diffs are sum-of-whole-kUSD-rounded-rows vs the unrounded published "
       "grand totals (max |diff| 4,191 kUSD = 0.009%).")
     a("")
-    a("## Full higher-ed series FY1971–FY2023 (academic+consortium, $K)")
+    a(f"## Full higher-ed series FY{series[0][0]}–FY{series[-1][0]} (academic+consortium, $K)")
     a("")
     a("| FY | higher-ed $K |  | FY | higher-ed $K |")
     a("|---:|---:|---|---:|---:|")

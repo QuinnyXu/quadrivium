@@ -82,6 +82,7 @@ Not overrides (no Maintainer-override-of-agent-verdict) — calibration evidence
   - *Position overridden:* the 2026-06-02 disposition that backfill is offer-only and waits for IPEDS (#4), because the large institutions with no UNITID are multi-campus.
   - *Decision (Maintainer):* resolve 8 institutions now, in `crosswalks/_shared/herd_unitid_resolutions.csv` and new spine columns. HERD's `ipeds_unitid` and every parquet stay unchanged. The other 28 institutions still wait for IPEDS.
   - *Reasoning:* the multi-campus reading does not hold for Johns Hopkins, Ohio State or Cincinnati, whose second UNITIDs have 4, 17 and 1 rows. It does hold for Texas A&M and Connecticut, which are resolved to the main campus with a grain note. FY 2023 federal dollar match rises from 78.5% to 84.0%.
+  - *Later rates: NCSES's FY 2024 release lowered the FY 2023 figures. Current rates are in `validation/reports/fedsupport/identity_spine_match_rate.md`.*
   - *Limit:* a match identifies the institution, not equal scope. Five of the 8 are marked `herd_broader` and should not be used for obligation-to-spending ratios without adjustment.
   - *Kill condition:* IPEDS identity work shows that any of the 8 maps to the wrong institution. Withdraw that row and review the method for the rest.
 
@@ -96,3 +97,9 @@ Not overrides (no Maintainer-override-of-agent-verdict) — calibration evidence
   - *Decision (Maintainer):* run a one-table test. No build is authorized until the gate passes.
   - *Reasoning:* the NCSES data explorer lists public counts by institution for 1958–2025.
   - *Kill condition:* fewer than 95% of doctorates match by institution, or suppression prevents institution totals.
+
+- **2026-12-23 — Nebraska: records linked by name, with no UNITID.**
+  - *Situation:* from FY 2023 the federal survey and HERD both report Lincoln, the Medical Center and Central Administration as one record, and neither gives it a UNITID. NCSES's December 2026 export also removed the three old UNITIDs from FY 2023.
+  - *Decision (Maintainer):* link HERD 102130 to the federal name in `crosswalks/_shared/record_links_without_unitid.csv`. Restore no UNITID and assign none. Report the link on its own line: 84.2% in FY 2024, against a headline of 83.8%.
+  - *Reasoning:* this is an exception to "name-matching is retired". It is one reviewed row, not a method. Both surveys made the same merger in the same year under the same name.
+  - *Kill condition:* either survey gives the merged record a UNITID, or an NCSES source shows the two records cover different units. The build stops in the first case.

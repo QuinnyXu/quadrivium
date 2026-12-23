@@ -13,7 +13,7 @@ v3.0 re-base (2026-06-02)
 -------------------------
 The MVP read the four FY2020–FY2023 Table 12 xlsx slices through a positional
 parser. The re-base reads the authoritative **full-series NCSES Build Table
-export** — 53 contiguous fiscal years (FY1971–FY2023), a clean RFC-4180
+export** — 54 contiguous fiscal years (FY1971–FY2024 since v4.2), a clean RFC-4180
 long-format CSV with one row per
 ``Year × Federal Department × Federal Agency × Broad Category ×
 Detailed Category × Institution × IPEDS UnitID × Institution Type × State``.
@@ -34,7 +34,7 @@ Per the re-base scope memo (`docs/fedsupport_rebase_scope.md`, authorized
 
 Identity (a)/(c)
 ----------------
-The export carries a **native IPEDS UnitID column**, populated across all 53
+The export carries a **native IPEDS UnitID column**, populated across all 54
 years — there is NO pre-UNITID name-only era. Where IPEDS does not resolve,
 the column carries one of three explicit sentinel strings, mapped here to a
 first-class ``ipeds_unitid_status`` column:
@@ -44,7 +44,7 @@ first-class ``ipeds_unitid_status`` column:
     'IPEDS UnitID not applicable to Nonprofits'   -> status='na_nonprofit',ipeds_unitid=NULL
     'IPEDS UnitID not applicable to FFRDCs'       -> status='na_ffrdc',    ipeds_unitid=NULL
 
-The native UNITID supersedes the MVP's name-reconstruction spine (90.2%
+The native UNITID supersedes the MVP's name-reconstruction spine (about 90%
 academic+consortium dollar coverage vs 73.1%); name-matching is retired for
 FedSupport↔IPEDS. See ``etl/build_fedsupport_identity_spine.py``.
 
@@ -87,7 +87,12 @@ RAW_FEDSUPPORT_DIR = ROOT / "data" / "raw" / "fedsupport"
 # timestamp in the name); exactly one must be staged for a deterministic build.
 FEDSUPPORT_GLOB = "ncses_table_raw_data_FSS_*.csv"
 
-SOURCE_LABEL = "NCSES-FSS-BuildTable-FY1971-FY2023"
+SOURCE_LABEL = "NCSES-FSS-BuildTable-FY1971-FY2024"
+
+# The staged export's shape. NCSES reissues the whole series each year, so a
+# different file must be reviewed, and these updated, before it is built.
+EXPECTED_YEARS = (1971, 2024)
+EXPECTED_ROWS = 442_736
 
 # Universes (Detailed Institution Type).
 HIGHER_ED_TYPES = ("Academic institution", "Academic consortium")
@@ -95,7 +100,7 @@ FFRDC_TYPES = ("Academic FFRDC", "Nonprofit FFRDC")
 NONPROFIT_TYPES = ("Nonprofit institution", "Nonprofit consortium")
 ALL_INSTITUTION_TYPES = HIGHER_ED_TYPES + FFRDC_TYPES + NONPROFIT_TYPES
 
-# Broad Category is era-invariant across all 53 years (2 values). This is the
+# Broad Category is era-invariant across all 54 years (2 values). This is the
 # column-integrity invariant the build asserts (e).
 BROAD_RD = "Research and development"
 BROAD_SUPPORT = "S&E support activities"
@@ -231,6 +236,18 @@ def read_fedsupport(con: Optional[duckdb.DuckDBPyConnection] = None) -> "duckdb.
         FROM read_csv_auto('{p}', header=true, all_varchar=true)
     """
     _assert_column_integrity(con, rel_sql)
+    rows, first, last, years = con.execute(
+        f"SELECT COUNT(*), MIN(fiscal_year), MAX(fiscal_year), "
+        f"COUNT(DISTINCT fiscal_year) FROM ({rel_sql})"
+    ).fetchone()
+    want_years = EXPECTED_YEARS[1] - EXPECTED_YEARS[0] + 1
+    if (rows, first, last, years) != (EXPECTED_ROWS, *EXPECTED_YEARS, want_years):
+        raise AssertionError(
+            f"FedSupport loader: {csv.name} has {rows:,} rows for "
+            f"FY{first}-FY{last} ({years} years); expected {EXPECTED_ROWS:,} "
+            f"rows for FY{EXPECTED_YEARS[0]}-FY{EXPECTED_YEARS[1]}. Review the "
+            "new export before changing these values."
+        )
     # Guard the sentinel map is exhaustive (no 'unknown' status slipped through).
     unknown = con.execute(
         f"SELECT COUNT(*) FROM ({rel_sql}) WHERE ipeds_unitid_status='unknown'"

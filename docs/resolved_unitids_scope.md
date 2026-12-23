@@ -11,6 +11,8 @@ Accept all 8 UNITIDs: 3 as they stand and 5 with a grain note. Reject none.
 
 The match rises as the plan expects: FY 2023 federal dollars go from 78.5% to 84.0%. For the 5 with a grain note, the match identifies the institution but does not make the dollars comparable. At Texas A&M, the matched UNITID carries only 22% of the FY 2023 federal dollars listed under the institution's related names.
 
+*Later rates: NCSES's FY 2024 release lowered the FY 2023 figures. Current rates are in `validation/reports/fedsupport/identity_spine_match_rate.md`.*
+
 ## 2. The 8 institutions
 
 None of the 8 UNITIDs is already used by another HERD institution, and all 8 are in the spine today with `joins_herd_erab = no`.

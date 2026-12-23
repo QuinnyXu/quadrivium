@@ -221,9 +221,28 @@ Superseded hashes, for identifying files staged before the reissue:
 
 ## Staged files — `data/raw/fedsupport/` (Federal S&E Support, dataset #2)
 
-### v3.0 re-base — full-series Build Table export (PRIMARY SOURCE, FY1971–FY2023)
+### Full-series Build Table export, FY1971–FY2024 (PRIMARY SOURCE since v4.2)
 
-Staged: 2026-06-01 (maintainer). The deposit build source as of v3.0 is the
+Staged: 2026-12-22 (Maintainer), from `https://ncsesdata.nsf.gov/builder/fss`,
+downloaded 2026-12-22 16:58 EST. Query: every filter set to "all", current
+dollars. 442,736 rows, 10 columns, 54 contiguous fiscal years. Same layout as the
+June export below, which it replaces. `etl/_load_fedsupport.py` reads the CSV and
+stops if the rows or years differ. FY2024 is checked against NSF 26-320, Table 12,
+by `etl/spikes/fedsupport_fy2024_anchor_verify.py`. Changes NCSES made before
+FY2024 are listed in `docs/fedsupport/fss_fy2024_prior_year_changes.csv`.
+
+To stage it, extract the CSV from the zip into `data/raw/fedsupport/`. Only one
+`ncses_table_raw_data_FSS_*.csv` may be there.
+
+| SHA-256 | Bytes | File | Role |
+|---------|-------|------|------|
+| `3c178d2b4e80cf9a7ff4b9d83b33e6067fc72416d59c30559664e32a5de4175f` | 91,861,112 | `ncses_table_srv_data_FSS_2026-12-22T21_58_46Z.zip` | source archive (contains the CSV + txt) |
+| `fec1cba1dbccf3eeb3a0b358426eabc951b56cfde3e1cb8664bda39210f4e98c` | 91,860,018 | `ncses_table_raw_data_FSS_2026-12-22T21_58_46Z.csv` | **deposit build input** (extracted) |
+| `23964bdccda2f00c61f9d3dfeb7a576cbd9fbb76e5ca66c962e8e5a26d39825d` | 772 | `table-description-FSS.txt` | query description |
+
+### Superseded: full-series Build Table export, FY1971–FY2023 (v3.0.0 to v4.1.0)
+
+Staged: 2026-06-01 (maintainer). The deposit build source from v3.0.0 to v4.1.0 was the
 **full-series NCSES Build Table export** — 53 contiguous fiscal years
 (FY1971–FY2023), 434,547 long rows, dimensions `Year × Federal Department ×
 Federal Agency × Broad Category × Detailed Category × Institution × IPEDS UnitID
@@ -242,7 +261,7 @@ the table-description txt are retained as provenance siblings.
 | SHA-256 | Bytes | File | Role |
 |---------|-------|------|------|
 | `3cab4ebe3d472ba4a1a8d23c1ecccc423ff027cc8c2e77738c63025b22fd9536` | 90,133,450 | `ncses_table_srv_data_FSS_2026-06-01T04_05_16Z.zip` | source archive (contains the CSV + txt) |
-| `796a55c325e51724cd5313e408fdefd5e57ba6f2552002bd10f030f856aae6c8` | 90,132,415 | `ncses_table_raw_data_FSS_2026-06-01T04_05_16Z.csv` | **deposit build input** (extracted) |
+| `796a55c325e51724cd5313e408fdefd5e57ba6f2552002bd10f030f856aae6c8` | 90,132,415 | `ncses_table_raw_data_FSS_2026-06-01T04_05_16Z.csv` | build input through v4.1.0 (extracted) |
 | `22766c781db82cf8bf0539b4aa6286eba5fef4cc07a802f5801a16ee18131312` | 496,777 | `ncses_cust_table_FSS_2026-06-01T04_05_57Z.json` | query-definition provenance sibling |
 | `07c3e89ebe3ffd3046c9f5318a1f0bb23dc22317a382f2e3658a532194bf781e` | 713 | `table-description-FSS.txt` | table-description provenance sibling |
 
